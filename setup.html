@@ -1,436 +1,808 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Setup Wizard — StorefrontKit</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup — Bulk Electronics</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
   <style>
-    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    :root { --primary:#6366f1; --accent:#f59e0b; --success:#22c55e; --danger:#ef4444; --bg:#0a0a0f; --bg2:#12121a; --bg3:#1a1a26; --border:rgba(255,255,255,0.07); --text:#f0f0f8; --text2:#8888aa; --text3:#555570; --font-head:'Syne',sans-serif; --font-body:'DM Sans',sans-serif; }
-    body { background:var(--bg); color:var(--text); font-family:var(--font-body); padding:32px 20px 60px; min-height:100vh; }
-    .page { max-width:640px; margin:0 auto; }
-    .wiz-logo { font-family:var(--font-head); font-size:1rem; font-weight:800; color:var(--primary); display:block; text-align:center; margin-bottom:24px; }
-    .wiz-header { text-align:center; margin-bottom:32px; }
-    .wiz-header h1 { font-family:var(--font-head); font-size:clamp(1.8rem,5vw,2.6rem); font-weight:800; letter-spacing:-1px; margin-bottom:10px; }
-    .wiz-header p { color:var(--text2); font-size:14px; }
-    /* PROGRESS */
-    .progress { display:flex; align-items:center; justify-content:center; gap:0; margin-bottom:36px; flex-wrap:wrap; }
-    .pdot { width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; font-family:var(--font-head); background:var(--bg3); border:1px solid var(--border); color:var(--text3); transition:all .3s; flex-shrink:0; }
-    .pdot.active { background:var(--primary); border-color:var(--primary); color:#fff; box-shadow:0 0 16px color-mix(in srgb,var(--primary) 50%,transparent); }
-    .pdot.done { background:color-mix(in srgb,var(--primary) 18%,transparent); border-color:color-mix(in srgb,var(--primary) 35%,transparent); color:var(--primary); }
-    .pline { width:16px; height:2px; background:var(--border); flex-shrink:0; }
-    .pline.done { background:color-mix(in srgb,var(--primary) 40%,transparent); }
-    /* STEPS */
-    .step { background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:30px; display:none; }
-    .step.active { display:block; animation:fadeUp .25s ease; }
-    @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
-    .step-label { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--primary); margin-bottom:6px; }
-    .step-title { font-family:var(--font-head); font-size:1.4rem; font-weight:800; margin-bottom:6px; }
-    .step-desc { color:var(--text2); font-size:13px; margin-bottom:22px; line-height:1.6; }
-    /* FORM */
-    .frow { margin-bottom:14px; }
-    .frow label { display:block; font-size:12px; font-weight:600; color:var(--text2); margin-bottom:5px; }
-    .frow label sub { color:var(--text3); font-size:11px; }
-    .fi, .fsel, .fta { width:100%; background:var(--bg3); border:1px solid var(--border); border-radius:10px; padding:11px 14px; color:var(--text); font-family:var(--font-body); font-size:14px; outline:none; transition:border-color .2s; }
-    .fi:focus, .fsel:focus, .fta:focus { border-color:var(--primary); }
-    .fi::placeholder, .fta::placeholder { color:var(--text3); }
-    .fsel { cursor:pointer; }
-    .fta { resize:vertical; min-height:76px; font-family:var(--font-body); line-height:1.5; }
-    .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    @media(max-width:480px){.two{grid-template-columns:1fr}}
+    :root { --ink:#17181A; --paper:#FFFFFF; --surface:#F1EEE7; --line:#E3DFD6; --muted:#5F636A; --accent:#E4572E; --display:'Bebas Neue',Impact,sans-serif; --sans:'Inter',sans-serif; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.5; }
+    a { color:inherit; }
+    .top { border-bottom:1px solid var(--line); background:rgba(255,255,255,.94); backdrop-filter:blur(12px); position:sticky; top:0; z-index:10; }
+    .top-inner { width:min(880px,calc(100% - 32px)); margin:0 auto; display:flex; align-items:center; justify-content:space-between; min-height:64px; gap:16px; }
+    .top img { height:28px; width:auto; }
+    .top a.small { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid currentColor; padding-bottom:2px; text-decoration:none; }
+    .page { width:min(880px,calc(100% - 32px)); margin:0 auto; padding:36px 0 70px; }
+    .intro { margin-bottom:26px; }
+    .eyebrow { margin:0 0 8px; color:var(--muted); font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { font-family:var(--display); font-size:clamp(42px,7vw,72px); font-weight:400; line-height:.9; margin:0 0 10px; text-transform:uppercase; }
+    .intro p { color:var(--muted); font-size:13px; max-width:62ch; margin:0; }
+    .progress { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:24px; }
+    .pdot { width:30px; height:30px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--paper); color:var(--muted); font-size:11px; font-weight:700; }
+    .pdot.active { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+    .pdot.done { background:var(--surface); border-color:var(--ink); color:var(--ink); }
+    .step { display:none; border:1px solid var(--line); background:var(--surface); padding:clamp(20px,4vw,32px); }
+    .step.active { display:block; }
+    .step-title { font-family:var(--display); font-size:34px; font-weight:400; line-height:1; text-transform:uppercase; margin:0 0 6px; }
+    .step-desc { color:var(--muted); font-size:12.5px; line-height:1.7; margin:0 0 20px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+    .frow { margin-bottom:12px; }
+    .frow label { display:block; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+    .frow small { display:block; color:var(--muted); font-size:10.5px; margin-top:4px; letter-spacing:0; text-transform:none; font-weight:400; }
+    .fi,.fsel,.fta { width:100%; border:1px solid var(--line); border-radius:4px; background:var(--paper); color:var(--ink); padding:10px 12px; font:inherit; font-size:13px; outline:none; }
+    .fi:focus,.fsel:focus,.fta:focus { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink); }
+    .fta { resize:vertical; min-height:74px; line-height:1.5; }
+    .fta.mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
     .color-row { display:flex; gap:8px; }
     .color-row .fi { flex:1; }
-    .cpick { width:44px; height:44px; padding:2px; border-radius:10px; border:1px solid var(--border); background:var(--bg3); cursor:pointer; }
-    .hint { background:color-mix(in srgb,var(--accent) 10%,transparent); border:1px solid color-mix(in srgb,var(--accent) 25%,transparent); border-radius:10px; padding:12px 14px; font-size:12px; line-height:1.6; margin-bottom:14px; color:var(--text2); }
-    .hint strong { color:var(--accent); }
-    .toggle-row { display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid var(--border); }
-    .toggle-row:last-child { border-bottom:none; }
-    .toggle-label { font-size:14px; }
-    .toggle-sub { font-size:11px; color:var(--text3); }
-    .toggle { position:relative; width:40px; height:22px; flex-shrink:0; }
-    .toggle input { opacity:0; width:0; height:0; position:absolute; }
-    .ttrack { position:absolute; inset:0; background:var(--bg3); border-radius:50px; cursor:pointer; transition:background .2s; border:1px solid var(--border); }
-    .toggle input:checked + .ttrack { background:var(--primary); border-color:var(--primary); }
-    .ttrack::after { content:''; position:absolute; width:16px; height:16px; background:#fff; border-radius:50%; top:2px; left:2px; transition:transform .2s; }
-    .toggle input:checked + .ttrack::after { transform:translateX(18px); }
-    .channels-section { margin-top:6px; }
-    .channel-input-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-    .channel-icon { width:28px; height:18px; display:flex; align-items:center; justify-content:center; color:var(--text2); }
-    .channel-label-txt { font-size:13px; font-weight:600; width:90px; flex-shrink:0; color:var(--text2); }
-    .channel-input-row .fi { flex:1; }
-    /* TEMPLATE PICKER */
-    .tpl-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; margin-bottom:6px; }
-    .tpl-card { border:1px solid var(--border); background:var(--bg3); border-radius:12px; padding:14px; cursor:pointer; text-align:left; transition:border-color .2s,background .2s; }
-    .tpl-card:hover { border-color:color-mix(in srgb,var(--primary) 50%,var(--border)); }
-    .tpl-card.active { border-color:var(--primary); background:color-mix(in srgb,var(--primary) 12%,transparent); }
-    .tpl-card .tname { font-family:var(--font-head); font-weight:800; font-size:.95rem; margin-bottom:4px; }
-    .tpl-card .tdesc { font-size:11px; color:var(--text2); line-height:1.4; }
-    .cleanup-box { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:18px; }
-    .cleanup-box .ctitle { font-size:12px; font-weight:700; color:var(--text); margin-bottom:4px; display:flex; align-items:center; gap:6px; }
-    .cleanup-box .csub { font-size:11.5px; color:var(--text2); line-height:1.6; margin-bottom:10px; }
-    .cleanup-box code { display:block; background:#000; border-radius:8px; padding:12px; font-family:monospace; font-size:11px; color:#8fdc8f; overflow-x:auto; white-space:pre-wrap; word-break:break-word; margin-bottom:10px; }
-    .cp-mini { background:var(--bg2); border:1px solid var(--border); color:var(--text); padding:8px 14px; border-radius:50px; font-size:12px; cursor:pointer; font-family:var(--font-body); }
-    /* NAV */
-    .step-nav { display:flex; justify-content:space-between; margin-top:26px; }
-    .btn-back { background:var(--bg3); border:1px solid var(--border); color:var(--text2); padding:10px 20px; border-radius:50px; font-size:13px; font-weight:600; cursor:pointer; font-family:var(--font-body); transition:color .2s; }
-    .btn-back:hover { color:var(--text); }
-    .btn-next { background:var(--primary); color:#fff; border:none; border-radius:50px; padding:11px 26px; font-size:13px; font-weight:700; font-family:var(--font-head); cursor:pointer; display:flex; align-items:center; gap:6px; transition:opacity .2s; box-shadow:0 4px 20px color-mix(in srgb,var(--primary) 40%,transparent); }
-    .btn-next:hover { opacity:.9; }
-    /* RESULT */
-    .result { background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:32px; text-align:center; display:none; }
-    .result-icon { width:56px; height:56px; margin:0 auto 14px; color:var(--success); }
-    .result h2 { font-family:var(--font-head); font-size:1.8rem; font-weight:800; margin-bottom:10px; }
-    .result p { color:var(--text2); font-size:13px; line-height:1.7; margin-bottom:20px; }
-    .json-out { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:18px; text-align:left; font-family:monospace; font-size:11px; line-height:1.6; color:var(--text2); max-height:220px; overflow-y:auto; margin-bottom:18px; white-space:pre; }
-    .dl-btn { width:100%; padding:13px; background:var(--primary); color:#fff; border:none; border-radius:50px; font-size:.95rem; font-weight:700; font-family:var(--font-head); cursor:pointer; margin-bottom:8px; }
-    .cp-btn { width:100%; padding:11px; background:var(--bg3); border:1px solid var(--border); color:var(--text); border-radius:50px; font-size:13px; cursor:pointer; font-family:var(--font-body); }
-    .next-steps { text-align:left; margin-top:22px; }
-    .ns-item { display:flex; gap:10px; align-items:flex-start; margin-bottom:12px; font-size:13px; color:var(--text2); line-height:1.5; }
-    .ns-num { background:var(--primary); color:#fff; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; margin-top:1px; }
+    .cpick { width:42px; height:42px; padding:2px; border:1px solid var(--line); border-radius:4px; background:var(--paper); cursor:pointer; flex:none; }
+    .toggles { border-top:1px solid var(--line); margin-top:4px; }
+    .toggle-row { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--line); }
+    .toggle-row strong { display:block; font-size:13px; font-weight:600; }
+    .toggle-row span.sub { display:block; font-size:11px; color:var(--muted); }
+    .switch { position:relative; width:42px; height:24px; flex:none; }
+    .switch input { opacity:0; width:0; height:0; position:absolute; }
+    .switch i { position:absolute; inset:0; border-radius:99px; background:#d8d4ca; cursor:pointer; transition:background .2s; }
+    .switch i::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--paper); transition:transform .2s; }
+    .switch input:checked + i { background:var(--ink); }
+    .switch input:checked + i::after { transform:translateX(18px); }
+    .hint { padding:12px 14px; border:1px solid var(--line); background:var(--paper); color:var(--muted); font-size:11.5px; line-height:1.65; margin-bottom:14px; }
+    .hint strong { color:var(--ink); }
+    .step-nav { display:flex; justify-content:space-between; gap:12px; margin-top:24px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 24px; border-radius:999px; border:1px solid transparent; font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn.back { background:transparent; border-color:var(--line); color:var(--muted); }
+    .btn.next { background:var(--ink); color:var(--paper); }
+    .btn.next:hover { background:var(--accent); color:var(--ink); }
+    .btn.ghost { background:var(--paper); border-color:var(--line); color:var(--ink); }
+    .btn[disabled] { opacity:.4; cursor:not-allowed; }
+    .result { display:none; border:1px solid var(--line); background:var(--surface); padding:clamp(22px,4vw,34px); }
+    .result.active { display:block; }
+    .result h2 { font-family:var(--display); font-size:40px; font-weight:400; line-height:1; text-transform:uppercase; margin:0 0 8px; }
+    .result p { color:var(--muted); font-size:12.5px; line-height:1.7; margin:0 0 16px; }
+    .json-out { width:100%; min-height:320px; background:#141414; color:#f2efe7; border:1px solid #2a2b2e; border-radius:4px; padding:16px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; line-height:1.6; resize:vertical; }
+    .result-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .steps-list { margin:22px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .steps-list li { display:flex; gap:10px; align-items:flex-start; font-size:12px; line-height:1.6; color:var(--muted); }
+    .steps-list b { flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:10px; }
+    .status { min-height:18px; margin-top:8px; font-size:11.5px; color:var(--muted); }
+    .status.error { color:#B3261E; }
+    @media(max-width:640px) { .grid2,.grid3 { grid-template-columns:1fr; } .top-inner { flex-wrap:wrap; padding:10px 0; } }
   </style>
 </head>
 <body>
-<div class="page">
-  <span class="wiz-logo"><svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;display:inline-block;vertical-align:-3px"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> StorefrontKit</span>
-  <div class="wiz-header">
-    <h1>Setup Your Store</h1>
-    <p>Fill in a few details and get your <code>config.json</code> ready in minutes.</p>
-  </div>
-
-  <!-- PROGRESS -->
-  <div class="progress" id="prog">
-    <div class="pdot active" id="d1">1</div><div class="pline" id="l1"></div>
-    <div class="pdot" id="d2">2</div><div class="pline" id="l2"></div>
-    <div class="pdot" id="d3">3</div><div class="pline" id="l3"></div>
-    <div class="pdot" id="d4">4</div><div class="pline" id="l4"></div>
-    <div class="pdot" id="d5">5</div><div class="pline" id="l5"></div>
-    <div class="pdot" id="d6">6</div><div class="pline" id="l6"></div>
-    <div class="pdot" id="d7">7</div><div class="pline" id="l7"></div>
-    <div class="pdot" id="d8">8</div><div class="pline" id="l8"></div>
-    <div class="pdot" id="d9">9</div>
-  </div>
-
-  <!-- STEP 1: Store Identity -->
-  <div class="step active" id="s1">
-    <div class="step-label">Step 1 of 9</div>
-    <div class="step-title">Store Identity</div>
-    <div class="step-desc">Basic information about your store.</div>
-    <div class="frow"><label>Store Name *</label><input class="fi" id="s1name" placeholder="e.g. Vectra Electronics" /></div>
-    <div class="frow"><label>Tagline</label><input class="fi" id="s1tag" placeholder="Quality electronics, delivered fast." /></div>
-    <div class="two">
-      <div class="frow"><label>Currency Code</label><input class="fi" id="s1cur" value="USD" placeholder="USD" /></div>
-      <div class="frow"><label>Currency Symbol</label><input class="fi" id="s1sym" value="$" placeholder="$" /></div>
+  <header class="top">
+    <div class="top-inner">
+      <a href="index.html"><img src="assets/brand/logo/logo-primary.svg" alt="Bulk Electronics"></a>
+      <a class="small" href="index.html">View store</a>
     </div>
-    <div class="step-nav"><div></div><button class="btn-next" onclick="go(2)">Next →</button></div>
-  </div>
+  </header>
 
-  <!-- STEP 2: Template -->
-  <div class="step" id="s2">
-    <div class="step-label">Step 2 of 9</div>
-    <div class="step-title">Choose Your Template</div>
-    <div class="step-desc">All 7 templates share this same config, so you can preview them freely after deploying. Pick your favorite now — this just gives you the exact cleanup commands to remove the rest from your repo.</div>
-    <div class="tpl-grid" id="tplGrid"></div>
-    <div class="cleanup-box">
-      <div class="ctitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Keep only <span id="ctplName">Default</span> — run this in Termux</div>
-      <div class="csub">This deletes the other 6 templates' files and their unused asset folders. Run it inside your cloned repo folder, then commit and push.</div>
-      <code id="cleanupCmd"></code>
-      <button class="cp-mini" onclick="copyCleanup()">Copy Command</button>
-    </div>
-    <div class="step-nav"><button class="btn-back" onclick="go(1)">← Back</button><button class="btn-next" onclick="go(3)">Next →</button></div>
-  </div>
-
-  <!-- STEP 3: Design & Brand Colors -->
-  <div class="step" id="s3">
-    <div class="step-label">Step 3 of 9</div>
-    <div class="step-title">Design &amp; Brand Colors</div>
-    <div class="step-desc">These apply to the Default template's CSS variables. Your AI can change any of these later — just ask it to edit config.json.</div>
-    <div class="two">
-      <div class="frow"><label>Theme</label><select class="fsel" id="s2theme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
-      <div class="frow"><label>Button Style</label><select class="fsel" id="s2btn"><option value="pill">Pill (rounded)</option><option value="rounded">Rounded</option><option value="sharp">Sharp</option></select></div>
-    </div>
-    <div class="frow"><label>Primary Color</label><div class="color-row"><input class="fi" id="s2color" value="#6366f1" oninput="sync('s2color','s2cp');updatePrimary(this.value)" /><input type="color" class="cpick" id="s2cp" value="#6366f1" oninput="sync('s2cp','s2color');updatePrimary(this.value)" /></div></div>
-    <div class="frow"><label>Accent Color</label><div class="color-row"><input class="fi" id="s2acc" value="#f59e0b" oninput="sync('s2acc','s2acp')" /><input type="color" class="cpick" id="s2acp" value="#f59e0b" oninput="sync('s2acp','s2acc')" /></div></div>
-    <div class="two">
-      <div class="frow"><label>Success Color <sub>(in stock, etc.)</sub></label><div class="color-row"><input class="fi" id="s2success" value="#22c55e" oninput="sync('s2success','s2successcp')" /><input type="color" class="cpick" id="s2successcp" value="#22c55e" oninput="sync('s2successcp','s2success')" /></div></div>
-      <div class="frow"><label>Danger Color <sub>(out of stock, etc.)</sub></label><div class="color-row"><input class="fi" id="s2danger" value="#ef4444" oninput="sync('s2danger','s2dangercp')" /><input type="color" class="cpick" id="s2dangercp" value="#ef4444" oninput="sync('s2dangercp','s2danger')" /></div></div>
-    </div>
-    <div class="frow"><label>Heading Font <sub>(Google Fonts name)</sub></label><input class="fi" id="s2hf" value="Syne" placeholder="Syne" /></div>
-    <div class="frow"><label>Body Font</label><input class="fi" id="s2bf" value="DM Sans" placeholder="DM Sans" /></div>
-    <div class="step-nav"><button class="btn-back" onclick="go(2)">← Back</button><button class="btn-next" onclick="go(4)">Next →</button></div>
-  </div>
-
-  <!-- STEP 4: Your Story -->
-  <div class="step" id="s4">
-    <div class="step-label">Step 4 of 9</div>
-    <div class="step-title">Your Story</div>
-    <div class="step-desc">Powers the About page. Leave blank and we'll use friendly generic text instead.</div>
-    <div class="frow"><label>Why does your store exist?</label><textarea class="fta" id="s6story" placeholder="We started this store because we believe in doing a few things really well, instead of everything halfway..."></textarea></div>
-    <div class="frow"><label>What's your quality promise?</label><textarea class="fta" id="s6mission" placeholder="We check every product ourselves before it goes on the shelf — no exceptions."></textarea></div>
-    <div class="step-nav"><button class="btn-back" onclick="go(3)">← Back</button><button class="btn-next" onclick="go(5)">Next →</button></div>
-  </div>
-
-  <!-- STEP 5: Business & Legal -->
-  <div class="step" id="s5">
-    <div class="step-label">Step 5 of 9</div>
-    <div class="step-title">Business &amp; Legal</div>
-    <div class="step-desc">Powers your Privacy Policy, Terms of Service, and Services pages. All optional — sensible defaults are used for anything left blank.</div>
-    <div class="frow"><label>Legal / Business Name</label><input class="fi" id="s7legalname" placeholder="e.g. Acme Goods LLC" /></div>
-    <div class="frow"><label>Business Address <sub>(optional)</sub></label><input class="fi" id="s7address" placeholder="Street, City, Country" /></div>
-    <div class="two">
-      <div class="frow"><label>Support Email</label><input class="fi" id="s7email" type="email" placeholder="support@mystore.com" /></div>
-      <div class="frow"><label>Support Phone</label><input class="fi" id="s7phone" placeholder="+911234567890" /></div>
-    </div>
-    <div class="frow"><label>Returns Window <sub>(days)</sub></label><input class="fi" id="s7returns" value="30" placeholder="30" /></div>
-    <div class="frow"><label>Shipping Note</label><input class="fi" id="s7shipping" placeholder="Orders are usually processed within 1-2 business days." /></div>
-    <div class="frow"><label>Extra Privacy Policy Notes <sub>(optional)</sub></label><textarea class="fta" id="s7privacy" placeholder="Anything specific about how you handle customer data..."></textarea></div>
-    <div class="frow"><label>Extra Terms Notes <sub>(optional)</sub></label><textarea class="fta" id="s7terms" placeholder="Any store-specific terms beyond the defaults..."></textarea></div>
-    <div class="frow"><label>Returns Policy Details <sub>(optional)</sub></label><textarea class="fta" id="s7returnsnotes" placeholder="Custom return/exchange instructions, if different from the default."></textarea></div>
-    <div class="step-nav"><button class="btn-back" onclick="go(4)">← Back</button><button class="btn-next" onclick="go(6)">Next →</button></div>
-  </div>
-
-  <!-- STEP 6: Contact -->
-  <div class="step" id="s6">
-    <div class="step-label">Step 6 of 9</div>
-    <div class="step-title">Contact Channels</div>
-    <div class="step-desc">Add the channels you want customers to use. Leave blank to disable. You can add all or just one.</div>
-    <div class="channels-section">
-      <div class="channel-input-row"><span class="channel-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1-.2.2-.4.2-.7.1-1-.5-2.5-1.5-3.4-2.9-.2-.3-.1-.5.1-.7.2-.2.4-.5.6-.7.2-.2.2-.4.1-.6-.1-.2-.7-1.7-1-2.3-.2-.5-.5-.4-.7-.4-.2 0-.5 0-.7.2-.8.8-1.2 1.7-1.2 2.8 0 2.5 2.3 5.4 2.6 5.7.3.4 2.2 3 5.4 4.1 2.9 1 2.9.7 3.4.6.5-.1 1.7-.7 1.9-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.2L2 22l4.9-1.3C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></span><span class="channel-label-txt">WhatsApp</span><input class="fi" id="cwa" placeholder="+911234567890 (with country code)" /></div>
-      <div class="channel-input-row"><span class="channel-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.7 18.6 20c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.5-.2L7 12.7l-4.5-1.4c-1-.3-1-1 .2-1.4L20.6 3.4c.8-.3 1.6.2 1.3 1.3z"/></svg></span><span class="channel-label-txt">Telegram</span><input class="fi" id="ctg" placeholder="@username or +phone" /></div>
-      <div class="channel-input-row"><span class="channel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle cx="17.2" cy="6.8" r="1"/></svg></span><span class="channel-label-txt">Instagram</span><input class="fi" id="cig" placeholder="@yourusername" /></div>
-      <div class="channel-input-row"><span class="channel-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14V7.5c0-1 .5-2 2-2h1.7V2.1C17.3 2 16 2 14.6 2 11.5 2 9.5 4 9.5 7.2v2.3H6.5v4h3v8.4h4.5V13.5z"/></svg></span><span class="channel-label-txt">Facebook</span><input class="fi" id="cfb" placeholder="facebook.com/yourpage" /></div>
-      <div class="channel-input-row"><span class="channel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="channel-label-txt">Email</span><input class="fi" id="cem" placeholder="hello@mystore.com" type="email" /></div>
-      <div class="channel-input-row"><span class="channel-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.7 3.7 5 6.4 6.4l2.1-2.1c.3-.3.7-.4 1-.2 1.2.5 2.5.8 3.9.8.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.3c.6 0 1 .4 1 1 0 1.4.3 2.7.8 3.9.1.3.1.7-.2 1l-2.1 2.1z"/></svg></span><span class="channel-label-txt">Phone</span><input class="fi" id="cph" placeholder="+911234567890" /></div>
-      <div class="channel-input-row"><span class="channel-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.3 3h3l-6.6 7.5L21 21h-6.1l-4.8-6.3L4.6 21H1.5l7.1-8-7-10h6.2l4.4 5.8L17.3 3z"/></svg></span><span class="channel-label-txt">Twitter/X</span><input class="fi" id="ctx" placeholder="@username" /></div>
-    </div>
-    <div class="frow" style="margin-top:16px"><label>Primary/Floating Contact</label><select class="fsel" id="cprim"><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="instagram">Instagram</option><option value="email">Email</option><option value="phone">Phone</option></select></div>
-    <div class="frow"><label>Order Message</label><input class="fi" id="cmsg" value="Hi! I want to place an order." /></div>
-    <div class="step-nav"><button class="btn-back" onclick="go(5)">← Back</button><button class="btn-next" onclick="go(7)">Next →</button></div>
-  </div>
-
-    <!-- STEP 7: Payments & Checkout -->
-  <div class="step" id="s7">
-    <div class="step-label">Step 7 of 9</div>
-    <div class="step-title">Payments &amp; Checkout</div>
-    <div class="step-desc">Pick which payment options customers see at checkout. Turn on as many as you like — customers choose one at checkout. Cash on Delivery and Chat/Social are free and need no setup.</div>
-
-    <div class="toggle-row"><div><div class="toggle-label">Cash on Delivery</div><div class="toggle-sub">Pay when the order arrives</div></div><label class="toggle"><input type="checkbox" id="pmCod" checked><div class="ttrack"></div></label></div>
-    <div class="toggle-row"><div><div class="toggle-label">Order via Chat / Social</div><div class="toggle-sub">Uses your contact channels from Step 6</div></div><label class="toggle"><input type="checkbox" id="pmSocial" checked><div class="ttrack"></div></label></div>
-    <div class="toggle-row"><div><div class="toggle-label">Card Payment (Stripe)</div><div class="toggle-sub">Requires Vercel hosting — see VERCEL-SETUP.md</div></div><label class="toggle"><input type="checkbox" id="pmStripe"><div class="ttrack"></div></label></div>
-    <div class="frow" style="margin-top:2px"><label>Stripe Publishable Key <sub>(pk_live_… or pk_test_…)</sub></label><input class="fi" id="pmStripeKey" placeholder="pk_live_…" /></div>
-
-    <div class="toggle-row" style="margin-top:10px"><div><div class="toggle-label">PayPal</div><div class="toggle-sub">Works on any hosting, no backend needed</div></div><label class="toggle"><input type="checkbox" id="pmPaypal"><div class="ttrack"></div></label></div>
-    <div class="two">
-      <div class="frow"><label>PayPal Client ID</label><input class="fi" id="pmPaypalId" placeholder="Ae1B2c3D…" /></div>
-      <div class="frow"><label>Currency</label><input class="fi" id="pmPaypalCur" value="USD" placeholder="USD" /></div>
+  <main class="page">
+    <div class="intro">
+      <p class="eyebrow">Store setup</p>
+      <h1>Run the store.</h1>
+      <p>Edit the content your storefront uses, then download the updated <strong>config.json</strong> and upload it to the repository root. Existing settings are loaded into this form first, so blank fields keep their current value.</p>
     </div>
 
-    <div class="toggle-row"><div><div class="toggle-label">Razorpay (UPI / Cards / Bank)</div><div class="toggle-sub">Works on any hosting, no backend needed</div></div><label class="toggle"><input type="checkbox" id="pmRazorpay"><div class="ttrack"></div></label></div>
-    <div class="frow"><label>Razorpay Key ID</label><input class="fi" id="pmRazorpayKey" placeholder="rzp_live_…" /></div>
+    <div class="progress" id="progress"></div>
 
-    <div class="hint" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;display:inline-block;vertical-align:-2px"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg> Card payment needs a real payment processor account — none of this is optional setup on our end, but all three have free signup. Customer name/phone/address are always collected at checkout and saved to <strong>orders.json</strong>, visible in <strong>/admin.html</strong> regardless of which payment method is used.</div>
+    <section class="step active" data-step="1">
+      <p class="eyebrow">Step 1 of 7</p>
+      <h2 class="step-title">Store &amp; brand</h2>
+      <p class="step-desc">Name, tagline and the brand files used across the site.</p>
+      <div class="grid2">
+        <div class="frow"><label for="sName">Store name</label><input class="fi" id="sName" placeholder="Bulk Electronics"></div>
+        <div class="frow"><label for="sTag">Tagline</label><input class="fi" id="sTag" placeholder="Wholesale electronics from Indian makers."></div>
+      </div>
+      <div class="frow"><label for="sLogo">Logo path</label><input class="fi" id="sLogo" placeholder="assets/brand/logo/logo-primary.svg"></div>
+      <div class="frow"><label for="sLogoRev">Reversed logo path</label><input class="fi" id="sLogoRev" placeholder="assets/brand/logo/logo-reversed.svg"></div>
+      <div class="frow"><label for="sFav">Favicon path</label><input class="fi" id="sFav" placeholder="assets/brand/favicons/favicon.svg"></div>
+      <div class="grid3">
+        <div class="frow"><label for="sCurrency">Currency code</label><input class="fi" id="sCurrency" placeholder="INR"></div>
+        <div class="frow"><label for="sSymbol">Currency symbol</label><input class="fi" id="sSymbol" placeholder="₹"></div>
+        <div class="frow"><label for="sLocale">Locale</label><input class="fi" id="sLocale" placeholder="en-IN"></div>
+      </div>
+      <div class="frow"><label for="sDecimals">Price decimals</label><input class="fi" id="sDecimals" type="number" min="0" max="2" placeholder="0"></div>
+      <div class="step-nav"><span></span><button class="btn next" type="button" onclick="go(2)">Next</button></div>
+    </section>
 
-    <div class="two" style="margin-top:6px">
-      <div class="frow"><label>Require Phone Number?</label><select class="fsel" id="ckReqPhone"><option value="true">Yes</option><option value="false">No</option></select></div>
-      <div class="frow"><label>Require Email?</label><select class="fsel" id="ckReqEmail"><option value="false">No</option><option value="true">Yes</option></select></div>
-    </div>
+    <section class="step" data-step="2">
+      <p class="eyebrow">Step 2 of 7</p>
+      <h2 class="step-title">Design tokens</h2>
+      <p class="step-desc">Colours and type are written to CSS variables at runtime. The storefront is designed for the light theme.</p>
+      <div class="grid2">
+        <div class="frow"><label for="dTheme">Theme</label><select class="fsel" id="dTheme"><option value="light">Light</option><option value="dark">Dark (advanced)</option></select></div>
+        <div class="frow"><label for="dButton">Button style</label><select class="fsel" id="dButton"><option value="pill">Pill</option><option value="rounded">Rounded</option><option value="sharp">Sharp</option></select></div>
+      </div>
+      <div class="grid2">
+        <div class="frow"><label for="dPrimary">Ink / primary</label><div class="color-row"><input class="fi" id="dPrimary" oninput="syncColor('dPrimary','dPrimaryP')"><input class="cpick" type="color" id="dPrimaryP" oninput="syncColor('dPrimaryP','dPrimary')"></div></div>
+        <div class="frow"><label for="dAccent">Accent</label><div class="color-row"><input class="fi" id="dAccent" oninput="syncColor('dAccent','dAccentP')"><input class="cpick" type="color" id="dAccentP" oninput="syncColor('dAccentP','dAccent')"></div></div>
+        <div class="frow"><label for="dOnAccent">Text on accent</label><div class="color-row"><input class="fi" id="dOnAccent" oninput="syncColor('dOnAccent','dOnAccentP')"><input class="cpick" type="color" id="dOnAccentP" oninput="syncColor('dOnAccentP','dOnAccent')"></div></div>
+        <div class="frow"><label for="dText">Body text</label><div class="color-row"><input class="fi" id="dText" oninput="syncColor('dText','dTextP')"><input class="cpick" type="color" id="dTextP" oninput="syncColor('dTextP','dText')"></div></div>
+        <div class="frow"><label for="dMuted">Muted text</label><div class="color-row"><input class="fi" id="dMuted" oninput="syncColor('dMuted','dMutedP')"><input class="cpick" type="color" id="dMutedP" oninput="syncColor('dMutedP','dMuted')"></div></div>
+        <div class="frow"><label for="dBg">Page background</label><div class="color-row"><input class="fi" id="dBg" oninput="syncColor('dBg','dBgP')"><input class="cpick" type="color" id="dBgP" oninput="syncColor('dBgP','dBg')"></div></div>
+        <div class="frow"><label for="dSurface">Surface</label><div class="color-row"><input class="fi" id="dSurface" oninput="syncColor('dSurface','dSurfaceP')"><input class="cpick" type="color" id="dSurfaceP" oninput="syncColor('dSurfaceP','dSurface')"></div></div>
+        <div class="frow"><label for="dLine">Lines</label><div class="color-row"><input class="fi" id="dLine" oninput="syncColor('dLine','dLineP')"><input class="cpick" type="color" id="dLineP" oninput="syncColor('dLineP','dLine')"></div></div>
+        <div class="frow"><label for="dSuccess">Success</label><input class="fi" id="dSuccess" placeholder="#17181A"></div>
+        <div class="frow"><label for="dDanger">Danger</label><input class="fi" id="dDanger" placeholder="#B3261E"></div>
+      </div>
+      <div class="grid3">
+        <div class="frow"><label for="dDisplay">Display font</label><input class="fi" id="dDisplay" placeholder="Bebas Neue"></div>
+        <div class="frow"><label for="dBody">Body font</label><input class="fi" id="dBody" placeholder="Inter"></div>
+        <div class="frow"><label for="dRadius">Corner radius</label><input class="fi" id="dRadius" placeholder="0"></div>
+      </div>
+      <div class="step-nav"><button class="btn back" type="button" onclick="go(1)">Back</button><button class="btn next" type="button" onclick="go(3)">Next</button></div>
+    </section>
 
-    <div class="step-desc" style="margin-top:18px;margin-bottom:8px"><strong style="color:var(--text)">Order-confirmation screen</strong> — shown after checkout completes. Simplest option: skip these fields entirely and just drop <code>congrats.jpg</code> / <code>congrats.mp4</code> / <code>congrats.mp3</code> into the <strong>assets/congrats/</strong> folder after you download your site — it'll pick them up automatically. Only fill in the URL fields below if you'd rather link to externally-hosted media instead.</div>
-    <div class="frow"><label>Heading</label><input class="fi" id="cgHeading" value="Order Placed Successfully!" /></div>
-    <div class="frow"><label>Message</label><input class="fi" id="cgMessage" value="Thank you for shopping with us. We'll get your order ready right away." /></div>
-    <div class="frow"><label>Image URL <sub>(optional override — leave blank to use assets/congrats/congrats.jpg)</sub></label><input class="fi" id="cgImage" placeholder="https://…" /></div>
-    <div class="frow"><label>Video URL <sub>(optional override — leave blank to use assets/congrats/congrats.mp4; video wins over image)</sub></label><input class="fi" id="cgVideo" placeholder="https://…" /></div>
-    <div class="frow"><label>Audio URL <sub>(optional override — leave blank to use assets/congrats/congrats.mp3)</sub></label><input class="fi" id="cgAudio" placeholder="https://…" /></div>
+    <section class="step" data-step="3">
+      <p class="eyebrow">Step 3 of 7</p>
+      <h2 class="step-title">Homepage</h2>
+      <p class="step-desc">Hero slides, section copy and the price-list block. Use a new line in the headline to control the two-line display; the last line is shown in the accent colour.</p>
 
-    <div class="step-nav"><button class="btn-back" onclick="go(6)">← Back</button><button class="btn-next" onclick="go(8)">Next →</button></div>
-  </div>
+      <div class="grid2">
+        <div class="frow"><label for="h1Eyebrow">Slide 1 eyebrow</label><input class="fi" id="h1Eyebrow"></div>
+        <div class="frow"><label for="h1Image">Slide 1 image path</label><input class="fi" id="h1Image" placeholder="assets/hero/hero-1.jpg"></div>
+      </div>
+      <div class="frow"><label for="h1Headline">Slide 1 headline</label><textarea class="fta" id="h1Headline" rows="2"></textarea></div>
+      <div class="frow"><label for="h1Copy">Slide 1 copy</label><textarea class="fta" id="h1Copy" rows="2"></textarea></div>
+      <div class="grid2">
+        <div class="frow"><label for="h1Cta1">Slide 1 button 1 text</label><input class="fi" id="h1Cta1"></div>
+        <div class="frow"><label for="h1Cta1Url">Slide 1 button 1 URL</label><input class="fi" id="h1Cta1Url"></div>
+        <div class="frow"><label for="h1Cta2">Slide 1 button 2 text</label><input class="fi" id="h1Cta2"></div>
+        <div class="frow"><label for="h1Cta2Url">Slide 1 button 2 URL</label><input class="fi" id="h1Cta2Url"></div>
+      </div>
 
-  <!-- STEP 8: API Keys -->
-  <div class="step" id="s8">
-    <div class="step-label">Step 8 of 9</div>
-    <div class="step-title">API Keys</div>
-    <div class="step-desc">These power the admin dashboard — product storage and image uploads.</div>
-    <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;display:inline-block;vertical-align:-2px"><circle cx="8" cy="15" r="4"/><path d="m10.5 12.5 8-8M16 6l2 2M13 9l2 2"/></svg> <strong>GitHub Token:</strong> Settings → Developer settings → Tokens (classic) → Generate new token → tick <strong>repo</strong> scope.<br><br><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;display:inline-block;vertical-align:-2px"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> <strong>ImgBB Key:</strong> Free at <strong>api.imgbb.com</strong> — just sign up and copy your key.</div>
-    <div class="frow"><label>GitHub Repo <sub>username/repo-name</sub></label><input class="fi" id="s4repo" placeholder="johndoe/my-store" /></div>
-    <div class="frow"><label>GitHub Personal Access Token</label><input class="fi" id="s4token" placeholder="ghp_…" type="password" /></div>
-    <div class="frow"><label>ImgBB API Key</label><input class="fi" id="s4imgbb" placeholder="your-imgbb-api-key" /></div>
-    <div class="frow"><label>Admin Password <sub>(for admin.html)</sub></label><input class="fi" id="s4pw" placeholder="Choose a strong password" type="password" /></div>
-    <div class="step-nav"><button class="btn-back" onclick="go(7)">← Back</button><button class="btn-next" onclick="go(9)">Next →</button></div>
-  </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="frow"><label for="h2Eyebrow">Slide 2 eyebrow</label><input class="fi" id="h2Eyebrow"></div>
+        <div class="frow"><label for="h2Image">Slide 2 image path</label><input class="fi" id="h2Image" placeholder="assets/hero/hero-2.jpg"></div>
+      </div>
+      <div class="frow"><label for="h2Headline">Slide 2 headline</label><textarea class="fta" id="h2Headline" rows="2"></textarea></div>
+      <div class="frow"><label for="h2Copy">Slide 2 copy</label><textarea class="fta" id="h2Copy" rows="2"></textarea></div>
+      <div class="grid2">
+        <div class="frow"><label for="h2Cta1">Slide 2 button 1 text</label><input class="fi" id="h2Cta1"></div>
+        <div class="frow"><label for="h2Cta1Url">Slide 2 button 1 URL</label><input class="fi" id="h2Cta1Url"></div>
+        <div class="frow"><label for="h2Cta2">Slide 2 button 2 text</label><input class="fi" id="h2Cta2"></div>
+        <div class="frow"><label for="h2Cta2Url">Slide 2 button 2 URL</label><input class="fi" id="h2Cta2Url"></div>
+      </div>
+      <div class="grid3" style="margin-top:6px">
+        <div class="frow"><label for="hAutoplay">Autoplay</label><select class="fsel" id="hAutoplay"><option value="true">Yes</option><option value="false">No</option></select></div>
+        <div class="frow"><label for="hInterval">Interval (ms)</label><input class="fi" id="hInterval" type="number" min="2500" step="500"></div>
+        <div class="frow"><label for="hMeta">Hero meta labels</label><input class="fi" id="hMeta" placeholder="Bulk pricing, Direct from Indian makers"></div>
+      </div>
 
-  <!-- STEP 9: Hero & Features -->
-  <div class="step" id="s9">
-    <div class="step-label">Step 9 of 9</div>
-    <div class="step-title">Hero &amp; Features</div>
-    <div class="step-desc">Customize the homepage hero and toggle features on/off. Applies to the Default template — the other 6 templates have their own hero text baked in but read the same product/contact data.</div>
-    <div class="frow"><label>Hero Headline</label><input class="fi" id="s5h" placeholder="Welcome to My Store" /></div>
-    <div class="frow"><label>Hero Subheadline</label><input class="fi" id="s5sub" placeholder="Discover amazing products at unbeatable prices." /></div>
-    <div class="frow"><label>Hero Button Text</label><input class="fi" id="s5cta" value="Shop Now" /></div>
-    <div style="margin-top:18px">
-      <div class="toggle-row"><div><div class="toggle-label">Cart + Checkout</div><div class="toggle-sub">Full cart → checkout flow</div></div><label class="toggle"><input type="checkbox" id="f-cart" checked><div class="ttrack"></div></label></div>
-      <div class="toggle-row"><div><div class="toggle-label">Search Bar</div></div><label class="toggle"><input type="checkbox" id="f-search" checked><div class="ttrack"></div></label></div>
-      <div class="toggle-row"><div><div class="toggle-label">Category Filters</div></div><label class="toggle"><input type="checkbox" id="f-cats" checked><div class="ttrack"></div></label></div>
-      <div class="toggle-row"><div><div class="toggle-label">Related Products</div></div><label class="toggle"><input type="checkbox" id="f-related" checked><div class="ttrack"></div></label></div>
-      <div class="toggle-row"><div><div class="toggle-label">Product Specs Table</div></div><label class="toggle"><input type="checkbox" id="f-specs" checked><div class="ttrack"></div></label></div>
-      <div class="toggle-row"><div><div class="toggle-label">Floating Contact Button</div><div class="toggle-sub">Quick contact widget on all pages</div></div><label class="toggle"><input type="checkbox" id="f-float" checked><div class="ttrack"></div></label></div>
-    </div>
-    <div class="step-nav"><button class="btn-back" onclick="go(8)">← Back</button><button class="btn-next" onclick="generate()">Generate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:12px;height:12px;display:inline-block;vertical-align:-1px"><path d="m5 12 5 5 9-10"/></svg></button></div>
-  </div>
+      <div class="toggles">
+        <div class="toggle-row"><div><strong>Featured products</strong><span class="sub">Product grid near the top</span></div><label class="switch"><input type="checkbox" id="hsFeatured"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Editorial band</strong><span class="sub">Dark image-and-copy band</span></div><label class="switch"><input type="checkbox" id="hsEditorial"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Categories</strong><span class="sub">Category cards from products</span></div><label class="switch"><input type="checkbox" id="hsCategories"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Delivery strip</strong></div><label class="switch"><input type="checkbox" id="hsDelivery"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Price-list block</strong></div><label class="switch"><input type="checkbox" id="hsPriceList"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Reviews</strong><span class="sub">Only appears when reviews are added</span></div><label class="switch"><input type="checkbox" id="hsReviews"><i></i></label></div>
+      </div>
 
-  <!-- RESULT -->
-  <div class="result" id="result">
-    <div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div>
-    <h2>Your config.json is ready!</h2>
-    <p>Download and upload it to the root of your GitHub repo. Your store updates in ~30 seconds.</p>
-    <div class="json-out" id="jsonOut"></div>
-    <button class="dl-btn" onclick="download()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;display:inline-block;vertical-align:-2px"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Download config.json</button>
-    <button class="cp-btn" onclick="copyJSON()">Copy to Clipboard</button>
-    <div class="next-steps">
-      <div class="ns-item"><div class="ns-num">1</div><div>Upload <strong>config.json</strong> to your GitHub repo root (replace existing)</div></div>
-      <div class="ns-item"><div class="ns-num">2</div><div>Settings → Pages → Source → <strong>GitHub Actions</strong> → Save (skip if using Vercel)</div></div>
-      <div class="ns-item"><div class="ns-num">3</div><div>Run the template cleanup command from Step 2 if you haven't already, to remove the templates you're not using</div></div>
-      <div class="ns-item"><div class="ns-num">4</div><div>Visit <strong>/admin.html</strong> → log in → add products with multi-image upload</div></div>
-      <div class="ns-item"><div class="ns-num">5</div><div>Orders appear automatically in <strong>/admin.html → Orders</strong> as customers check out — <strong>orders.json</strong> is created for you, no setup needed</div></div>
-      <div class="ns-item"><div class="ns-num">6</div><div>If you enabled card payments, customer data includes names/phone/addresses — use <strong>Vercel + a private repo</strong> (see VERCEL-SETUP.md), not public GitHub Pages</div></div>
-    </div>
-  </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="frow"><label for="hFeaturedCount">Featured product count</label><input class="fi" id="hFeaturedCount" type="number" min="1"></div>
+        <div class="frow"><label for="hUmessage">Utility bar message</label><input class="fi" id="hUmessage"></div>
+      </div>
+      <div class="frow"><label for="hTicker">Ticker items (one per line)</label><textarea class="fta" id="hTicker" rows="3"></textarea></div>
 
-</div>
-<script>
-  let generated = null;
+      <div class="grid2">
+        <div class="frow"><label for="cFeatEyebrow">Featured eyebrow</label><input class="fi" id="cFeatEyebrow"></div>
+        <div class="frow"><label for="cFeatTitle">Featured title</label><input class="fi" id="cFeatTitle"></div>
+      </div>
+      <div class="frow"><label for="cFeatIntro">Featured intro</label><input class="fi" id="cFeatIntro"></div>
+      <div class="grid2">
+        <div class="frow"><label for="cFeatLink">Featured link text</label><input class="fi" id="cFeatLink"></div>
+        <div class="frow"><label for="cCatEyebrow">Categories eyebrow</label><input class="fi" id="cCatEyebrow"></div>
+      </div>
+      <div class="grid2">
+        <div class="frow"><label for="cCatTitle">Categories title</label><input class="fi" id="cCatTitle"></div>
+        <div class="frow"><label for="cCatLink">Categories link text</label><input class="fi" id="cCatLink"></div>
+      </div>
+      <div class="grid2">
+        <div class="frow"><label for="cEdEyebrow">Editorial eyebrow</label><input class="fi" id="cEdEyebrow"></div>
+        <div class="frow"><label for="cEdTitle">Editorial title</label><input class="fi" id="cEdTitle"></div>
+      </div>
+      <div class="frow"><label for="cEdLede">Editorial copy</label><textarea class="fta" id="cEdLede" rows="2"></textarea></div>
+      <div class="grid2">
+        <div class="frow"><label for="cEdBtn">Editorial button text</label><input class="fi" id="cEdBtn"></div>
+        <div class="frow"><label for="cEdUrl">Editorial button URL</label><input class="fi" id="cEdUrl"></div>
+      </div>
+      <div class="grid2">
+        <div class="frow"><label for="cDelEyebrow">Delivery eyebrow</label><input class="fi" id="cDelEyebrow"></div>
+        <div class="frow"><label for="cDelTitle">Delivery title</label><input class="fi" id="cDelTitle"></div>
+      </div>
+      <div class="frow"><label for="cDelCopy">Delivery copy</label><input class="fi" id="cDelCopy"></div>
+      <div class="grid2">
+        <div class="frow"><label for="cPriceEyebrow">Price-list eyebrow</label><input class="fi" id="cPriceEyebrow"></div>
+        <div class="frow"><label for="cPriceTitle">Price-list title</label><input class="fi" id="cPriceTitle"></div>
+      </div>
+      <div class="frow"><label for="cPriceCopy">Price-list copy</label><input class="fi" id="cPriceCopy"></div>
+      <div class="grid3">
+        <div class="frow"><label for="cPricePlaceholder">Email placeholder</label><input class="fi" id="cPricePlaceholder"></div>
+        <div class="frow"><label for="cPriceBtn">Button text</label><input class="fi" id="cPriceBtn"></div>
+        <div class="frow"><label for="cPriceBtnUrl">Button URL</label><input class="fi" id="cPriceBtnUrl"></div>
+      </div>
+      <div class="frow"><label for="cReviews">Reviews (JSON array)</label><textarea class="fta mono" id="cReviews" rows="3" placeholder='[{"rating":5,"quote":"...","author":"..."}]'></textarea></div>
+      <div class="step-nav"><button class="btn back" type="button" onclick="go(2)">Back</button><button class="btn next" type="button" onclick="go(4)">Next</button></div>
+    </section>
 
-  // ── TEMPLATES ─────────────────────────────────────────────────────────
-  const TEMPLATES = [
-    { id:1, name:'Default',    desc:'Clean general-purpose store',            files:['index.html','product.html','cart.html','checkout.html'] },
-    { id:2, name:'Velocity',   desc:'Bold sportswear / multi-product',        files:['index2.html','product2.html','cart2.html','checkout2.html'] },
-    { id:3, name:'Essentials', desc:'Minimal clothing brand',                 files:['index3.html','product3.html','cart3.html','checkout3.html'] },
-    { id:4, name:'Pure',       desc:'Beauty / skincare',                      files:['index4.html','product4.html','cart4.html','checkout4.html'] },
-    { id:5, name:'Nova',       desc:'Dark electronics / tech store',          files:['index5.html','product5.html','cart5.html','checkout5.html'] },
-    { id:6, name:'Spotlight',  desc:'Single-product landing page',            files:['index6.html','product6.html','cart6.html','checkout6.html'] },
-    { id:7, name:'Noir',       desc:'Dark luxury streetwear / editorial',     files:['index7.html','product7.html','cart7.html','checkout7.html'] },
-  ];
-  let selectedTpl = 1;
+    <section class="step" data-step="4">
+      <p class="eyebrow">Step 4 of 7</p>
+      <h2 class="step-title">Contact &amp; checkout</h2>
+      <p class="step-desc">Channels power the floating button, product enquiries, the contact page and the chat order option. Clear a channel to disable it.</p>
+      <div class="grid2">
+        <div class="frow"><label for="cWhatsapp">WhatsApp</label><input class="fi" id="cWhatsapp" placeholder="+91..."></div>
+        <div class="frow"><label for="cTelegram">Telegram</label><input class="fi" id="cTelegram" placeholder="@username"></div>
+        <div class="frow"><label for="cInstagram">Instagram</label><input class="fi" id="cInstagram" placeholder="@username"></div>
+        <div class="frow"><label for="cFacebook">Facebook</label><input class="fi" id="cFacebook" placeholder="facebook.com/page"></div>
+        <div class="frow"><label for="cEmail">Email</label><input class="fi" id="cEmail" type="email"></div>
+        <div class="frow"><label for="cPhone">Phone</label><input class="fi" id="cPhone"></div>
+        <div class="frow"><label for="cTwitter">Twitter / X</label><input class="fi" id="cTwitter" placeholder="@username"></div>
+        <div class="frow"><label for="cPrimary">Primary channel</label><select class="fsel" id="cPrimary"><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="email">Email</option><option value="phone">Phone</option><option value="twitter">Twitter / X</option></select></div>
+      </div>
+      <div class="frow"><label for="cOrderMsg">Order message</label><textarea class="fta" id="cOrderMsg" rows="2"></textarea></div>
+      <div class="grid2">
+        <div class="frow"><label for="cFloating">Floating contact button</label><select class="fsel" id="cFloating"><option value="true">Shown</option><option value="false">Hidden</option></select></div>
+        <div class="frow"><label for="cFloatingChannel">Floating channel</label><select class="fsel" id="cFloatingChannel"><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="email">Email</option><option value="phone">Phone</option><option value="twitter">Twitter / X</option></select></div>
+      </div>
+      <div class="frow"><label for="ckDelivery">Checkout delivery note</label><textarea class="fta" id="ckDelivery" rows="2"></textarea></div>
+      <div class="frow"><label for="ckThank">Thank-you message</label><textarea class="fta" id="ckThank" rows="2"></textarea></div>
+      <div class="grid3">
+        <div class="frow"><label for="ckPhoneReq">Require phone</label><select class="fsel" id="ckPhoneReq"><option value="true">Yes</option><option value="false">No</option></select></div>
+        <div class="frow"><label for="ckEmailReq">Require email</label><select class="fsel" id="ckEmailReq"><option value="false">No</option><option value="true">Yes</option></select></div>
+        <div class="frow"><label for="ckShowId">Show order ID</label><select class="fsel" id="ckShowId"><option value="true">Yes</option><option value="false">No</option></select></div>
+      </div>
+      <div class="frow"><label for="ckCountry">Default country</label><input class="fi" id="ckCountry" placeholder="India"></div>
+      <div class="step-nav"><button class="btn back" type="button" onclick="go(3)">Back</button><button class="btn next" type="button" onclick="go(5)">Next</button></div>
+    </section>
 
-  function renderTplGrid() {
-    document.getElementById('tplGrid').innerHTML = TEMPLATES.map(t => `
-      <button type="button" class="tpl-card ${t.id===selectedTpl?'active':''}" onclick="selectTpl(${t.id})">
-        <div class="tname">${t.id}. ${t.name}</div>
-        <div class="tdesc">${t.desc}</div>
-      </button>`).join('');
-    updateCleanup();
-  }
+    <section class="step" data-step="5">
+      <p class="eyebrow">Step 5 of 7</p>
+      <h2 class="step-title">Catalogue &amp; bulk rules</h2>
+      <p class="step-desc">Product cards, shop copy and the default order step. Product-specific MOQ, step and price tiers are edited per product in the admin dashboard.</p>
+      <div class="grid2">
+        <div class="frow"><label for="bStep">Default order step</label><input class="fi" id="bStep" type="number" min="1"></div>
+        <div class="frow"><label for="bFrom">Show “from” price</label><select class="fsel" id="bFrom"><option value="true">Yes</option><option value="false">No</option></select></div>
+        <div class="frow"><label for="bTier">Show tier table</label><select class="fsel" id="bTier"><option value="true">Yes</option><option value="false">No</option></select></div>
+        <div class="frow"><label for="bMoq">Show MOQ tag</label><select class="fsel" id="bMoq"><option value="true">Yes</option><option value="false">No</option></select></div>
+      </div>
+      <div class="grid2">
+        <div class="frow"><label for="shopTitle">Shop title</label><input class="fi" id="shopTitle"></div>
+        <div class="frow"><label for="shopIntro">Shop intro</label><input class="fi" id="shopIntro"></div>
+      </div>
+      <div class="grid2">
+        <div class="frow"><label for="shopEmpty">Empty catalogue text</label><input class="fi" id="shopEmpty"></div>
+        <div class="frow"><label for="shopNoMatch">No-match text</label><input class="fi" id="shopNoMatch"></div>
+      </div>
+      <div class="grid3">
+        <div class="frow"><label for="pAdd">Add-to-cart label</label><input class="fi" id="pAdd"></div>
+        <div class="frow"><label for="pBuy">Buy-now label</label><input class="fi" id="pBuy"></div>
+        <div class="frow"><label for="pWa">Enquiry label</label><input class="fi" id="pWa"></div>
+      </div>
+      <div class="grid2">
+        <div class="frow"><label for="cartTitleC">Cart title</label><input class="fi" id="cartTitleC"></div>
+        <div class="frow"><label for="cartEmptyC">Empty cart text</label><input class="fi" id="cartEmptyC"></div>
+      </div>
+      <div class="frow"><label for="cartNoteC">Cart note</label><input class="fi" id="cartNoteC"></div>
+      <div class="grid2">
+        <div class="frow"><label for="aboutTitleC">About title</label><input class="fi" id="aboutTitleC"></div>
+        <div class="frow"><label for="contactTitleC">Contact title</label><input class="fi" id="contactTitleC"></div>
+      </div>
+      <div class="frow"><label for="aboutStoryC">About story</label><textarea class="fta" id="aboutStoryC" rows="2"></textarea></div>
+      <div class="frow"><label for="aboutMissionC">About mission</label><textarea class="fta" id="aboutMissionC" rows="2"></textarea></div>
+      <div class="frow"><label for="contactIntroC">Contact intro</label><textarea class="fta" id="contactIntroC" rows="2"></textarea></div>
+      <div class="step-nav"><button class="btn back" type="button" onclick="go(4)">Back</button><button class="btn next" type="button" onclick="go(6)">Next</button></div>
+    </section>
 
-  function selectTpl(id) {
-    selectedTpl = id;
-    renderTplGrid();
-  }
+    <section class="step" data-step="6">
+      <p class="eyebrow">Step 6 of 7</p>
+      <h2 class="step-title">Business, payments &amp; access</h2>
+      <p class="step-desc">Business details feed the legal pages. Payment toggles control the checkout. API fields and admin password are only changed when you type a new value.</p>
+      <div class="grid2">
+        <div class="frow"><label for="busLegal">Legal name</label><input class="fi" id="busLegal"></div>
+        <div class="frow"><label for="busAddress">Address</label><input class="fi" id="busAddress"></div>
+        <div class="frow"><label for="busEmail">Support email</label><input class="fi" id="busEmail" type="email"></div>
+        <div class="frow"><label for="busPhone">Support phone</label><input class="fi" id="busPhone"></div>
+        <div class="frow"><label for="busReturns">Returns window (days)</label><input class="fi" id="busReturns" type="number" min="0"></div>
+        <div class="frow"><label for="busShipping">Shipping note</label><input class="fi" id="busShipping"></div>
+      </div>
+      <div class="frow"><label for="legalPrivacy">Extra privacy notes</label><textarea class="fta" id="legalPrivacy" rows="2"></textarea></div>
+      <div class="frow"><label for="legalTerms">Extra terms notes</label><textarea class="fta" id="legalTerms" rows="2"></textarea></div>
+      <div class="frow"><label for="legalReturns">Returns policy notes</label><textarea class="fta" id="legalReturns" rows="2"></textarea></div>
 
-  function updateCleanup() {
-    const chosen = TEMPLATES.find(t => t.id === selectedTpl);
-    document.getElementById('ctplName').textContent = `${chosen.id}. ${chosen.name}`;
-    const others = TEMPLATES.filter(t => t.id !== selectedTpl);
-    const filesToRemove = others.flatMap(t => t.files);
-    const foldersToRemove = others.filter(t => t.id !== 1).map(t => `assets/templates/template${t.id}`);
-    let cmd = `rm ${filesToRemove.join(' ')}`;
-    if (foldersToRemove.length) cmd += `\nrm -rf ${foldersToRemove.join(' ')}`;
-    cmd += `\ngit add -A\ngit commit -m "Keep only ${chosen.name} template"\ngit push`;
-    document.getElementById('cleanupCmd').textContent = cmd;
-  }
+      <div class="toggles" style="margin-top:16px">
+        <div class="toggle-row"><div><strong>Cash on Delivery</strong><span class="sub">Free, no setup</span></div><label class="switch"><input type="checkbox" id="pmCod"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Order via chat</strong><span class="sub">Uses the contact channels above</span></div><label class="switch"><input type="checkbox" id="pmSocial"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Card (Stripe)</strong><span class="sub">Requires Vercel hosting</span></div><label class="switch"><input type="checkbox" id="pmStripe"><i></i></label></div>
+        <div class="toggle-row"><div><strong>PayPal</strong></div><label class="switch"><input type="checkbox" id="pmPaypal"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Razorpay</strong><span class="sub">UPI, cards and bank</span></div><label class="switch"><input type="checkbox" id="pmRazorpay"><i></i></label></div>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="frow"><label for="pmStripeKey">Stripe publishable key</label><input class="fi" id="pmStripeKey" placeholder="pk_live_…"></div>
+        <div class="frow"><label for="pmPaypalId">PayPal client ID</label><input class="fi" id="pmPaypalId"></div>
+        <div class="frow"><label for="pmPaypalCur">PayPal currency</label><input class="fi" id="pmPaypalCur" placeholder="INR"></div>
+        <div class="frow"><label for="pmRazorKey">Razorpay key ID</label><input class="fi" id="pmRazorKey"></div>
+      </div>
 
-  function copyCleanup() {
-    const text = document.getElementById('cleanupCmd').textContent;
-    navigator.clipboard.writeText(text).then(() => {
-      const b = event.target;
-      const old = b.textContent;
-      b.textContent = 'Copied!';
-      setTimeout(() => b.textContent = old, 1800);
-    });
-  }
+      <div class="hint" style="margin-top:14px"><strong>API &amp; admin:</strong> leave these blank to keep the values already in config.json. Entering an admin password replaces the stored admin hash.</div>
+      <div class="grid2">
+        <div class="frow"><label for="apiRepo">GitHub repo</label><input class="fi" id="apiRepo" placeholder="username/repo"></div>
+        <div class="frow"><label for="apiBranch">GitHub branch</label><input class="fi" id="apiBranch" placeholder="main"></div>
+        <div class="frow"><label for="apiToken">GitHub token</label><input class="fi" id="apiToken" type="password" placeholder="Leave blank to keep"></div>
+        <div class="frow"><label for="apiImgbb">ImgBB key</label><input class="fi" id="apiImgbb" type="password" placeholder="Leave blank to keep"></div>
+        <div class="frow"><label for="adminPw">New admin password</label><input class="fi" id="adminPw" type="password" placeholder="Leave blank to keep"></div>
+      </div>
 
-  // ── PASSWORD ENCODING (4-step chain — must match admin.html exactly) ─
-  function encodePassword(pw) {
-    let s = pw.split('').reverse().join('');
-    let xored = s.split('').map((c, i) =>
-      String.fromCharCode(c.charCodeAt(0) ^ (i + 13))
-    ).join('');
-    let hex = xored.split('').map(c =>
-      c.charCodeAt(0).toString(16).padStart(2, '0')
-    ).join('');
-    return btoa(hex);
-  }
-  function v(id) { return document.getElementById(id)?.value?.trim()||''; }
-  function chk(id) { return document.getElementById(id)?.checked??true; }
-  function sync(from, to) { const val = document.getElementById(from).value; document.getElementById(to).value = val; }
-  function updatePrimary(hex) { document.documentElement.style.setProperty('--primary', hex); }
+      <div class="toggles" style="margin-top:16px">
+        <div class="toggle-row"><div><strong>Search bar</strong></div><label class="switch"><input type="checkbox" id="fSearch"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Category filters</strong></div><label class="switch"><input type="checkbox" id="fCats"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Cart and checkout</strong></div><label class="switch"><input type="checkbox" id="fCart"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Related products</strong></div><label class="switch"><input type="checkbox" id="fRelated"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Product specs</strong></div><label class="switch"><input type="checkbox" id="fSpecs"><i></i></label></div>
+        <div class="toggle-row"><div><strong>Recently viewed</strong></div><label class="switch"><input type="checkbox" id="fRecent"><i></i></label></div>
+      </div>
+      <p class="status" id="buildStatus" role="status" aria-live="polite"></p>
+      <div class="step-nav"><button class="btn back" type="button" onclick="go(5)">Back</button><button class="btn next" type="button" onclick="buildAndReview()">Review config</button></div>
+    </section>
 
-  function go(n) {
-    const total = 9;
-    for (let i=1;i<=total;i++) {
-      document.getElementById('s'+i)?.classList.toggle('active', i===n);
-      const dot = document.getElementById('d'+i);
-      if (i<n){dot.className='pdot done';dot.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;display:inline-block;vertical-align:-1px"><path d="m5 12 5 5 9-10"/></svg>';}
-      else if(i===n){dot.className='pdot active';dot.textContent=i;}
-      else{dot.className='pdot';dot.textContent=i;}
-      if(i<total) document.getElementById('l'+i).className='pline'+(i<n?' done':'');
+    <section class="step" data-step="7">
+      <p class="eyebrow">Step 7 of 7</p>
+      <h2 class="step-title">Review &amp; download</h2>
+      <p class="step-desc">This is the full config.json. It is editable here — if you change something by hand, keep the JSON valid. Download or copy it, then replace the file at the repository root.</p>
+      <textarea class="json-out" id="jsonOut" spellcheck="false" aria-label="Generated config JSON"></textarea>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="result-actions">
+        <button class="btn next" type="button" onclick="downloadConfig()">Download config.json</button>
+        <button class="btn ghost" type="button" onclick="copyConfig()">Copy JSON</button>
+        <button class="btn back" type="button" onclick="go(6)">Back</button>
+      </div>
+      <ul class="steps-list">
+        <li><b>1</b><span>Replace <strong>config.json</strong> in the repository root with this file.</span></li>
+        <li><b>2</b><span>Add products in <strong>/admin.html</strong>. Use MOQ, step and price tiers per product.</span></li>
+        <li><b>3</b><span>Drop photos into <code>assets/hero</code>, <code>assets/editorial</code> and <code>assets/categories</code> using the names documented in <code>docs/PHOTOS-NEEDED.md</code>.</span></li>
+        <li><b>4</b><span>Upload contact channels, then test a product, cart, chat order and COD checkout.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    let BASE = {};
+    const totalSteps = 7;
+    const $ = id => document.getElementById(id);
+    const v = id => ($(id) ? $(id).value.trim() : '');
+    const num = (id, fallback) => { const n = Number(v(id)); return Number.isFinite(n) ? n : fallback; };
+    const bool = id => $(id) && $(id).checked;
+    const selBool = id => v(id) === 'true';
+
+    function get(path, fallback) {
+      const val = String(path).split('.').reduce((obj, key) => (obj == null ? undefined : obj[key]), BASE);
+      return val === undefined || val === null ? fallback : val;
     }
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
+    function arr(path, fallback) { const val = get(path, fallback); return Array.isArray(val) ? val : fallback; }
 
-  function generate() {
-    const channels = {};
-    const channelMap = {wa:'whatsapp',tg:'telegram',ig:'instagram',fb:'facebook',em:'email',ph:'phone',tx:'twitter'};
-    const checkoutChs = [];
-    Object.entries(channelMap).forEach(([k,name]) => {
-      const val = v('c'+k);
-      if (val) { channels[name]=val; checkoutChs.push(name); }
-    });
+    function syncColor(from, to) {
+      const value = $(from).value;
+      if (/^#[0-9a-f]{6}$/i.test(value)) $(to).value = value;
+    }
 
-    const chosenTpl = TEMPLATES.find(t => t.id === selectedTpl);
+    function set(id, value) { if ($(id)) $(id).value = value == null ? '' : value; }
+    function setBool(id, value) { if ($(id)) $(id).checked = !!value; }
+    function setSelect(id, value) { if ($(id)) $(id).value = String(value); }
 
-    generated = {
-      store:{ name:v('s1name')||'My Store', tagline:v('s1tag'), logo:'', favicon:'', currency:v('s1cur')||'USD', currencySymbol:v('s1sym')||'$', template:`${chosenTpl.id} - ${chosenTpl.name}` },
-      design:{ theme:document.getElementById('s2theme').value, primaryColor:v('s2color')||'#6366f1', accentColor:v('s2acc')||'#f59e0b', successColor:v('s2success')||'#22c55e', dangerColor:v('s2danger')||'#ef4444', bgColor:'', cardColor:'', headingFont:v('s2hf')||'Syne', bodyFont:v('s2bf')||'DM Sans', borderRadius:'16', buttonStyle:document.getElementById('s2btn').value, heroStyle:'gradient', cardHoverEffect:'lift', productColumns:4 },
-      announcement:{ enabled:false, text:'Free shipping on all orders above $50!', bgColor:'#f59e0b', textColor:'#000000' },
-      hero:{ enabled:true, headline:v('s5h')||'Welcome to My Store', subheadline:v('s5sub'), ctaText:v('s5cta')||'Shop Now', ctaUrl:'#products', backgroundImage:'' },
-      contact:{ channels, primaryChannel:v('cprim')||'whatsapp', checkoutChannels:checkoutChs.slice(0,4), orderMessage:v('cmsg')||'Hi! I want to place an order.', floatingButton:chk('f-float'), floatingChannel:v('cprim')||'whatsapp' },
-      checkout:{ paymentMethod:'cod', deliveryNote:'Our team will contact you to confirm your delivery address and timing.', showOrderId:true, thankYouMessage:'Thank you for your order! We will be in touch shortly.', requirePhone: document.getElementById('ckReqPhone').value==='true', requireEmail: document.getElementById('ckReqEmail').value==='true', defaultCountry:'' },
-      payments:{
-        methods:{ cod:chk('pmCod'), social:chk('pmSocial'), stripe:chk('pmStripe'), paypal:chk('pmPaypal'), razorpay:chk('pmRazorpay') },
-        order:['cod','social','stripe','paypal','razorpay'],
-        stripe:{ publishableKey:v('pmStripeKey'), note:'Requires Vercel hosting. Set STRIPE_SECRET_KEY as a Vercel Environment Variable — see VERCEL-SETUP.md.' },
-        paypal:{ clientId:v('pmPaypalId'), currency:v('pmPaypalCur')||'USD' },
-        razorpay:{ keyId:v('pmRazorpayKey') },
-      },
-      congrats:{ heading:v('cgHeading')||'Order Placed Successfully!', message:v('cgMessage')||"Thank you for shopping with us. We'll get your order ready right away.", imageUrl:v('cgImage'), videoUrl:v('cgVideo'), audioUrl:v('cgAudio') },
-      features:{ search:chk('f-search'), categories:chk('f-cats'), cart:chk('f-cart'), relatedProducts:chk('f-related'), productSpecs:chk('f-specs'), stockBadge:true, floatingContact:chk('f-float'), recentlyViewed:true },
-      api:{ imgbbKey:v('s4imgbb')||'YOUR_IMGBB_KEY_HERE', githubToken:v('s4token')||'YOUR_GITHUB_TOKEN_HERE', githubRepo:v('s4repo')||'username/my-store', githubBranch:'main' },
-      admin:{ adminHash: encodePassword(v('s4pw')||'admin123') },
-      footer:{ tagline:v('s1name')||'My Store', showPoweredBy:true },
-      about:{ story:v('s6story'), mission:v('s6mission') },
-      business:{ legalName:v('s7legalname'), address:v('s7address'), supportEmail:v('s7email'), supportPhone:v('s7phone'), returnsWindowDays:v('s7returns')||'30', shippingNote:v('s7shipping')||'Orders are usually processed within 1-2 business days.' },
-      legal:{ privacyNotes:v('s7privacy'), termsNotes:v('s7terms'), returnsNotes:v('s7returnsnotes') }
-    };
+    function renderProgress(current) {
+      $('progress').innerHTML = Array.from({ length: totalSteps }, (_, i) => {
+        const n = i + 1;
+        const cls = n < current ? 'pdot done' : n === current ? 'pdot active' : 'pdot';
+        return '<span class="' + cls + '">' + n + '</span>';
+      }).join('');
+    }
 
-    document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
-    for(let i=1;i<=9;i++){const d=document.getElementById('d'+i);d.className='pdot done';d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:11px;height:11px;display:inline-block;vertical-align:-1px"><path d="m5 12 5 5 9-10"/></svg>';if(i<9)document.getElementById('l'+i).className='pline done';}
-    document.getElementById('result').style.display='block';
-    document.getElementById('jsonOut').textContent = JSON.stringify(generated, null, 2);
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
+    function go(n) {
+      document.querySelectorAll('.step').forEach(step => step.classList.toggle('active', Number(step.dataset.step) === n));
+      $('result') && $('result').classList.remove('active');
+      renderProgress(n);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-  function download() {
-    if (!generated) return;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(generated,null,2)],{type:'application/json'})); a.download='config.json'; a.click();
-  }
-  function copyJSON() {
-    if (!generated) return;
-    navigator.clipboard.writeText(JSON.stringify(generated,null,2)).then(()=>{
-      const b = document.querySelector('.cp-btn'); b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:12px;height:12px;display:inline-block;vertical-align:-1px"><path d="m5 12 5 5 9-10"/></svg> Copied!';
-      setTimeout(()=>b.textContent='Copy to Clipboard',2000);
-    });
-  }
+    function prefill() {
+      const store = BASE.store || {};
+      set('sName', store.name || 'Bulk Electronics');
+      set('sTag', store.tagline || '');
+      set('sLogo', store.logo || 'assets/brand/logo/logo-primary.svg');
+      set('sLogoRev', store.logoReversed || 'assets/brand/logo/logo-reversed.svg');
+      set('sFav', store.favicon || 'assets/brand/favicons/favicon.svg');
+      set('sCurrency', store.currency || 'INR');
+      set('sSymbol', store.currencySymbol || '₹');
+      set('sLocale', store.locale || 'en-IN');
+      set('sDecimals', store.priceDecimals == null ? 0 : store.priceDecimals);
 
-  renderTplGrid();
-</script>
+      const d = BASE.design || {};
+      setSelect('dTheme', d.theme || 'light');
+      set('dPrimary', d.primaryColor || '#17181A'); set('dPrimaryP', d.primaryColor || '#17181A');
+      set('dAccent', d.accentColor || '#E4572E'); set('dAccentP', d.accentColor || '#E4572E');
+      set('dOnAccent', d.onAccentColor || '#17181A'); set('dOnAccentP', d.onAccentColor || '#17181A');
+      set('dText', d.textColor || '#17181A'); set('dTextP', d.textColor || '#17181A');
+      set('dMuted', d.mutedColor || '#5F636A'); set('dMutedP', d.mutedColor || '#5F636A');
+      set('dBg', d.bgColor || '#FFFFFF'); set('dBgP', d.bgColor || '#FFFFFF');
+      set('dSurface', d.surfaceColor || '#F1EEE7'); set('dSurfaceP', d.surfaceColor || '#F1EEE7');
+      set('dLine', d.lineColor || '#E3DFD6'); set('dLineP', d.lineColor || '#E3DFD6');
+      set('dSuccess', d.successColor || '#17181A');
+      set('dDanger', d.dangerColor || '#B3261E');
+      set('dDisplay', d.displayFont || d.headingFont || 'Bebas Neue');
+      set('dBody', d.bodyFont || 'Inter');
+      setSelect('dButton', d.buttonStyle || 'pill');
+      set('dRadius', d.borderRadius == null ? 0 : d.borderRadius);
+
+      const hero = BASE.hero || {};
+      const slides = Array.isArray(hero.slides) ? hero.slides : [];
+      const s1 = slides[0] || {};
+      const s2 = slides[1] || {};
+      set('h1Eyebrow', s1.eyebrow || '');
+      set('h1Headline', s1.headline || hero.headline || '');
+      set('h1Copy', s1.copy || hero.subheadline || '');
+      set('h1Cta1', s1.cta1Text || hero.ctaText || '');
+      set('h1Cta1Url', s1.cta1Url || hero.ctaUrl || 'shop.html');
+      set('h1Cta2', s1.cta2Text || '');
+      set('h1Cta2Url', s1.cta2Url || '');
+      set('h1Image', s1.image || '');
+      set('h2Eyebrow', s2.eyebrow || '');
+      set('h2Headline', s2.headline || '');
+      set('h2Copy', s2.copy || '');
+      set('h2Cta1', s2.cta1Text || '');
+      set('h2Cta1Url', s2.cta1Url || '');
+      set('h2Cta2', s2.cta2Text || '');
+      set('h2Cta2Url', s2.cta2Url || '');
+      set('h2Image', s2.image || '');
+      setSelect('hAutoplay', hero.autoplay === false ? 'false' : 'true');
+      set('hInterval', hero.intervalMs || 5500);
+      set('hMeta', Array.isArray(hero.meta) ? hero.meta.join(', ') : '');
+      set('hFeaturedCount', (BASE.home && BASE.home.featuredCount) || 8);
+      set('hUmessage', (BASE.utilityBar && BASE.utilityBar.message) || '');
+      set('hTicker', (BASE.ticker && Array.isArray(BASE.ticker.items)) ? BASE.ticker.items.join('\n') : '');
+
+      const sections = (BASE.home && BASE.home.sections) || {};
+      setBool('hsFeatured', sections.featured !== false);
+      setBool('hsEditorial', sections.editorial !== false);
+      setBool('hsCategories', sections.categories !== false);
+      setBool('hsDelivery', sections.delivery !== false);
+      setBool('hsPriceList', sections.priceList !== false);
+      setBool('hsReviews', sections.reviews !== false);
+
+      const hc = (BASE.content && BASE.content.home) || {};
+      const feat = hc.featured || {};
+      set('cFeatEyebrow', feat.eyebrow || ''); set('cFeatTitle', feat.title || ''); set('cFeatIntro', feat.intro || ''); set('cFeatLink', feat.linkText || '');
+      const cat = hc.categories || {};
+      set('cCatEyebrow', cat.eyebrow || ''); set('cCatTitle', cat.title || ''); set('cCatLink', cat.linkText || '');
+      const ed = hc.editorial || {};
+      set('cEdEyebrow', ed.eyebrow || ''); set('cEdTitle', ed.title || ''); set('cEdLede', ed.lede || ''); set('cEdBtn', ed.buttonText || ''); set('cEdUrl', ed.buttonUrl || '');
+      const del = hc.delivery || {};
+      set('cDelEyebrow', del.eyebrow || ''); set('cDelTitle', del.title || ''); set('cDelCopy', del.copy || '');
+      const price = hc.priceList || {};
+      set('cPriceEyebrow', price.eyebrow || ''); set('cPriceTitle', price.title || ''); set('cPriceCopy', price.copy || ''); set('cPricePlaceholder', price.placeholder || ''); set('cPriceBtn', price.buttonText || ''); set('cPriceBtnUrl', price.buttonUrl || '');
+      set('cReviews', Array.isArray(hc.reviews) && hc.reviews.length ? JSON.stringify(hc.reviews, null, 2) : '');
+
+      const contact = BASE.contact || {};
+      const channels = contact.channels || {};
+      ['whatsapp','telegram','instagram','facebook','email','phone','twitter'].forEach(key => set('c' + key.charAt(0).toUpperCase() + key.slice(1), channels[key] || ''));
+      setSelect('cPrimary', contact.primaryChannel || 'whatsapp');
+      set('cOrderMsg', contact.orderMessage || '');
+      setSelect('cFloating', contact.floatingButton === false ? 'false' : 'true');
+      setSelect('cFloatingChannel', contact.floatingChannel || 'whatsapp');
+
+      const checkout = BASE.checkout || {};
+      set('ckDelivery', checkout.deliveryNote || '');
+      set('ckThank', checkout.thankYouMessage || '');
+      setSelect('ckPhoneReq', checkout.requirePhone === false ? 'false' : 'true');
+      setSelect('ckEmailReq', checkout.requireEmail === true ? 'true' : 'false');
+      setSelect('ckShowId', checkout.showOrderId === false ? 'false' : 'true');
+      set('ckCountry', checkout.defaultCountry || '');
+
+      const bulk = BASE.bulk || {};
+      set('bStep', bulk.defaultStep || 10);
+      setSelect('bFrom', bulk.showFromPrice === false ? 'false' : 'true');
+      setSelect('bTier', bulk.showTierTable === false ? 'false' : 'true');
+      setSelect('bMoq', bulk.showMoqTag === false ? 'false' : 'true');
+
+      const shop = (BASE.content && BASE.content.shop) || {};
+      set('shopTitle', shop.title || ''); set('shopIntro', shop.intro || ''); set('shopEmpty', shop.empty || ''); set('shopNoMatch', shop.noMatch || '');
+      const prod = (BASE.content && BASE.content.product) || {};
+      set('pAdd', prod.addToCart || ''); set('pBuy', prod.buyNow || ''); set('pWa', prod.whatsapp || '');
+      const cart = (BASE.content && BASE.content.cart) || {};
+      set('cartTitleC', cart.title || ''); set('cartEmptyC', cart.empty || ''); set('cartNoteC', cart.note || '');
+      const about = (BASE.content && BASE.content.about) || {};
+      set('aboutTitleC', about.title || ''); set('aboutStoryC', about.story || ''); set('aboutMissionC', about.mission || '');
+      const ct = (BASE.content && BASE.content.contact) || {};
+      set('contactTitleC', ct.title || ''); set('contactIntroC', ct.intro || '');
+
+      const business = BASE.business || {};
+      set('busLegal', business.legalName || ''); set('busAddress', business.address || ''); set('busEmail', business.supportEmail || ''); set('busPhone', business.supportPhone || '');
+      set('busReturns', business.returnsWindowDays || ''); set('busShipping', business.shippingNote || '');
+      const legal = BASE.legal || {};
+      set('legalPrivacy', legal.privacyNotes || ''); set('legalTerms', legal.termsNotes || ''); set('legalReturns', legal.returnsNotes || '');
+
+      const payments = BASE.payments || {};
+      const methods = payments.methods || {};
+      setBool('pmCod', methods.cod !== false);
+      setBool('pmSocial', methods.social !== false);
+      setBool('pmStripe', methods.stripe === true);
+      setBool('pmPaypal', methods.paypal === true);
+      setBool('pmRazorpay', methods.razorpay === true);
+      set('pmStripeKey', (payments.stripe && payments.stripe.publishableKey) || '');
+      set('pmPaypalId', (payments.paypal && payments.paypal.clientId) || '');
+      set('pmPaypalCur', (payments.paypal && payments.paypal.currency) || 'INR');
+      set('pmRazorKey', (payments.razorpay && payments.razorpay.keyId) || '');
+
+      const api = BASE.api || {};
+      set('apiRepo', ''); set('apiBranch', ''); set('apiToken', ''); set('apiImgbb', '');
+      $('apiRepo').placeholder = api.githubRepo || 'username/repo';
+      $('apiBranch').placeholder = api.githubBranch || 'main';
+      $('apiToken').placeholder = api.githubToken && !/^YOUR_/.test(api.githubToken) ? 'Set — leave blank to keep' : 'Leave blank to keep';
+      $('apiImgbb').placeholder = api.imgbbKey && !/^YOUR_/.test(api.imgbbKey) ? 'Set — leave blank to keep' : 'Leave blank to keep';
+
+      const features = BASE.features || {};
+      setBool('fSearch', features.search !== false);
+      setBool('fCats', features.categories !== false);
+      setBool('fCart', features.cart !== false);
+      setBool('fRelated', features.relatedProducts !== false);
+      setBool('fSpecs', features.productSpecs !== false);
+      setBool('fRecent', features.recentlyViewed !== false);
+    }
+
+    function encodePassword(pw) {
+      const reversed = pw.split('').reverse().join('');
+      const xored = reversed.split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ (i + 13))).join('');
+      const hex = xored.split('').map(c => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
+      return btoa(hex);
+    }
+
+    function clone(value) { return JSON.parse(JSON.stringify(value)); }
+
+    function buildConfig() {
+      const cfg = clone(BASE);
+      cfg.store = cfg.store || {};
+      Object.assign(cfg.store, {
+        name: v('sName') || 'Bulk Electronics', tagline: v('sTag'), logo: v('sLogo'), logoReversed: v('sLogoRev'),
+        favicon: v('sFav'), currency: v('sCurrency') || 'INR', currencySymbol: v('sSymbol') || '₹',
+        locale: v('sLocale') || 'en-IN', priceDecimals: num('sDecimals', 0)
+      });
+
+      cfg.design = cfg.design || {};
+      Object.assign(cfg.design, {
+        theme: v('dTheme') || 'light', primaryColor: v('dPrimary') || '#17181A', accentColor: v('dAccent') || '#E4572E',
+        onAccentColor: v('dOnAccent') || '#17181A', textColor: v('dText') || '#17181A', mutedColor: v('dMuted') || '#5F636A',
+        bgColor: v('dBg') || '#FFFFFF', surfaceColor: v('dSurface') || '#F1EEE7', lineColor: v('dLine') || '#E3DFD6',
+        successColor: v('dSuccess') || '#17181A', dangerColor: v('dDanger') || '#B3261E',
+        displayFont: v('dDisplay') || 'Bebas Neue', bodyFont: v('dBody') || 'Inter', headingFont: v('dDisplay') || 'Bebas Neue',
+        buttonStyle: v('dButton') || 'pill', borderRadius: v('dRadius') || '0'
+      });
+
+      cfg.utilityBar = cfg.utilityBar || {};
+      cfg.utilityBar.enabled = v('hUmessage') !== '';
+      cfg.utilityBar.message = v('hUmessage');
+      cfg.ticker = cfg.ticker || {};
+      cfg.ticker.enabled = v('hTicker') !== '';
+      cfg.ticker.items = v('hTicker').split('\n').map(s => s.trim()).filter(Boolean);
+
+      cfg.hero = cfg.hero || {};
+      const slides = Array.isArray(cfg.hero.slides) ? cfg.hero.slides : [];
+      slides[0] = Object.assign({}, slides[0] || {}, {
+        image: v('h1Image'), eyebrow: v('h1Eyebrow'), headline: v('h1Headline'), copy: v('h1Copy'),
+        cta1Text: v('h1Cta1'), cta1Url: v('h1Cta1Url'), cta2Text: v('h1Cta2'), cta2Url: v('h1Cta2Url')
+      });
+      slides[1] = Object.assign({}, slides[1] || {}, {
+        image: v('h2Image'), eyebrow: v('h2Eyebrow'), headline: v('h2Headline'), copy: v('h2Copy'),
+        cta1Text: v('h2Cta1'), cta1Url: v('h2Cta1Url'), cta2Text: v('h2Cta2'), cta2Url: v('h2Cta2Url')
+      });
+      cfg.hero.slides = slides;
+      cfg.hero.headline = v('h1Headline').replace(/\\n|\n/g, ' ');
+      cfg.hero.subheadline = v('h1Copy');
+      cfg.hero.ctaText = v('h1Cta1');
+      cfg.hero.ctaUrl = v('h1Cta1Url');
+      cfg.hero.intervalMs = num('hInterval', 5500);
+      cfg.hero.autoplay = selBool('hAutoplay');
+      cfg.hero.meta = v('hMeta').split(',').map(s => s.trim()).filter(Boolean);
+
+      cfg.home = cfg.home || {};
+      cfg.home.featuredCount = num('hFeaturedCount', 8);
+      cfg.home.sections = {
+        featured: bool('hsFeatured'), editorial: bool('hsEditorial'), categories: bool('hsCategories'),
+        delivery: bool('hsDelivery'), priceList: bool('hsPriceList'), reviews: bool('hsReviews')
+      };
+
+      cfg.bulk = cfg.bulk || {};
+      Object.assign(cfg.bulk, {
+        defaultStep: num('bStep', 10), showFromPrice: selBool('bFrom'),
+        showTierTable: selBool('bTier'), showMoqTag: selBool('bMoq')
+      });
+
+      cfg.content = cfg.content || {};
+      cfg.content.home = cfg.content.home || {};
+      cfg.content.home.featured = Object.assign({}, cfg.content.home.featured, {
+        eyebrow: v('cFeatEyebrow'), title: v('cFeatTitle'), intro: v('cFeatIntro'), linkText: v('cFeatLink')
+      });
+      cfg.content.home.categories = Object.assign({}, cfg.content.home.categories, {
+        eyebrow: v('cCatEyebrow'), title: v('cCatTitle'), linkText: v('cCatLink')
+      });
+      cfg.content.home.editorial = Object.assign({}, cfg.content.home.editorial, {
+        eyebrow: v('cEdEyebrow'), title: v('cEdTitle'), lede: v('cEdLede'), buttonText: v('cEdBtn'), buttonUrl: v('cEdUrl')
+      });
+      cfg.content.home.delivery = Object.assign({}, cfg.content.home.delivery, {
+        eyebrow: v('cDelEyebrow'), title: v('cDelTitle'), copy: v('cDelCopy')
+      });
+      cfg.content.home.priceList = Object.assign({}, cfg.content.home.priceList, {
+        eyebrow: v('cPriceEyebrow'), title: v('cPriceTitle'), copy: v('cPriceCopy'),
+        placeholder: v('cPricePlaceholder'), buttonText: v('cPriceBtn'), buttonUrl: v('cPriceBtnUrl')
+      });
+      const reviewsRaw = v('cReviews');
+      if (reviewsRaw) {
+        const parsed = JSON.parse(reviewsRaw);
+        if (!Array.isArray(parsed)) throw new Error('Reviews must be a JSON array.');
+        cfg.content.home.reviews = parsed;
+      } else {
+        cfg.content.home.reviews = [];
+      }
+
+      const channelKeys = ['whatsapp','telegram','instagram','facebook','email','phone','twitter'];
+      const channels = {};
+      channelKeys.forEach(key => {
+        const value = v('c' + key.charAt(0).toUpperCase() + key.slice(1));
+        if (value) channels[key] = value;
+      });
+      cfg.contact = cfg.contact || {};
+      cfg.contact.channels = channels;
+      cfg.contact.primaryChannel = v('cPrimary') || 'whatsapp';
+      cfg.contact.checkoutChannels = channelKeys.filter(key => {
+        if (!cfg.contact.channels[key]) return false;
+        return ['whatsapp','telegram','instagram','facebook','email'].includes(key);
+      }).slice(0, 4);
+      cfg.contact.orderMessage = v('cOrderMsg');
+      cfg.contact.floatingButton = selBool('cFloating');
+      cfg.contact.floatingChannel = v('cFloatingChannel') || cfg.contact.primaryChannel;
+
+      cfg.checkout = cfg.checkout || {};
+      Object.assign(cfg.checkout, {
+        deliveryNote: v('ckDelivery'), thankYouMessage: v('ckThank'),
+        requirePhone: selBool('ckPhoneReq'), requireEmail: selBool('ckEmailReq'),
+        showOrderId: selBool('ckShowId'), defaultCountry: v('ckCountry')
+      });
+
+      cfg.content.shop = Object.assign({}, cfg.content.shop, {
+        title: v('shopTitle'), intro: v('shopIntro'), empty: v('shopEmpty'), noMatch: v('shopNoMatch')
+      });
+      cfg.content.product = Object.assign({}, cfg.content.product, {
+        addToCart: v('pAdd'), buyNow: v('pBuy'), whatsapp: v('pWa')
+      });
+      cfg.content.cart = Object.assign({}, cfg.content.cart, {
+        title: v('cartTitleC'), empty: v('cartEmptyC'), note: v('cartNoteC')
+      });
+      cfg.content.about = Object.assign({}, cfg.content.about, {
+        title: v('aboutTitleC'), story: v('aboutStoryC'), mission: v('aboutMissionC')
+      });
+      cfg.about = cfg.about || {};
+      cfg.about.story = v('aboutStoryC');
+      cfg.about.mission = v('aboutMissionC');
+      cfg.content.contact = Object.assign({}, cfg.content.contact, {
+        title: v('contactTitleC'), intro: v('contactIntroC')
+      });
+
+      cfg.business = cfg.business || {};
+      Object.assign(cfg.business, {
+        legalName: v('busLegal'), address: v('busAddress'), supportEmail: v('busEmail'),
+        supportPhone: v('busPhone'), returnsWindowDays: v('busReturns'), shippingNote: v('busShipping')
+      });
+      cfg.legal = cfg.legal || {};
+      Object.assign(cfg.legal, {
+        privacyNotes: v('legalPrivacy'), termsNotes: v('legalTerms'), returnsNotes: v('legalReturns')
+      });
+
+      cfg.payments = cfg.payments || {};
+      cfg.payments.methods = Object.assign({}, cfg.payments.methods, {
+        cod: bool('pmCod'), social: bool('pmSocial'), stripe: bool('pmStripe'), paypal: bool('pmPaypal'), razorpay: bool('pmRazorpay')
+      });
+      cfg.payments.stripe = Object.assign({}, cfg.payments.stripe, { publishableKey: v('pmStripeKey') });
+      cfg.payments.paypal = Object.assign({}, cfg.payments.paypal, { clientId: v('pmPaypalId'), currency: v('pmPaypalCur') || 'INR' });
+      cfg.payments.razorpay = Object.assign({}, cfg.payments.razorpay, { keyId: v('pmRazorKey') });
+
+      cfg.features = Object.assign({}, cfg.features, {
+        search: bool('fSearch'), categories: bool('fCats'), cart: bool('fCart'),
+        relatedProducts: bool('fRelated'), productSpecs: bool('fSpecs'), recentlyViewed: bool('fRecent')
+      });
+
+      cfg.api = cfg.api || {};
+      if (v('apiRepo')) cfg.api.githubRepo = v('apiRepo');
+      if (v('apiBranch')) cfg.api.githubBranch = v('apiBranch');
+      if (v('apiToken')) cfg.api.githubToken = v('apiToken');
+      if (v('apiImgbb')) cfg.api.imgbbKey = v('apiImgbb');
+      if (v('adminPw')) cfg.admin = { adminHash: encodePassword(v('adminPw')) };
+
+      return cfg;
+    }
+
+    function setBuildStatus(message, isError) {
+      const el = $('buildStatus');
+      if (!el) return;
+      el.textContent = message || '';
+      el.className = 'status' + (isError ? ' error' : '');
+    }
+
+    function buildAndReview() {
+      try {
+        const cfg = buildConfig();
+        $('jsonOut').value = JSON.stringify(cfg, null, 2);
+        $('status').textContent = '';
+        $('status').className = 'status';
+        setBuildStatus('');
+        go(7);
+      } catch (e) {
+        const message = e.message || 'Check the fields and try again.';
+        setBuildStatus(message, true);
+        $('status').textContent = message;
+        $('status').className = 'status error';
+      }
+    }
+
+    function readJson() {
+      try {
+        const parsed = JSON.parse($('jsonOut').value);
+        $('status').textContent = 'JSON is valid.';
+        $('status').className = 'status';
+        return parsed;
+      } catch (e) {
+        $('status').textContent = 'Invalid JSON: ' + e.message;
+        $('status').className = 'status error';
+        return null;
+      }
+    }
+
+    function downloadConfig() {
+      const parsed = readJson();
+      if (!parsed) return;
+      const blob = new Blob([JSON.stringify(parsed, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'config.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function copyConfig() {
+      const parsed = readJson();
+      if (!parsed) return;
+      navigator.clipboard.writeText(JSON.stringify(parsed, null, 2)).then(() => {
+        $('status').textContent = 'Copied config.json to the clipboard.';
+      }).catch(() => {
+        $('status').textContent = 'Copy failed. Select the JSON and copy it manually.';
+      });
+    }
+
+    (async function init() {
+      renderProgress(1);
+      try {
+        const res = await fetch('./config.json?' + Date.now(), { cache: 'no-store' });
+        if (res.ok) BASE = await res.json();
+      } catch (e) { BASE = {}; }
+      if (!BASE || typeof BASE !== 'object') BASE = {};
+      BASE.store = BASE.store || {};
+      BASE.design = BASE.design || {};
+      BASE.content = BASE.content || {};
+      BASE.content.home = BASE.content.home || {};
+      BASE.contact = BASE.contact || {};
+      BASE.checkout = BASE.checkout || {};
+      BASE.payments = BASE.payments || {};
+      BASE.api = BASE.api || {};
+      BASE.features = BASE.features || {};
+      BASE.business = BASE.business || {};
+      BASE.legal = BASE.legal || {};
+      prefill();
+      renderProgress(1);
+    })();
+  </script>
 </body>
 </html>
