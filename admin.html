@@ -190,6 +190,10 @@
           <div class="form-group"><label>Product Name *</label><input class="form-input" id="pName" placeholder="e.g. iPhone 15 Pro Max" /></div>
           <div class="form-group"><label>Price *</label><input class="form-input" id="pPrice" type="number" placeholder="29.99" /></div>
           <div class="form-group"><label>Original Price (for discount)</label><input class="form-input" id="pOldPrice" type="number" placeholder="39.99" /></div>
+          <div class="form-group"><label>Minimum Order (MOQ)</label><input class="form-input" id="pMoq" type="number" min="1" placeholder="10" /></div>
+          <div class="form-group"><label>Order Step</label><input class="form-input" id="pStep" type="number" min="1" placeholder="10" /></div>
+          <div class="form-group"><label>Unit</label><input class="form-input" id="pUnit" placeholder="pc" /></div>
+          <div class="form-group"><label>Lead Time</label><input class="form-input" id="pLeadTime" placeholder="3–5 days" /></div>
           <div class="form-group"><label>Category</label><input class="form-input" id="pCat" placeholder="Electronics" list="catList" /><datalist id="catList"></datalist></div>
           <div class="form-group"><label>Badge</label><input class="form-input" id="pBadge" placeholder="NEW / HOT / -20%" /></div>
           <div class="form-group">
@@ -204,6 +208,11 @@
           <div class="form-group full">
             <label>Specifications (JSON format)</label>
             <input class="form-input" id="pSpecs" placeholder='{"Brand":"Samsung","Color":"Black","Warranty":"1 Year"}' />
+          </div>
+          <div class="form-group full">
+            <label>Quantity tiers (JSON array)</label>
+            <textarea class="form-textarea" id="pTiers" placeholder='[{"min":10,"price":899},{"min":50,"price":799},{"min":100,"price":699}]'></textarea>
+            <p style="font-size:11px;color:var(--text3);margin-top:6px">Optional. The lowest tier becomes the “from” price; the cart uses the tier that matches the quantity.</p>
           </div>
           <div class="form-group full">
             <label>Featured</label>
@@ -436,7 +445,7 @@
   function renderStats() {
     const sym = CONFIG?.store?.currencySymbol || '$';
     const cats = new Set(PRODUCTS.map(p => p.category).filter(Boolean));
-    const total = PRODUCTS.reduce((s,p) => s + p.price, 0);
+    const total = PRODUCTS.reduce((s,p) => s + (Number(p.price) || 0), 0);
     document.getElementById('statP').textContent = PRODUCTS.length;
     document.getElementById('statC').textContent = cats.size;
     document.getElementById('statV').textContent = sym + total.toFixed(0);
@@ -480,7 +489,7 @@
         <td><div class="tbl-imgs">${imgs.slice(0,3).map(img=>`<img class="tbl-img" src="${img}" onerror="this.src='https://placehold.co/44x44/1a1a26/555570?text=?'" />`).join('')}${imgs.length>3?`<div style="width:44px;height:44px;background:var(--bg3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text3)">+${imgs.length-3}</div>`:''}</div></td>
         <td><div class="tbl-name">${p.name}</div>${p.badge?`<span style="font-size:10px;color:var(--accent);font-weight:700">${p.badge}</span>`:''}</td>
         <td style="color:var(--text2)">${p.category||'—'}</td>
-        <td><strong>${sym}${p.price}</strong>${p.oldPrice?`<span style="color:var(--text3);text-decoration:line-through;font-size:11px;display:block">${sym}${p.oldPrice}</span>`:''}</td>
+        <td><strong>${sym}${p.price}</strong>${p.oldPrice?`<span style="color:var(--text3);text-decoration:line-through;font-size:11px;display:block">${sym}${p.oldPrice}</span>`:''}${Number(p.moq)>1?`<span style="color:var(--text3);font-size:10px;display:block">MOQ ${p.moq}${p.step>1?` · step ${p.step}`:''}</span>`:''}${Array.isArray(p.tiers)&&p.tiers.length?`<span style="color:var(--accent);font-size:10px;display:block">${p.tiers.length} price tier${p.tiers.length>1?'s':''}</span>`:''}</td>
         <td style="font-size:12px">${stockMap[p.stock||'in_stock']||'In Stock'}</td>
         <td><button class="edit-btn" onclick="editProduct('${p.id}')">Edit</button><button class="del-btn" onclick="deleteProduct('${p.id}')">Delete</button></td>
       </tr>`;
@@ -545,11 +554,16 @@
     document.getElementById('pName').value = p.name || '';
     document.getElementById('pPrice').value = p.price ?? '';
     document.getElementById('pOldPrice').value = p.oldPrice ?? '';
+    document.getElementById('pMoq').value = p.moq ?? '';
+    document.getElementById('pStep').value = p.step ?? '';
+    document.getElementById('pUnit').value = p.unit || '';
+    document.getElementById('pLeadTime').value = p.leadTime || '';
     document.getElementById('pCat').value = p.category || '';
     document.getElementById('pBadge').value = p.badge || '';
     document.getElementById('pStock').value = p.stock || 'in_stock';
     document.getElementById('pDesc').value = p.description || '';
     document.getElementById('pSpecs').value = p.specs && Object.keys(p.specs).length ? JSON.stringify(p.specs) : '';
+    document.getElementById('pTiers').value = Array.isArray(p.tiers) && p.tiers.length ? JSON.stringify(p.tiers) : '';
     document.getElementById('pFeatured').value = p.featured ? 'true' : 'false';
     const imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
     document.getElementById('pImgUrls').value = imgs.join('\n');
@@ -576,6 +590,21 @@
     const price = parseFloat(document.getElementById('pPrice').value);
     if (!name) { toast('Product name is required', 'error'); return; }
     if (isNaN(price)) { toast('Valid price is required', 'error'); return; }
+    let tiers = [];
+    const tiersRaw = document.getElementById('pTiers').value.trim();
+    if (tiersRaw) {
+      try {
+        const parsed = JSON.parse(tiersRaw);
+        if (!Array.isArray(parsed)) throw new Error('not an array');
+        tiers = parsed.map(t => ({ min: parseInt(t.min, 10), price: Number(t.price) }))
+          .filter(t => Number.isFinite(t.min) && t.min > 0 && Number.isFinite(t.price) && t.price >= 0)
+          .sort((a, b) => a.min - b.min);
+        if (!tiers.length) throw new Error('empty');
+      } catch (e) {
+        toast('Tiers must be a JSON array like [{"min":10,"price":899}]', 'error');
+        return;
+      }
+    }
 
     const btn = document.getElementById('addBtn');
     const isEdit = !!editingId;
@@ -599,6 +628,11 @@
         category: document.getElementById('pCat').value.trim(),
         badge: document.getElementById('pBadge').value.trim(),
         stock: document.getElementById('pStock').value,
+        moq: parseInt(document.getElementById('pMoq').value, 10) || 1,
+        step: parseInt(document.getElementById('pStep').value, 10) || 1,
+        unit: document.getElementById('pUnit').value.trim() || 'pc',
+        leadTime: document.getElementById('pLeadTime').value.trim(),
+        tiers,
         description: document.getElementById('pDesc').value.trim(),
         specs,
         featured: document.getElementById('pFeatured').value === 'true',
@@ -635,7 +669,7 @@
 
   function clearForm() {
     editingId = null;
-    ['pName','pPrice','pOldPrice','pCat','pBadge','pDesc','pSpecs','pImgUrls'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+    ['pName','pPrice','pOldPrice','pMoq','pStep','pUnit','pLeadTime','pCat','pBadge','pDesc','pSpecs','pTiers','pImgUrls'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
     document.getElementById('pStock').value = 'in_stock';
     document.getElementById('pFeatured').value = 'false';
     document.getElementById('imgPreviewRow').innerHTML = '';
