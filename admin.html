@@ -309,14 +309,9 @@
       </div>
 
       <div class="card">
-        <h2>Templates <span style="font-size:.85rem;color:var(--text3);font-weight:400">— preview and clean up unused ones</span></h2>
-        <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px">Your store ships with 7 templates that all share this product catalog and config. Tap one to preview it live, then use the command below to remove the ones you don't want from your repo.</p>
-        <div id="tplPreviewGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px"></div>
-        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px">
-          <div style="font-size:12px;font-weight:700;margin-bottom:8px">Keep only <span id="tplCleanupName">Default</span> — run in Termux:</div>
-          <code id="tplCleanupCmd" style="display:block;background:#000;border-radius:8px;padding:12px;font-family:monospace;font-size:11px;color:#8fdc8f;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin-bottom:10px"></code>
-          <button onclick="copyTplCleanup()" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:50px;font-size:12px;cursor:pointer;font-family:var(--font-body)">Copy Command</button>
-        </div>
+        <h2>Store setup</h2>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:14px">Use the setup wizard to edit store identity, brand tokens, homepage content, contact channels, checkout and payments, then download the updated <strong style="color:var(--text)">config.json</strong>.</p>
+        <a href="setup.html" style="display:inline-flex;align-items:center;padding:9px 16px;border-radius:50px;background:var(--primary);color:#fff;font-size:13px;font-weight:600;text-decoration:none">Open setup wizard</a>
       </div>
     </div>
   </div>
@@ -355,7 +350,6 @@
       document.getElementById('authGate').style.display = 'none';
       document.getElementById('adminApp').style.display = 'block';
       loadAll();
-      renderTplPreview();
     }
   }
 
@@ -381,7 +375,6 @@
       document.getElementById('authGate').style.display = 'none';
       document.getElementById('adminApp').style.display = 'block';
       loadAll();
-      renderTplPreview();
     } else {
       document.getElementById('authError').style.display = 'block';
       document.getElementById('pwInput').value = '';
@@ -902,47 +895,6 @@
     t.className = 'toast show' + (type ? ' '+type : '');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
-  }
-
-  // ── TEMPLATES PREVIEW & CLEANUP ─────────────────────────────────────
-  const TEMPLATES = [
-    { id:1, name:'Default',    files:['index.html','product.html','cart.html','checkout.html'] },
-    { id:2, name:'Velocity',   files:['index2.html','product2.html','cart2.html','checkout2.html'] },
-    { id:3, name:'Essentials', files:['index3.html','product3.html','cart3.html','checkout3.html'] },
-    { id:4, name:'Pure',       files:['index4.html','product4.html','cart4.html','checkout4.html'] },
-    { id:5, name:'Nova',       files:['index5.html','product5.html','cart5.html','checkout5.html'] },
-    { id:6, name:'Spotlight',  files:['index6.html','product6.html','cart6.html','checkout6.html'] },
-    { id:7, name:'Noir',       files:['index7.html','product7.html','cart7.html','checkout7.html'] },
-  ];
-  let tplSelected = 1;
-
-  function renderTplPreview() {
-    const grid = document.getElementById('tplPreviewGrid');
-    if (!grid) return;
-    grid.innerHTML = TEMPLATES.map(t => `
-      <button onclick="setTplSelected(${t.id})" style="text-align:left;border:1px solid ${t.id===tplSelected?'var(--primary)':'var(--border)'};background:${t.id===tplSelected?'color-mix(in srgb,var(--primary) 12%,transparent)':'var(--bg3)'};border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--text);font-family:var(--font-body)">
-        <div style="font-family:var(--font-head);font-weight:700;font-size:.85rem;margin-bottom:2px">${t.id}. ${t.name}</div>
-        <a href="./${t.files[0]}" target="_blank" style="font-size:11px;color:var(--primary);text-decoration:none" onclick="event.stopPropagation()">Preview →</a>
-      </button>`).join('');
-    updateTplCleanup();
-  }
-  function setTplSelected(id) { tplSelected = id; renderTplPreview(); }
-  function updateTplCleanup() {
-    const chosen = TEMPLATES.find(t => t.id === tplSelected);
-    document.getElementById('tplCleanupName').textContent = `${chosen.id}. ${chosen.name}`;
-    const others = TEMPLATES.filter(t => t.id !== tplSelected);
-    const filesToRemove = others.flatMap(t => t.files);
-    const foldersToRemove = others.filter(t => t.id !== 1).map(t => `assets/templates/template${t.id}`);
-    let cmd = `rm ${filesToRemove.join(' ')}`;
-    if (foldersToRemove.length) cmd += `\nrm -rf ${foldersToRemove.join(' ')}`;
-    cmd += `\ngit add -A\ngit commit -m "Keep only ${chosen.name} template"\ngit push`;
-    document.getElementById('tplCleanupCmd').textContent = cmd;
-  }
-  function copyTplCleanup() {
-    navigator.clipboard.writeText(document.getElementById('tplCleanupCmd').textContent).then(() => {
-      const b = event.target; const old = b.textContent;
-      b.textContent = 'Copied!'; setTimeout(() => b.textContent = old, 1800);
-    });
   }
 
   boot();

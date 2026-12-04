@@ -1,195 +1,176 @@
-# AI Customization Guide
+# AI customization guide
 
-No coding needed. Paste this prompt into Claude, ChatGPT, or any AI to fully customize your store design and settings.
+Paste your current `config.json` into an AI, describe the change, and commit the updated JSON. The setup wizard at `/setup.html` is usually faster for content edits; use this guide for bulk rewrites or copy changes across many fields.
 
 ---
 
-## The Master Prompt (copy → paste into your AI)
+## Master prompt
 
-```
-I have an open-source e-commerce store called StorefrontKit.
+```text
+This is the config.json for my Bulk Electronics storefront.
 
-Here is my current config.json:
 [PASTE YOUR ENTIRE config.json HERE]
 
-Please update this config.json with the following:
+Update it with the following changes and return ONLY valid JSON, with no explanation or markdown.
 
-STORE:
-- Store name: [YOUR STORE NAME]
-- Tagline: [ONE LINE DESCRIPTION]
-- What I sell: [TYPE OF PRODUCTS]
-- Currency: [e.g. USD, INR, EUR, GBP]
-- Currency symbol: [e.g. $, ₹, €, £]
+STORE
+- Name: [STORE NAME]
+- Tagline: [ONE LINE]
+- Currency: [INR / USD / EUR]
+- Currency symbol: [₹ / $ / €]
+- Locale: [en-IN / en-US]
 
-DESIGN:
-- Theme: [Dark / Light]
-- Primary color: [COLOR NAME OR HEX CODE]
-- Accent color: [COLOR FOR BADGES/HIGHLIGHTS]
-- Heading font: [GOOGLE FONT NAME, e.g. Playfair Display, Oswald, Raleway]
-- Body font: [GOOGLE FONT NAME, e.g. Lato, Nunito, Poppins]
+DESIGN
+- Ink / primary color: [HEX]
+- Accent color: [HEX]
+- Page background: [HEX]
+- Surface color: [HEX]
+- Line color: [HEX]
+- Muted text color: [HEX]
+- Display font: [GOOGLE FONT]
+- Body font: [GOOGLE FONT]
 - Button style: [pill / rounded / sharp]
-- Card hover effect: [lift / glow / none]
 
-HERO SECTION:
-- Headline: [MAIN HEADING]
-- Subheadline: [SUPPORTING TEXT]
-- Button text: [e.g. Shop Now, Browse Collection, See Products]
+HOMEPAGE
+- Utility bar message: [TEXT]
+- Ticker items: [ITEM 1], [ITEM 2], [ITEM 3]
+- Hero slide 1 headline: [TEXT]
+- Hero slide 1 copy: [TEXT]
+- Hero slide 1 primary CTA: [TEXT] → [URL]
+- Featured section title: [TEXT]
+- Category section title: [TEXT]
+- Editorial section title and lede: [TEXT]
+- Delivery section title and copy: [TEXT]
+- Price-list section title and copy: [TEXT]
+- Reviews: [LEAVE EMPTY UNLESS REAL CUSTOMER REVIEWS EXIST]
 
-CONTACT CHANNELS (leave blank to disable):
-- WhatsApp: [PHONE WITH COUNTRY CODE, e.g. +911234567890]
-- Telegram: [@username]
-- Instagram: [@username]
-- Facebook: [page URL or username]
-- Email: [email address]
-- Phone: [phone number]
-- Twitter/X: [@username]
-- Primary channel for floating button: [whatsapp / telegram / instagram / email]
-- Channels to show on checkout page: [e.g. whatsapp, telegram, email]
+BULK SETTINGS
+- Default quantity step: [NUMBER]
+- Show from-price: [true / false]
+- Show tier table: [true / false]
+- Show MOQ tag: [true / false]
 
-ORDER MESSAGE (sent when customer places order):
-[e.g. "Hi! I want to order from your store."]
+CONTACT CHANNELS
+- WhatsApp: [NUMBER OR BLANK]
+- Telegram: [USERNAME OR BLANK]
+- Instagram: [USERNAME OR BLANK]
+- Facebook: [PAGE OR BLANK]
+- Email: [ADDRESS OR BLANK]
+- Phone: [NUMBER OR BLANK]
+- Twitter/X: [USERNAME OR BLANK]
+- Primary channel: [whatsapp / telegram / instagram / facebook / email / phone]
+- Order message: [TEXT]
 
-DELIVERY NOTE (shown on checkout):
-[e.g. "We'll call you within 2 hours to confirm your order and delivery."]
+CHECKOUT
+- Delivery note: [TEXT]
+- Thank-you message: [TEXT]
+- Require phone: [true / false]
+- Require email: [true / false]
+- Show order ID: [true / false]
+- Default country: [COUNTRY NAME]
 
-API KEYS (don't change if already set):
-- ImgBB key: [YOUR KEY]
-- GitHub token: [YOUR TOKEN]
-- GitHub repo: [username/repo-name]
-- Admin password: [YOUR PASSWORD]
+PAYMENTS
+- Cash on Delivery: [true / false]
+- Chat/social order: [true / false]
+- Stripe: [true / false]
+- PayPal: [true / false]
+- Razorpay: [true / false]
 
-FEATURES (on/off):
-- Search bar: [yes/no]
-- Category filter: [yes/no]
-- Cart and checkout: [yes/no]
-- Related products: [yes/no]
-- Product specs table: [yes/no]
-- Floating contact button: [yes/no]
+BUSINESS AND LEGAL
+- Legal name: [TEXT]
+- Address: [TEXT]
+- Support email: [ADDRESS]
+- Support phone: [NUMBER]
+- Returns window: [DAYS]
+- Shipping note: [TEXT]
+- Privacy notes: [TEXT]
+- Terms notes: [TEXT]
+- Returns notes: [TEXT]
 
-ANNOUNCEMENT BAR (top of every page):
-- Enabled: [yes/no]
-- Text: [e.g. "Free shipping on all orders!"]
-- Background color: [color]
-
-BUSINESS & LEGAL (powers About, Services, Privacy, Terms pages):
-- Legal/business name: [e.g. Acme Goods LLC]
-- Address: [optional, shown on legal pages if provided]
-- Support email: [email address]
-- Support phone: [phone number]
-- Returns window: [e.g. 30 days]
-- Shipping note: [e.g. "Orders processed within 1-2 business days"]
-- Our story (About page): [a short paragraph about why your store exists]
-
-Return ONLY the updated config.json. No explanation, no markdown, just raw JSON.
+Preserve the existing api and admin sections exactly. Do not invent products, prices, reviews or customer quotes.
 ```
 
 ---
 
 ## What the AI can change
 
-Everything in `config.json` automatically cascades to all pages:
-
-| What you tell AI | What changes |
+| Field | Effect |
 |---|---|
-| Primary color | Nav logo, buttons, links, highlights across all pages |
-| Theme dark/light | Background, text, card colors |
-| Heading font | All titles across all pages |
-| Body font | All paragraph text |
-| Button style pill/sharp | All buttons across all pages |
-| Add WhatsApp number | Floating button + checkout channel |
-| Remove Telegram | Removed from checkout, floating button |
-| Disable search | Removed from nav on all pages |
-| Change hero text | Homepage hero updated |
-| Enable announcement bar | Banner at top of every page |
-| Business/legal details | About, Services, Privacy, and Terms pages |
-| Enable/disable a payment method | Shows/hides that option at checkout (`payments.methods`) |
-| Add Stripe/PayPal/Razorpay keys | Activates that processor once its toggle is on |
-| Congrats heading/message/image/video/audio | The order-confirmation screen after checkout |
+| `store` | Store name, logo, currency and price formatting everywhere |
+| `design` | Colours, fonts, button style and radius |
+| `utilityBar` / `ticker` | Announcement bar and scrolling ticker |
+| `hero.slides` | Homepage hero copy, imagery and calls to action |
+| `home.sections` | Which homepage sections render |
+| `bulk` | Quantity step defaults and tier/from-price visibility |
+| `content` | All navigation, page headings, empty states, labels and footer copy |
+| `contact` | Contact channels, floating button and order message |
+| `checkout` | Delivery note, thank-you message, required fields and order ID |
+| `payments` | Enabled payment methods and processor keys |
+| `features` | Search, filters, cart, related products, specs and recently viewed |
+| `business` / `legal` | About, Privacy and Terms content |
+| `congrats` | Order-confirmation heading, message and media URLs |
 
-Orders themselves (customer names, addresses, order status) live in `orders.json`, not `config.json` — manage those in `/admin.html → Orders`, not through the AI.
-
----
-
-## After the AI gives you config.json
-
-1. Go to your GitHub repo
-2. Click `config.json` → pencil icon
-3. Select all → paste new JSON
-4. Click **Commit changes**
-5. Store updates in ~30 seconds (GitHub Pages) or ~20 seconds (Vercel)
+Orders live in `orders.json`, not `config.json`. Manage them in `/admin.html` under Orders.
 
 ---
 
-## Getting API Keys
+## Editing config.json safely
 
-### GitHub Token
-1. github.com → Settings → Developer settings → Personal access tokens → Fine-grained
-2. New token → set expiration → select your repo
-3. Permissions: **Contents: Read and Write**
-4. Generate and copy
+1. Open `/setup.html` on the deployed site. It preloads the current config.
+2. Make changes in the wizard, or paste adjusted JSON into the review textarea.
+3. Download `config.json` and replace the file in the repository root.
+4. Commit. The site updates on the next deploy.
 
-### ImgBB Key (free image hosting)
-1. Sign up at [imgbb.com](https://imgbb.com)
-2. Visit [api.imgbb.com](https://api.imgbb.com)
-3. Copy your API key
+`api` and `admin` must keep their existing values. The setup wizard preserves them when the API/admin password fields are left blank.
 
 ---
 
-## Adding Products with Multiple Images
+## Adding products
 
-In admin.html:
-1. Log in with your admin password
-2. Click **Add Product**
-3. Tap the image area to select **multiple images at once**
-4. Or paste image URLs (one per line) in the text field
-5. Fill in name, price, category, specs etc.
-6. Click **Add Product** — it saves to GitHub automatically
+Use `/admin.html`, or edit `products.json` manually:
 
-Product JSON structure (if editing manually):
 ```json
-{
-  "id": "p_001",
-  "name": "Product Name",
-  "images": ["url1", "url2", "url3"],
-  "price": 29.99,
-  "oldPrice": 39.99,
-  "category": "Electronics",
-  "badge": "NEW",
-  "description": "Full description here",
-  "specs": {
-    "Brand": "Samsung",
-    "Color": "Black",
-    "Warranty": "1 Year"
-  },
-  "stock": "in_stock",
-  "featured": true
-}
+[
+  {
+    "id": "p_001",
+    "name": "10000mAh Power Bank",
+    "images": ["https://example.com/power-bank.jpg"],
+    "category": "Power banks",
+    "price": 649,
+    "oldPrice": 799,
+    "moq": 10,
+    "step": 10,
+    "unit": "pc",
+    "leadTime": "3-5 days",
+    "tiers": [
+      { "min": 10, "price": 649 },
+      { "min": 50, "price": 599 },
+      { "min": 100, "price": 549 }
+    ],
+    "badge": "NEW",
+    "description": "Wholesale power bank with fast charging.",
+    "specs": {
+      "Capacity": "10000mAh",
+      "Warranty": "6 months"
+    },
+    "stock": "in_stock",
+    "featured": true
+  }
+]
 ```
 
-Stock values: `in_stock` / `limited` / `out_of_stock`
+Tier `min` values must be ascending. Stock values are `in_stock`, `limited` and `out_of_stock`. Product images are uploaded through ImgBB in the admin panel or supplied as URLs.
 
 ---
 
-## Store Pages
+## Images
 
-StorefrontKit ships with 7 templates (see [README](./README.md) for previews). Each follows the same URL pattern — template 1 has no number, templates 2-7 add the number to every filename:
+Hero, editorial and category images are optional and auto-discovered. Exact filenames and recommended sizes are in [`docs/PHOTOS-NEEDED.md`](./docs/PHOTOS-NEEDED.md).
 
-| Page | Template 1 | Templates 2-7 |
-|---|---|---|
-| Homepage | `/index.html` | `/index2.html` ... `/index7.html` |
-| Product Detail | `/product.html?id=XXX` | `/product2.html?id=XXX` ... |
-| Cart | `/cart.html` | `/cart2.html` ... |
-| Checkout | `/checkout.html` | `/checkout2.html` ... |
+---
 
-Shared across every template (no number, used regardless of which template you keep):
+## API keys
 
-| Page | URL | Purpose |
-|---|---|---|
-| About | `/about.html` | Your story, values, mission |
-| Services | `/services.html` | Shipping, returns, payment, support info |
-| Privacy Policy | `/privacy.html` | Auto-filled from your business/legal config |
-| Terms of Service | `/terms.html` | Auto-filled from your business/legal config |
-| Admin | `/admin.html` | Add/manage products |
-| Setup | `/setup.html` | 8-step wizard: identity, template, colors, story, business/legal, contact, API keys, hero |
-
-Pick one template, delete the rest of the numbered files — About/Services/Privacy/Terms and the admin/setup tools stay exactly as they are either way.
+- **GitHub token:** GitHub → Settings → Developer settings → Personal access tokens → Fine-grained. Grant **Contents: Read and write** on the store repository.
+- **ImgBB key:** free account at [imgbb.com](https://imgbb.com), then [api.imgbb.com](https://api.imgbb.com).
+- **Stripe secret key:** Vercel environment variable `STRIPE_SECRET_KEY`, never `config.json`.

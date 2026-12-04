@@ -1,8 +1,8 @@
 # 🚀 Vercel Deployment Guide
 
-Deploy StorefrontKit on **Vercel** for a free website with a **private GitHub repo** — so your API keys, GitHub token, and admin password stay hidden from everyone.
+Deploy Bulk Electronics on **Vercel** for a free website with a **private GitHub repo** — so your API keys, GitHub token, and admin password stay hidden from everyone.
 
-> ✅ `vercel.json` is already included in this template. You do not need to add or change any files.
+> ✅ `vercel.json` is already included in this repository. You do not need to add or change any files.
 
 ---
 
@@ -19,13 +19,11 @@ Deploy StorefrontKit on **Vercel** for a free website with a **private GitHub re
 
 ---
 
-## 🔒 Setup: Template → Vercel → Private
+## 🔒 Setup: Repository → Vercel → Private
 
-### Step 1 — Use the template (not Fork)
+### Step 1 — Push the repository to GitHub
 
-Click **"Use this template"** on the StorefrontKit repo → create your own repo.
-
-⚠️ Don't use GitHub's **"Fork"** button. A fork stays tied to the original repo's network, and GitHub won't let you flip a fork to private on its own — you'd need to detach it first, which is a hassle. **"Use this template"** instead creates a brand-new, fully independent repo that you can set to private immediately, which is the whole point of this guide.
+Push or import this repository into your own GitHub account. If you are starting from a template, create a new repository from it (do not use GitHub's **Fork** button — a fork stays tied to the original repo's network and cannot be made private on its own).
 
 ---
 
@@ -85,7 +83,7 @@ Go to `/admin.html` on your Vercel URL:
 https://your-store.vercel.app/admin.html
 ```
 
-Log in with your admin password → **Add Product** → upload images → done.
+Log in with your admin password → **Add Product** → set MOQ, quantity step, unit, lead time and price tiers → upload images → done.
 
 ---
 
@@ -134,7 +132,7 @@ If a customer visits your store on GitHub Pages instead, the Stripe option will 
 ## ❓ FAQ
 
 **Q: Do I need to change any files before importing to Vercel?**
-No. `vercel.json` is already in the template. Just import and deploy.
+No. `vercel.json` is already in the repository. Just import and deploy.
 
 **Q: Will my products disappear after making the repo private?**
 No. Products are stored in `products.json` in your repo and read via the GitHub API using your token. Private or public, it works the same.

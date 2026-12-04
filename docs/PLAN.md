@@ -33,3 +33,9 @@
 4. Rebuild all pages on the shared layer + new shop/contact pages, commit.
 5. Rewrite setup wizard for every visible field, commit.
 6. Delete old templates/reference, docs, QA with temporary data, commit.
+
+## Status
+
+All six phases are implemented. Commits: `docs: plan`, `feat: brand tokens and STRIDE styles`, `feat: shared layer, real products, bulk pricing, photo discovery`, `feat: moq and price tiers`, `feat: Bulk Electronics storefront pages`, `feat: setup wizard controls all content`, `chore: cleanup, docs, QA`.
+
+Remaining owner work: add real products in `/admin.html`, upload contact channels, add photos listed in `docs/PHOTOS-NEEDED.md`, and run one end-to-end test order per payment method.
