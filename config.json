@@ -1,41 +1,122 @@
 {
   "store": {
-    "name": "My Store",
-    "tagline": "Quality products, delivered fast.",
-    "logo": "",
-    "favicon": "",
-    "currency": "USD",
-    "currencySymbol": "$"
+    "name": "Bulk Electronics",
+    "tagline": "Wholesale electronics from Indian makers.",
+    "logo": "assets/brand/logo/logo-primary.svg",
+    "logoReversed": "assets/brand/logo/logo-reversed.svg",
+    "favicon": "assets/brand/favicons/favicon.svg",
+    "currency": "INR",
+    "currencySymbol": "₹",
+    "locale": "en-IN",
+    "priceDecimals": 0
   },
   "design": {
-    "theme": "dark",
-    "primaryColor": "#6366f1",
-    "accentColor": "#f59e0b",
-    "successColor": "#22c55e",
-    "dangerColor": "#ef4444",
-    "bgColor": "",
-    "cardColor": "",
-    "headingFont": "Syne",
-    "bodyFont": "DM Sans",
-    "borderRadius": "16",
+    "theme": "light",
+    "primaryColor": "#17181A",
+    "accentColor": "#E4572E",
+    "onAccentColor": "#17181A",
+    "bgColor": "#FFFFFF",
+    "surfaceColor": "#F1EEE7",
+    "lineColor": "#E3DFD6",
+    "textColor": "#17181A",
+    "mutedColor": "#5F636A",
+    "successColor": "#17181A",
+    "dangerColor": "#B3261E",
+    "displayFont": "Bebas Neue",
+    "bodyFont": "Inter",
     "buttonStyle": "pill",
-    "heroStyle": "gradient",
-    "cardHoverEffect": "lift",
+    "animations": true,
+    "cardColor": "#FFFFFF",
+    "headingFont": "Bebas Neue",
+    "borderRadius": "0",
+    "heroStyle": "image",
+    "cardHoverEffect": "zoom",
     "productColumns": 4
+  },
+  "utilityBar": {
+    "enabled": true,
+    "message": "Wholesale electronics from Indian makers.",
+    "links": []
+  },
+  "ticker": {
+    "enabled": true,
+    "items": [
+      "Direct from Indian makers",
+      "Bulk pricing that drops as quantity grows",
+      "Order on the site or on WhatsApp"
+    ]
+  },
+  "images": {
+    "autoDiscover": true,
+    "formats": [
+      "jpg",
+      "webp",
+      "png",
+      "jpeg"
+    ]
   },
   "announcement": {
     "enabled": false,
-    "text": "Free shipping on all orders above $50!",
-    "bgColor": "#f59e0b",
-    "textColor": "#000000"
+    "text": "",
+    "bgColor": "#E4572E",
+    "textColor": "#17181A"
   },
   "hero": {
     "enabled": true,
-    "headline": "Welcome to My Store",
-    "subheadline": "Discover amazing products at unbeatable prices.",
-    "ctaText": "Shop Now",
-    "ctaUrl": "#products",
+    "autoplay": true,
+    "intervalMs": 5500,
+    "pauseOnHover": true,
+    "showArrows": true,
+    "showDots": true,
+    "zoom": true,
+    "meta": [
+      "Bulk pricing",
+      "Direct from Indian makers"
+    ],
+    "slides": [
+      {
+        "image": "",
+        "eyebrow": "Wholesale electronics · India",
+        "headline": "Power up\\nyour shelves.",
+        "copy": "Power banks, earbuds, speakers, chargers and LED lighting — sourced from Indian makers and priced to move in bulk.",
+        "cta1Text": "Shop the range",
+        "cta1Url": "shop.html",
+        "cta2Text": "Request a price list",
+        "cta2Url": "#price-list"
+      },
+      {
+        "image": "",
+        "eyebrow": "Tiered pricing",
+        "headline": "Buy more.\\nPay less.",
+        "copy": "Every product carries a clear minimum order and quantity tiers, so the unit price drops as your order grows.",
+        "cta1Text": "Browse all stock",
+        "cta1Url": "shop.html",
+        "cta2Text": "Talk to us",
+        "cta2Url": "contact.html"
+      }
+    ],
+    "headline": "Power up your shelves.",
+    "subheadline": "Power banks, earbuds, speakers, chargers and LED lighting — sourced from Indian makers and priced to move in bulk.",
+    "ctaText": "Shop the range",
+    "ctaUrl": "shop.html",
     "backgroundImage": ""
+  },
+  "home": {
+    "featuredCount": 8,
+    "sections": {
+      "featured": true,
+      "editorial": true,
+      "categories": true,
+      "delivery": true,
+      "priceList": true,
+      "reviews": true
+    }
+  },
+  "bulk": {
+    "defaultStep": 10,
+    "showFromPrice": true,
+    "showTierTable": true,
+    "showMoqTag": true
   },
   "contact": {
     "channels": {
@@ -48,8 +129,12 @@
       "twitter": ""
     },
     "primaryChannel": "whatsapp",
-    "checkoutChannels": ["whatsapp", "telegram", "email"],
-    "orderMessage": "Hi! I want to place an order.",
+    "checkoutChannels": [
+      "whatsapp",
+      "telegram",
+      "email"
+    ],
+    "orderMessage": "Hi! I'd like to place a wholesale order.",
     "floatingButton": true,
     "floatingChannel": "whatsapp"
   },
@@ -70,22 +155,28 @@
       "paypal": false,
       "razorpay": false
     },
-    "order": ["cod", "social", "stripe", "paypal", "razorpay"],
+    "order": [
+      "cod",
+      "social",
+      "stripe",
+      "paypal",
+      "razorpay"
+    ],
     "stripe": {
       "publishableKey": "",
       "note": "Requires Vercel hosting. Set STRIPE_SECRET_KEY as a Vercel Environment Variable — see VERCEL-SETUP.md."
     },
     "paypal": {
       "clientId": "",
-      "currency": "USD"
+      "currency": "INR"
     },
     "razorpay": {
       "keyId": ""
     }
   },
   "congrats": {
-    "heading": "Order Placed Successfully!",
-    "message": "Thank you for shopping with us. We'll get your order ready right away.",
+    "heading": "Order received!",
+    "message": "We'll confirm stock and delivery with you shortly.",
     "imageUrl": "",
     "videoUrl": "",
     "audioUrl": ""
@@ -110,12 +201,12 @@
     "password": "admin123"
   },
   "footer": {
-    "tagline": "Made with love.",
-    "showPoweredBy": true
+    "tagline": "Wholesale electronics from Indian makers.",
+    "showPoweredBy": false
   },
   "about": {
-    "story": "",
-    "mission": ""
+    "story": "Bulk Electronics supplies power banks, earbuds, speakers, chargers, LED lighting and wearables from Indian makers to shops and resellers.",
+    "mission": "Clear bulk pricing, honest stock updates and a real person to talk to."
   },
   "business": {
     "legalName": "",
@@ -123,11 +214,134 @@
     "supportEmail": "",
     "supportPhone": "",
     "returnsWindowDays": "30",
-    "shippingNote": "Orders are usually processed within 1-2 business days."
+    "shippingNote": "Dispatch timing is confirmed with you after your order."
   },
   "legal": {
     "privacyNotes": "",
     "termsNotes": "",
     "returnsNotes": ""
+  },
+  "content": {
+    "nav": {
+      "home": "Home",
+      "shop": "Shop",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "home": {
+      "featured": {
+        "eyebrow": "Wholesale range",
+        "title": "Bulk-ready electronics.",
+        "intro": "Power banks, audio, lighting, charging and wearables — sourced for shops that sell in volume.",
+        "linkText": "Shop all"
+      },
+      "editorial": {
+        "eyebrow": "Built for bulk buyers",
+        "title": "Stock that\\nmoves.",
+        "lede": "Tiered pricing, clear minimums and a direct line to the team. Order on the site or send the list over on WhatsApp.",
+        "buttonText": "Talk to us",
+        "buttonUrl": "contact.html",
+        "stats": []
+      },
+      "categories": {
+        "eyebrow": "Shop by category",
+        "title": "Find your range.",
+        "linkText": "All products"
+      },
+      "delivery": {
+        "eyebrow": "Dispatch",
+        "title": "Packed, checked, on its way.",
+        "copy": "Every order is checked before it leaves. Delivery timing is confirmed directly with you after checkout."
+      },
+      "priceList": {
+        "eyebrow": "Trade pricing",
+        "title": "Get the price list.",
+        "copy": "Send your email and we'll open a message in your preferred contact channel with it filled in.",
+        "placeholder": "you@business.com",
+        "buttonText": "Request price list"
+      },
+      "reviews": []
+    },
+    "shop": {
+      "eyebrow": "Catalogue",
+      "title": "All products",
+      "intro": "Filter the full range by category, price and stock. Every price is a wholesale from-price.",
+      "filters": "Filters",
+      "result": "products",
+      "empty": "No products have been added yet. Check back soon.",
+      "noMatch": "No products match these filters.",
+      "loadMore": "Load more",
+      "clear": "Clear filters",
+      "category": "Category",
+      "maxPrice": "Max price",
+      "inStock": "In stock only",
+      "sort": "Sort",
+      "sortFeatured": "Featured",
+      "sortPriceAsc": "Price: low to high",
+      "sortPriceDesc": "Price: high to low",
+      "sortName": "Name A–Z",
+      "all": "All products"
+    },
+    "product": {
+      "description": "Description",
+      "specs": "Specifications",
+      "shipping": "Shipping",
+      "reviews": "Reviews",
+      "addToCart": "Add to cart",
+      "buyNow": "Buy it now",
+      "whatsapp": "Ask on WhatsApp",
+      "moq": "MOQ",
+      "from": "From",
+      "unit": "/pc",
+      "tierTitle": "Bulk pricing",
+      "qty": "Quantity",
+      "total": "Total",
+      "related": "Related products",
+      "recently": "Recently viewed",
+      "noImage": "Photo coming soon"
+    },
+    "cart": {
+      "title": "Your cart",
+      "empty": "Your cart is empty.",
+      "emptyCta": "Browse products",
+      "summary": "Order summary",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "note": "Tier prices are recalculated from the quantity in your cart.",
+      "remove": "Remove"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "intro": "Add your details and choose how you'd like to pay or send the order.",
+      "details": "Your details",
+      "summary": "Order summary",
+      "place": "Place order",
+      "back": "Edit cart",
+      "steps": [
+        "Cart",
+        "Details",
+        "Done"
+      ]
+    },
+    "about": {
+      "eyebrow": "Our story",
+      "title": "Built for bulk.",
+      "story": "Bulk Electronics supplies power banks, earbuds, speakers, chargers, LED lighting and wearables from Indian makers to shops and resellers.",
+      "mission": "Clear bulk pricing, honest stock updates and a real person to talk to."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Let's talk stock.",
+      "intro": "Send a message over any channel below. Include the products and quantities you need and we'll reply with availability and pricing.",
+      "formTitle": "Send a message",
+      "formNote": "This opens your preferred contact channel with the message ready to send."
+    },
+    "footer": {
+      "tagline": "Wholesale electronics from Indian makers.",
+      "note": "Power banks, earbuds, speakers, LED lighting, cables, chargers and wearables for bulk buyers."
+    },
+    "congrats": {
+      "continue": "Continue shopping"
+    }
   }
 }
