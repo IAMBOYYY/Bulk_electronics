@@ -1,418 +1,1363 @@
 /* ============================================================
-   StorefrontKit — app.js  (shared across all pages)
+   StorefrontKit / Bulk Electronics — app.js
+   Shared config, products, pricing, cart, shell and helpers.
    ============================================================ */
 
 window.SK = window.SK || {};
 
-// ── CONFIG ─────────────────────────────────────────────────
+/* ── Defaults (deep-merged underneath config.json) ────────── */
+SK.DEFAULTS = {
+  store: {
+    name: 'Bulk Electronics',
+    tagline: 'Wholesale electronics from Indian makers.',
+    logo: 'assets/brand/logo/logo-primary.svg',
+    logoReversed: 'assets/brand/logo/logo-reversed.svg',
+    favicon: 'assets/brand/favicons/favicon.svg',
+    currency: 'INR',
+    currencySymbol: '₹',
+    locale: 'en-IN',
+    priceDecimals: 0
+  },
+  design: {
+    theme: 'light',
+    primaryColor: '#17181A',
+    accentColor: '#E4572E',
+    onAccentColor: '#17181A',
+    bgColor: '#FFFFFF',
+    surfaceColor: '#F1EEE7',
+    lineColor: '#E3DFD6',
+    textColor: '#17181A',
+    mutedColor: '#5F636A',
+    successColor: '#17181A',
+    dangerColor: '#B3261E',
+    displayFont: 'Bebas Neue',
+    bodyFont: 'Inter',
+    buttonStyle: 'pill',
+    animations: true,
+    cardColor: '#FFFFFF',
+    headingFont: 'Bebas Neue',
+    borderRadius: '0',
+    heroStyle: 'image',
+    cardHoverEffect: 'zoom',
+    productColumns: 4
+  },
+  utilityBar: { enabled: true, message: 'Wholesale electronics from Indian makers.', links: [] },
+  ticker: {
+    enabled: true,
+    items: [
+      'Direct from Indian makers',
+      'Bulk pricing that drops as quantity grows',
+      'Order on the site or on WhatsApp'
+    ]
+  },
+  images: { autoDiscover: true, formats: ['jpg', 'webp', 'png', 'jpeg'] },
+  announcement: { enabled: false, text: '', bgColor: '#E4572E', textColor: '#17181A' },
+  hero: {
+    enabled: true,
+    autoplay: true,
+    intervalMs: 5500,
+    pauseOnHover: true,
+    showArrows: true,
+    showDots: true,
+    zoom: true,
+    meta: ['Bulk pricing', 'Direct from Indian makers'],
+    slides: [
+      {
+        image: '',
+        eyebrow: 'Wholesale electronics · India',
+        headline: 'Power up\\nyour shelves.',
+        copy: 'Power banks, earbuds, speakers, chargers and LED lighting — sourced from Indian makers and priced to move in bulk.',
+        cta1Text: 'Shop the range',
+        cta1Url: 'shop.html',
+        cta2Text: 'Request a price list',
+        cta2Url: '#price-list'
+      },
+      {
+        image: '',
+        eyebrow: 'Tiered pricing',
+        headline: 'Buy more.\\nPay less.',
+        copy: 'Every product carries a clear minimum order and quantity tiers, so the unit price drops as your order grows.',
+        cta1Text: 'Browse all stock',
+        cta1Url: 'shop.html',
+        cta2Text: 'Talk to us',
+        cta2Url: 'contact.html'
+      }
+    ],
+    headline: 'Power up your shelves.',
+    subheadline: 'Power banks, earbuds, speakers, chargers and LED lighting — sourced from Indian makers and priced to move in bulk.',
+    ctaText: 'Shop the range',
+    ctaUrl: 'shop.html',
+    backgroundImage: ''
+  },
+  home: {
+    featuredCount: 8,
+    sections: { featured: true, editorial: true, categories: true, delivery: true, priceList: true, reviews: true }
+  },
+  bulk: { defaultStep: 10, showFromPrice: true, showTierTable: true, showMoqTag: true },
+  contact: {
+    channels: { whatsapp: '', telegram: '', instagram: '', facebook: '', email: '', phone: '', twitter: '' },
+    primaryChannel: 'whatsapp',
+    checkoutChannels: ['whatsapp', 'telegram', 'email'],
+    orderMessage: "Hi! I'd like to place a wholesale order.",
+    floatingButton: true,
+    floatingChannel: 'whatsapp'
+  },
+  checkout: {
+    paymentMethod: 'cod',
+    deliveryNote: 'Our team will contact you to confirm your delivery address and timing.',
+    showOrderId: true,
+    thankYouMessage: 'Thank you for your order! We will be in touch shortly.',
+    requirePhone: true,
+    requireEmail: false,
+    defaultCountry: ''
+  },
+  payments: {
+    methods: { cod: true, social: true, stripe: false, paypal: false, razorpay: false },
+    order: ['cod', 'social', 'stripe', 'paypal', 'razorpay'],
+    stripe: { publishableKey: '', note: '' },
+    paypal: { clientId: '', currency: 'INR' },
+    razorpay: { keyId: '' }
+  },
+  congrats: { heading: 'Order received!', message: "We'll confirm stock and delivery with you shortly.", imageUrl: '', videoUrl: '', audioUrl: '' },
+  features: { search: true, categories: true, cart: true, relatedProducts: true, productSpecs: true, stockBadge: true, floatingContact: true, recentlyViewed: true },
+  api: { imgbbKey: 'YOUR_IMGBB_KEY_HERE', githubToken: 'YOUR_GITHUB_TOKEN_HERE', githubRepo: '', githubBranch: 'main' },
+  admin: { password: 'admin123' },
+  footer: { tagline: 'Wholesale electronics from Indian makers.', showPoweredBy: false },
+  about: {
+    story: 'Bulk Electronics supplies power banks, earbuds, speakers, chargers, LED lighting and wearables from Indian makers to shops and resellers.',
+    mission: 'Clear bulk pricing, honest stock updates and a real person to talk to.'
+  },
+  business: {
+    legalName: '', address: '', supportEmail: '', supportPhone: '',
+    returnsWindowDays: '30', shippingNote: 'Dispatch timing is confirmed with you after your order.'
+  },
+  legal: { privacyNotes: '', termsNotes: '', returnsNotes: '' },
+  content: {
+    nav: { home: 'Home', shop: 'Shop', about: 'About', contact: 'Contact' },
+    home: {
+      featured: { eyebrow: 'Wholesale range', title: 'Bulk-ready electronics.', intro: 'Power banks, audio, lighting, charging and wearables — sourced for shops that sell in volume.', linkText: 'Shop all' },
+      editorial: { eyebrow: 'Built for bulk buyers', title: 'Stock that\\nmoves.', lede: 'Tiered pricing, clear minimums and a direct line to the team. Order on the site or send the list over on WhatsApp.', buttonText: 'Talk to us', buttonUrl: 'contact.html', stats: [] },
+      categories: { eyebrow: 'Shop by category', title: 'Find your range.', linkText: 'All products' },
+      delivery: { eyebrow: 'Dispatch', title: 'Packed, checked, on its way.', copy: 'Every order is checked before it leaves. Delivery timing is confirmed directly with you after checkout.' },
+      priceList: { eyebrow: 'Trade pricing', title: 'Get the price list.', copy: "Send your email and we'll open a message in your preferred contact channel with it filled in.", placeholder: 'you@business.com', buttonText: 'Request price list' },
+      reviews: []
+    },
+    shop: {
+      eyebrow: 'Catalogue', title: 'All products',
+      intro: 'Filter the full range by category, price and stock. Every price is a wholesale from-price.',
+      filters: 'Filters', result: 'products', empty: 'No products have been added yet. Check back soon.',
+      noMatch: 'No products match these filters.', loadMore: 'Load more', clear: 'Clear filters',
+      category: 'Category', maxPrice: 'Max price', inStock: 'In stock only', sort: 'Sort',
+      sortFeatured: 'Featured', sortPriceAsc: 'Price: low to high', sortPriceDesc: 'Price: high to low',
+      sortName: 'Name A–Z', all: 'All products'
+    },
+    product: {
+      description: 'Description', specs: 'Specifications', shipping: 'Shipping', reviews: 'Reviews',
+      addToCart: 'Add to cart', buyNow: 'Buy it now', whatsapp: 'Ask on WhatsApp', moq: 'MOQ',
+      from: 'From', unit: '/pc', tierTitle: 'Bulk pricing', qty: 'Quantity', total: 'Total',
+      related: 'Related products', recently: 'Recently viewed', noImage: 'Photo coming soon'
+    },
+    cart: {
+      title: 'Your cart', empty: 'Your cart is empty.', emptyCta: 'Browse products',
+      summary: 'Order summary', subtotal: 'Subtotal', checkout: 'Checkout',
+      note: 'Tier prices are recalculated from the quantity in your cart.', remove: 'Remove'
+    },
+    checkout: {
+      title: 'Checkout', intro: "Add your details and choose how you'd like to pay or send the order.",
+      details: 'Your details', summary: 'Order summary', place: 'Place order',
+      back: 'Edit cart', steps: ['Cart', 'Details', 'Done']
+    },
+    about: {
+      eyebrow: 'Our story', title: 'Built for bulk.',
+      story: 'Bulk Electronics supplies power banks, earbuds, speakers, chargers, LED lighting and wearables from Indian makers to shops and resellers.',
+      mission: 'Clear bulk pricing, honest stock updates and a real person to talk to.'
+    },
+    contact: {
+      eyebrow: 'Contact', title: "Let's talk stock.",
+      intro: "Send a message over any channel below. Include the products and quantities you need and we'll reply with availability and pricing.",
+      formTitle: 'Send a message', formNote: 'This opens your preferred contact channel with the message ready to send.'
+    },
+    footer: {
+      tagline: 'Wholesale electronics from Indian makers.',
+      note: 'Power banks, earbuds, speakers, LED lighting, cables, chargers and wearables for bulk buyers.'
+    },
+    congrats: { continue: 'Continue shopping' }
+  }
+};
+
 SK.config = {};
 SK.products = [];
+SK._productsLoaded = false;
 
+/* ── Small helpers ────────────────────────────────────────── */
+SK.isPlain = function (v) {
+  return !!v && typeof v === 'object' && !Array.isArray(v);
+};
+
+SK.deepMerge = function (base, override) {
+  const out = Array.isArray(base) ? base.slice() : { ...base };
+  if (!SK.isPlain(override)) return out;
+  Object.keys(override).forEach(key => {
+    const val = override[key];
+    if (val === undefined) return;
+    if (SK.isPlain(val) && SK.isPlain(out[key])) out[key] = SK.deepMerge(out[key], val);
+    else out[key] = val;
+  });
+  return out;
+};
+
+SK.esc = function (value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+};
+SK.attr = SK.esc;
+
+SK.text = function (path, fallback) {
+  const value = String(path).split('.').reduce((obj, key) => (obj == null ? undefined : obj[key]), SK.config);
+  return value === undefined || value === null || value === '' ? fallback : value;
+};
+
+SK.lineBreaks = function (text, accentLast) {
+  const lines = String(text == null ? '' : text).split(/\n|\\n/);
+  return lines.map((line, i) => {
+    const html = SK.esc(line);
+    return accentLast && lines.length > 1 && i === lines.length - 1
+      ? `<span class="accent">${html}</span>` : html;
+  }).join('<br>');
+};
+
+SK.slug = function (text) {
+  return String(text || '').toLowerCase().trim()
+    .replace(/&/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+};
+
+SK.param = function (name) {
+  try { return new URLSearchParams(location.search).get(name) || ''; } catch { return ''; }
+};
+
+/* ── Config ───────────────────────────────────────────────── */
 SK.loadConfig = async function () {
+  let raw = {};
   try {
-    const r = await fetch('./config.json?' + Date.now());
-    SK.config = await r.json();
-  } catch (e) {
-    SK.config = { store: { name: 'My Store', currencySymbol: '$' }, design: {}, contact: { channels: {}, checkoutChannels: [] }, features: {}, api: {}, checkout: {}, footer: {} };
-  }
+    const res = await fetch('./config.json?' + Date.now(), { cache: 'no-store' });
+    if (res.ok) raw = await res.json();
+  } catch (e) { /* offline / file:// — defaults still render */ }
+  SK.rawConfig = raw;
+  SK.config = SK.deepMerge(SK.DEFAULTS, raw);
   SK.applyDesign();
   return SK.config;
 };
 
 SK.applyDesign = function () {
   const d = SK.config.design || {};
-  const theme = d.theme || 'dark';
-  const dark = theme !== 'light';
-  const r = document.documentElement;
-  r.setAttribute('data-theme', theme);
-  r.style.setProperty('--primary', d.primaryColor || '#6366f1');
-  r.style.setProperty('--accent', d.accentColor || '#f59e0b');
-  r.style.setProperty('--success', d.successColor || '#22c55e');
-  r.style.setProperty('--danger', d.dangerColor || '#ef4444');
-  const bg = d.bgColor || (dark ? '#0a0a0f' : '#f4f4f8');
-  const bg2 = d.cardColor || (dark ? '#12121a' : '#ffffff');
-  const bg3 = dark ? '#1a1a26' : '#eeeef4';
-  r.style.setProperty('--bg', bg);
-  r.style.setProperty('--bg2', bg2);
-  r.style.setProperty('--bg3', bg3);
-  r.style.setProperty('--border', dark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.08)');
-  r.style.setProperty('--text', dark ? '#f0f0f8' : '#111118');
-  r.style.setProperty('--text2', dark ? '#8888aa' : '#555570');
-  r.style.setProperty('--text3', dark ? '#555570' : '#aaaacc');
-  const rad = parseInt(d.borderRadius) || 16;
-  r.style.setProperty('--radius-sm', Math.max(4, rad - 6) + 'px');
-  r.style.setProperty('--radius-md', rad + 'px');
-  r.style.setProperty('--radius-lg', (rad + 6) + 'px');
-  r.style.setProperty('--radius-full', d.buttonStyle === 'sharp' ? '8px' : d.buttonStyle === 'rounded' ? '12px' : '50px');
-  r.style.setProperty('--font-head', `'${d.headingFont || 'Syne'}', sans-serif`);
-  r.style.setProperty('--font-body', `'${d.bodyFont || 'DM Sans'}', sans-serif`);
-  // Update Google Fonts link
-  const hf = d.headingFont || 'Syne';
-  const bf = d.bodyFont || 'DM Sans';
-  if (hf !== 'Syne' || bf !== 'DM Sans') {
-    const existing = document.getElementById('gfonts');
-    if (existing) existing.href = `https://fonts.googleapis.com/css2?family=${hf.replace(/ /g,'+')}:wght@400;600;700;800&family=${bf.replace(/ /g,'+')}:wght@300;400;500;600&display=swap`;
-  }
-  // Apply announcement bar
+  const root = document.documentElement;
+  const ink = d.textColor || d.primaryColor || '#17181A';
+  const paper = d.bgColor || '#FFFFFF';
+  const surface = d.surfaceColor || d.cardColor || '#F1EEE7';
+  const line = d.lineColor || '#E3DFD6';
+  const muted = d.mutedColor || '#5F636A';
+  const accent = d.accentColor || '#E4572E';
+  const onAccent = d.onAccentColor || ink;
+  const display = d.displayFont || d.headingFont || 'Bebas Neue';
+  const body = d.bodyFont || 'Inter';
+
+  root.setAttribute('data-theme', d.theme === 'dark' ? 'dark' : 'light');
+  const vars = {
+    '--ink': ink, '--paper': paper, '--surface': surface, '--line': line,
+    '--muted': muted, '--accent': accent, '--on-accent': onAccent,
+    '--charcoal': '#2A2B2E', '--display': `'${display}', 'Arial Narrow', Impact, sans-serif`,
+    '--sans': `'${body}', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`,
+    '--radius': '0px', '--radius-sm': '4px', '--radius-md': '8px', '--radius-pill': '999px',
+    '--skx-text': ink, '--skx-mute': muted, '--skx-line': line, '--skx-card': surface,
+    '--skx-accent': accent, '--skx-danger': d.dangerColor || '#B3261E', '--skx-radius': '8px'
+  };
+  Object.keys(vars).forEach(key => root.style.setProperty(key, vars[key]));
+
+  SK._ensureFonts(display, body);
+
   const ann = SK.config.announcement || {};
   const bar = document.getElementById('announcementBar');
   if (bar) {
+    bar.hidden = !ann.enabled;
     if (ann.enabled) {
-      bar.style.display = 'block';
-      bar.style.background = ann.bgColor || '#f59e0b';
-      bar.style.color = ann.textColor || '#000';
+      bar.style.background = ann.bgColor || accent;
+      bar.style.color = ann.textColor || onAccent;
       bar.textContent = ann.text || '';
-    } else {
-      bar.style.display = 'none';
     }
   }
-  // Store name
-  const nameEls = document.querySelectorAll('[data-store-name]');
-  nameEls.forEach(el => { el.textContent = SK.config.store?.name || 'My Store'; });
-  // Logo
+
+  document.querySelectorAll('[data-store-name]').forEach(el => { el.textContent = SK.config.store?.name || 'Bulk Electronics'; });
   SK._applyLogo();
-  // Favicon
+
   const fav = SK.config.store?.favicon;
-  if (fav) { let l = document.querySelector("link[rel='icon']") || document.createElement('link'); l.rel = 'icon'; l.href = fav; document.head.appendChild(l); }
-  // Page title
-  if (!document.title.includes('—')) document.title = SK.config.store?.name || 'My Store';
+  if (fav) {
+    let link = document.querySelector("link[rel='icon']");
+    if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
+    link.href = fav;
+  }
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.content = surface;
+};
+
+SK._ensureFonts = function (display, body) {
+  let link = document.getElementById('gfonts');
+  if (!link) {
+    link = document.createElement('link');
+    link.id = 'gfonts';
+    link.rel = 'stylesheet';
+    document.head.appendChild(link);
+  }
+  const families = [...new Set([display, body])].filter(Boolean);
+  link.href = 'https://fonts.googleapis.com/css2?' + families.map(f =>
+    `family=${encodeURIComponent(f).replace(/%20/g, '+')}:wght@300;400;500;600;700;800`
+  ).join('&') + '&display=swap';
 };
 
 SK._applyLogo = function () {
   const el = document.getElementById('navLogoWrap');
   if (!el) return;
   const s = SK.config.store || {};
-  if (s.logo) {
-    el.innerHTML = `<img src="${s.logo}" alt="${s.name}" style="height:32px;border-radius:6px;vertical-align:middle;margin-right:8px"><span data-store-name>${s.name || 'My Store'}</span>`;
-  } else {
-    el.innerHTML = `<span data-store-name>${s.name || 'My Store'}</span>`;
-  }
+  el.innerHTML = s.logo
+    ? `<img src="${SK.attr(s.logo)}" alt="${SK.attr(s.name || 'Store')}">`
+    : `<span class="brand-text">${SK.esc(s.name || 'Store')}</span>`;
 };
 
-// ── PRODUCTS ────────────────────────────────────────────────
+/* ── Products ─────────────────────────────────────────────── */
 SK.loadProducts = async function () {
-  const api = SK.config.api || {};
-  if (!api.githubRepo) { SK.products = []; return []; }
+  let items = null;
   try {
-    const [owner, repo] = api.githubRepo.split('/');
-    const headers = { 'Accept': 'application/vnd.github.v3+json' };
-    if (api.githubToken && api.githubToken !== 'YOUR_GITHUB_TOKEN_HERE') headers['Authorization'] = 'token ' + api.githubToken;
-    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/products.json`, { headers });
-    if (!r.ok) { SK.products = []; return []; }
-    const data = await r.json();
-    SK.products = JSON.parse(atob(data.content.replace(/\n/g, '')));
-  } catch (e) { SK.products = []; }
+    const res = await fetch('./products.json?' + Date.now(), { cache: 'no-store' });
+    if (res.ok) items = await res.json();
+    else if (res.status === 404) items = await SK._loadProductsFromGitHub();
+  } catch (e) {
+    items = null;
+  }
+  SK.products = Array.isArray(items) ? items.filter(p => p && p.id != null) : [];
+  SK._productsLoaded = true;
+  SK.sanitizeCart();
   return SK.products;
 };
 
-SK.getProductImages = function (p) {
-  if (Array.isArray(p.images) && p.images.length) return p.images;
-  if (p.image) return [p.image];
-  return ['https://placehold.co/600x600/1a1a26/555570?text=No+Image'];
+SK._loadProductsFromGitHub = async function () {
+  const api = SK.config.api || {};
+  if (!api.githubRepo || !api.githubRepo.includes('/')) return null;
+  try {
+    const [owner, repo] = api.githubRepo.split('/');
+    const headers = { Accept: 'application/vnd.github.v3+json' };
+    if (api.githubToken && !/^YOUR_/.test(api.githubToken)) headers.Authorization = 'token ' + api.githubToken;
+    const branch = api.githubBranch || 'main';
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/products.json?ref=${encodeURIComponent(branch)}`, { headers });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return JSON.parse(atob(String(data.content || '').replace(/\n/g, '')));
+  } catch (e) { return null; }
 };
 
-// ── CART ────────────────────────────────────────────────────
-SK.getCart = function () { try { return JSON.parse(localStorage.getItem('sk_cart') || '[]'); } catch { return []; } };
-SK.saveCart = function (cart) { localStorage.setItem('sk_cart', JSON.stringify(cart)); SK._updateCartBadge(); };
+SK.getProductById = function (id) {
+  return SK.products.find(p => String(p.id) === String(id)) || null;
+};
+SK._productById = SK.getProductById;
 
-SK.addToCart = function (product, qty = 1) {
+SK.getProductImages = function (p) {
+  if (!p) return [];
+  const list = Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []);
+  return list.filter(src => typeof src === 'string' && src.trim());
+};
+
+SK.productPlaceholder = function (label) {
+  return `<div class="product-placeholder" role="img" aria-label="${SK.attr(label || SK.text('content.product.noImage', 'Photo coming soon'))}">${SK.ICONS.image}</div>`;
+};
+
+SK.categories = function () {
+  const map = new Map();
+  SK.products.forEach(p => {
+    const name = String(p.category || '').trim();
+    if (!name) return;
+    const key = name.toLowerCase();
+    const entry = map.get(key) || { name, slug: SK.slug(name), count: 0 };
+    entry.count++;
+    map.set(key, entry);
+  });
+  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+};
+
+/* ── Pricing & bulk rules ──────────────────────────────────── */
+SK.price = function (amount) {
+  const store = SK.config.store || {};
+  const sym = store.currencySymbol || '₹';
+  const value = Number(amount);
+  const decimals = Number.isFinite(Number(store.priceDecimals)) ? Math.max(0, Number(store.priceDecimals)) : 0;
+  if (!Number.isFinite(value)) return sym + '0';
+  return sym + value.toLocaleString(store.locale || 'en-IN', {
+    minimumFractionDigits: decimals, maximumFractionDigits: decimals
+  });
+};
+
+SK.tiers = function (p) {
+  if (!p || !Array.isArray(p.tiers)) return [];
+  return p.tiers
+    .map(t => ({ min: Math.max(1, parseInt(t.min, 10) || 1), price: Number(t.price) }))
+    .filter(t => Number.isFinite(t.price) && t.price >= 0)
+    .sort((a, b) => a.min - b.min);
+};
+
+SK.minPrice = function (p) {
+  if (!p) return 0;
+  const tiers = SK.tiers(p);
+  if (tiers.length) return tiers[0].price;
+  const price = Number(p.price);
+  return Number.isFinite(price) ? price : 0;
+};
+
+SK.unitPrice = function (p, qty) {
+  if (!p) return 0;
+  const tiers = SK.tiers(p);
+  const price = Number(p.price);
+  const base = Number.isFinite(price) ? price : 0;
+  if (!tiers.length) return base;
+  const q = Math.max(1, Number(qty) || 1);
+  let unit = tiers[0].price;
+  tiers.forEach(t => { if (q >= t.min) unit = t.price; });
+  return unit;
+};
+
+SK.getMoq = function (p) {
+  const tiers = SK.tiers(p);
+  const raw = parseInt(p && p.moq, 10);
+  if (Number.isFinite(raw) && raw > 0) return raw;
+  return tiers.length ? tiers[0].min : 1;
+};
+
+SK.getStep = function (p) {
+  const raw = parseInt(p && p.step, 10);
+  if (Number.isFinite(raw) && raw > 0) return raw;
+  const fallback = parseInt(SK.config.bulk && SK.config.bulk.defaultStep, 10);
+  return Number.isFinite(fallback) && fallback > 0 ? fallback : 1;
+};
+
+SK.snapQty = function (p, qty) {
+  const moq = SK.getMoq(p);
+  const step = SK.getStep(p);
+  let q = parseInt(qty, 10);
+  if (!Number.isFinite(q) || q < moq) q = moq;
+  else q = moq + Math.ceil((q - moq) / step) * step;
+  return q;
+};
+
+SK.lineTotal = function (p, qty) {
+  return SK.unitPrice(p, qty) * Math.max(0, Number(qty) || 0);
+};
+
+/* ── Cart ─────────────────────────────────────────────────── */
+SK.CART_KEY = 'sk_cart';
+
+SK.getCart = function () {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SK.CART_KEY) || '[]');
+    return Array.isArray(raw) ? raw.filter(i => i && i.id != null) : [];
+  } catch { return []; }
+};
+
+SK.saveCart = function (cart) {
+  try { localStorage.setItem(SK.CART_KEY, JSON.stringify(cart)); } catch (e) { /* storage unavailable */ }
+  SK._updateCartBadge();
+  SK.renderCartDrawer();
+};
+
+SK.addToCart = function (product, qty) {
+  if (!product) return;
+  const amount = SK.snapQty(product, qty == null ? SK.getMoq(product) : qty);
   const cart = SK.getCart();
-  const existing = cart.find(x => x.id === product.id);
-  if (existing) existing.qty += qty;
-  else cart.push({ id: product.id, name: product.name, price: product.price, image: SK.getProductImages(product)[0], qty });
+  const existing = cart.find(x => String(x.id) === String(product.id));
+  if (existing) existing.qty = SK.snapQty(product, Number(existing.qty || 0) + amount);
+  else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: SK.minPrice(product),
+      image: SK.getProductImages(product)[0] || '',
+      unit: product.unit || 'pc',
+      qty: amount
+    });
+  }
   SK.saveCart(cart);
-  SK.toast(`${product.name} added to cart`, 'success');
+  SK.toast(`${product.name} ×${amount} added`, 'success');
 };
 
 SK.removeFromCart = function (id) {
-  SK.saveCart(SK.getCart().filter(x => x.id !== id));
+  SK.saveCart(SK.getCart().filter(x => String(x.id) !== String(id)));
 };
 
-SK.changeQty = function (id, delta) {
+SK.changeQty = function (id, direction) {
   const cart = SK.getCart();
-  const item = cart.find(x => x.id === id);
+  const item = cart.find(x => String(x.id) === String(id));
   if (!item) return;
-  item.qty = Math.max(0, item.qty + delta);
-  SK.saveCart(cart.filter(x => x.qty > 0));
+  const product = SK.getProductById(item.id);
+  const step = product ? SK.getStep(product) : 1;
+  const moq = product ? SK.getMoq(product) : 1;
+  const next = Number(item.qty || 0) + (direction > 0 ? step : -step);
+  item.qty = Math.max(moq, next);
+  SK.saveCart(cart);
 };
 
-SK.clearCart = function () { localStorage.removeItem('sk_cart'); SK._updateCartBadge(); };
+SK.clearCart = function () {
+  try { localStorage.removeItem(SK.CART_KEY); } catch (e) { /* ignore */ }
+  SK._updateCartBadge();
+  SK.renderCartDrawer();
+};
+
+SK.cartLines = function () {
+  return SK.getCart().map(item => {
+    const product = SK.getProductById(item.id);
+    const qty = Number(item.qty) || 0;
+    const unit = product ? SK.unitPrice(product, qty) : Number(item.price) || 0;
+    return {
+      item, product, qty, unit,
+      name: (product && product.name) || item.name || 'Item',
+      image: (product && SK.getProductImages(product)[0]) || item.image || '',
+      unitName: (product && product.unit) || item.unit || 'pc',
+      total: unit * qty
+    };
+  }).filter(line => line.qty > 0);
+};
 
 SK.cartTotal = function () {
-  return SK.getCart().reduce((s, i) => s + i.price * i.qty, 0);
+  return SK.cartLines().reduce((sum, line) => sum + line.total, 0);
 };
 
 SK.cartCount = function () {
-  return SK.getCart().reduce((s, i) => s + i.qty, 0);
+  return SK.getCart().reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+};
+
+SK.sanitizeCart = function () {
+  if (!SK._productsLoaded) return;
+  const before = SK.getCart();
+  const ids = new Set(SK.products.map(p => String(p.id)));
+  const after = [];
+  before.forEach(item => {
+    if (!ids.has(String(item.id))) return;
+    const product = SK.getProductById(item.id);
+    after.push({
+      ...item,
+      name: product.name,
+      price: SK.minPrice(product),
+      image: SK.getProductImages(product)[0] || item.image || '',
+      unit: product.unit || item.unit || 'pc',
+      qty: SK.snapQty(product, item.qty)
+    });
+  });
+  if (JSON.stringify(before) !== JSON.stringify(after)) SK.saveCart(after);
+  else SK._updateCartBadge();
 };
 
 SK._updateCartBadge = function () {
   const count = SK.cartCount();
-  document.querySelectorAll('[data-cart-count]').forEach(el => {
-    el.textContent = count;
-    el.style.display = count > 0 ? 'flex' : 'none';
-  });
+  document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = count; });
 };
 
-// ── FORMAT ─────────────────────────────────────────────────
-SK.price = function (amount) {
-  const sym = SK.config.store?.currencySymbol || '$';
-  return sym + parseFloat(amount).toFixed(2);
-};
-
-SK.stockLabel = function (s) {
-  if (s === 'out_of_stock') return { label: 'Out of Stock', cls: 'stock-out' };
-  if (s === 'limited') return { label: 'Limited Stock', cls: 'stock-limited' };
-  return { label: 'In Stock', cls: 'stock-in' };
-};
-
-// ── CONTACT ─────────────────────────────────────────────────
-// Icons are inline SVG (no emoji) so every page looks the same
-// professionally on every OS/browser instead of relying on emoji fonts.
+/* ── Contact & order message ──────────────────────────────── */
 SK.ICONS = {
-  whatsapp:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1-.2.2-.4.2-.7.1-1-.5-2.5-1.5-3.4-2.9-.2-.3-.1-.5.1-.7.2-.2.4-.5.6-.7.2-.2.2-.4.1-.6-.1-.2-.7-1.7-1-2.3-.2-.5-.5-.4-.7-.4-.2 0-.5 0-.7.2-.8.8-1.2 1.7-1.2 2.8 0 2.5 2.3 5.4 2.6 5.7.3.4 2.2 3 5.4 4.1 2.9 1 2.9.7 3.4.6.5-.1 1.7-.7 1.9-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.2L2 22l4.9-1.3C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>',
-  telegram:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.7 18.6 20c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.5-.2L7 12.7l-4.5-1.4c-1-.3-1-1 .2-1.4L20.6 3.4c.8-.3 1.6.2 1.3 1.3z"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1-.2.2-.4.2-.7.1-1-.5-2.5-1.5-3.4-2.9-.2-.3-.1-.5.1-.7.2-.2.4-.5.6-.7.2-.2.2-.4.1-.6-.1-.2-.7-1.7-1-2.3-.2-.5-.5-.4-.7-.4-.2 0-.5 0-.7.2-.8.8-1.2 1.7-1.2 2.8 0 2.5 2.3 5.4 2.6 5.7.3.4 2.2 3 5.4 4.1 2.9 1 2.9.7 3.4.6.5-.1 1.7-.7 1.9-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.2L2 22l4.9-1.3C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>',
+  telegram: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.7 18.6 20c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.5-.2L7 12.7l-4.5-1.4c-1-.3-1-1 .2-1.4L20.6 3.4c.8-.3 1.6.2 1.3 1.3z"/></svg>',
   instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle cx="17.2" cy="6.8" r="1"/></svg>',
-  facebook:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14V7.5c0-1 .5-2 2-2h1.7V2.1C17.3 2 16 2 14.6 2 11.5 2 9.5 4 9.5 7.2v2.3H6.5v4h3v8.4h4.5V13.5z"/></svg>',
-  email:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-  phone:     '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.7 3.7 5 6.4 6.4l2.1-2.1c.3-.3.7-.4 1-.2 1.2.5 2.5.8 3.9.8.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.3c.6 0 1 .4 1 1 0 1.4.3 2.7.8 3.9.1.3.1.7-.2 1l-2.1 2.1z"/></svg>',
-  twitter:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.3 3h3l-6.6 7.5L21 21h-6.1l-4.8-6.3L4.6 21H1.5l7.1-8-7-10h6.2l4.4 5.8L17.3 3z"/></svg>',
-  cart:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
-  heart:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
-  star:      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l3 6.2 6.8.9-4.9 4.7 1.2 6.7L12 17.6 5.9 20.9l1.2-6.7-4.9-4.7 6.8-.9z"/></svg>',
-  truck:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h11v11H3z"/><path d="M14 9h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
-  shield:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3.5v5.5c0 5-3.4 8-8 9.5-4.6-1.5-8-4.5-8-9.5V6.5z"/><path d="m9 12 2 2 4-4"/></svg>',
-  refresh:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg>',
-  lock:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-  check:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>',
-  arrow:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
-  play:      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
-  menu:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
-  close:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  user:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 16-4 16 0"/></svg>',
-  leaf:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21c0-9 5-16 14-16-1 9-7 14-14 16z"/></svg>',
-  bolt:      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14V7.5c0-1 .5-2 2-2h1.7V2.1C17.3 2 16 2 14.6 2 11.5 2 9.5 4 9.5 7.2v2.3H6.5v4h3v8.4h4.5V13.5z"/></svg>',
+  email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.7 3.7 5 6.4 6.4l2.1-2.1c.3-.3.7-.4 1-.2 1.2.5 2.5.8 3.9.8.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.3c.6 0 1 .4 1 1 0 1.4.3 2.7.8 3.9.1.3.1.7-.2 1l-2.1 2.1z"/></svg>',
+  twitter: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.3 3h3l-6.6 7.5L21 21h-6.1l-4.8-6.3L4.6 21H1.5l7.1-8-7-10h6.2l4.4 5.8L17.3 3z"/></svg>',
+  cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l3 6.2 6.8.9-4.9 4.7 1.2 6.7L12 17.6 5.9 20.9l1.2-6.7-4.9-4.7 6.8-.9z"/></svg>',
+  truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h11v11H3z"/><path d="M14 9h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3.5v5.5c0 5-3.4 8-8 9.5-4.6-1.5-8-4.5-8-9.5V6.5z"/><path d="m9 12 2 2 4-4"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
+  arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 16-4 16 0"/></svg>',
+  leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21c0-9 5-16 14-16-1 9-7 14-14 16z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
+  image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
+  filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M7 12h10M10 19h4"/></svg>'
 };
+
 SK.icon = function (name, size) {
   const s = size || 18;
   return `<span class="sk-icon" style="display:inline-flex;width:${s}px;height:${s}px;flex-shrink:0">${SK.ICONS[name] || ''}</span>`;
 };
 
 SK.CHANNEL_META = {
-  whatsapp:  { label: 'WhatsApp',  icon: SK.ICONS.whatsapp,  color: '#25D366', bg: '#25D366' },
-  telegram:  { label: 'Telegram',  icon: SK.ICONS.telegram,  color: '#2AABEE', bg: '#2AABEE' },
-  instagram: { label: 'Instagram', icon: SK.ICONS.instagram, color: '#E1306C', bg: '#E1306C' },
-  facebook:  { label: 'Facebook',  icon: SK.ICONS.facebook,  color: '#1877F2', bg: '#1877F2' },
-  email:     { label: 'Email',     icon: SK.ICONS.email,     color: '#6366f1', bg: '#6366f1' },
-  phone:     { label: 'Call',      icon: SK.ICONS.phone,     color: '#22c55e', bg: '#22c55e' },
-  twitter:   { label: 'Twitter/X', icon: SK.ICONS.twitter,   color: '#1DA1F2', bg: '#1DA1F2' },
+  whatsapp: { label: 'WhatsApp', icon: SK.ICONS.whatsapp },
+  telegram: { label: 'Telegram', icon: SK.ICONS.telegram },
+  instagram: { label: 'Instagram', icon: SK.ICONS.instagram },
+  facebook: { label: 'Facebook', icon: SK.ICONS.facebook },
+  email: { label: 'Email', icon: SK.ICONS.email },
+  phone: { label: 'Call', icon: SK.ICONS.phone },
+  twitter: { label: 'Twitter/X', icon: SK.ICONS.twitter }
 };
 
 SK.contactUrl = function (channel, message) {
-  const channels = SK.config.contact?.channels || {};
-  const val = channels[channel] || '';
-  if (!val) return null;
+  const channels = (SK.config.contact && SK.config.contact.channels) || {};
+  const value = String(channels[channel] || '').trim();
+  if (!value) return null;
   const enc = encodeURIComponent(message || '');
   switch (channel) {
-    case 'whatsapp':  return `https://wa.me/${val.replace(/\D/g,'')}?text=${enc}`;
-    case 'telegram':  return val.startsWith('@') ? `https://t.me/${val.slice(1)}` : `https://t.me/${val.replace(/\D/g,'')}`;
-    case 'instagram': return `https://instagram.com/${val.replace('@','')}`;
-    case 'facebook':  return val.startsWith('http') ? val : `https://facebook.com/${val}`;
-    case 'email':     return `mailto:${val}?subject=Order&body=${enc}`;
-    case 'phone':     return `tel:${val}`;
-    case 'twitter':   return `https://twitter.com/${val.replace('@','')}`;
-    default: return val;
+    case 'whatsapp': return `https://wa.me/${value.replace(/\D/g, '')}?text=${enc}`;
+    case 'telegram': return value.startsWith('@') ? `https://t.me/${value.slice(1)}` : `https://t.me/${value.replace(/\D/g, '')}`;
+    case 'instagram': return `https://instagram.com/${value.replace('@', '')}`;
+    case 'facebook': return value.startsWith('http') ? value : `https://facebook.com/${value}`;
+    case 'email': return `mailto:${value}?subject=Order&body=${enc}`;
+    case 'phone': return `tel:${value}`;
+    case 'twitter': return `https://twitter.com/${value.replace('@', '')}`;
+    default: return value.startsWith('http') ? value : null;
   }
 };
 
-SK.buildOrderMessage = function () {
-  const cart = SK.getCart();
-  const base = SK.config.contact?.orderMessage || 'Hi! I want to place an order.';
-  const lines = cart.map(i => `• ${i.name} x${i.qty} = ${SK.price(i.price * i.qty)}`).join('\n');
-  const total = SK.cartTotal();
-  const orderId = SK._getOrderId();
-  return `${base}\n\n*Order #${orderId}*\n${lines}\n\n*Total: ${SK.price(total)}*\n*Payment: Cash on Delivery*`;
+SK.channels = function () {
+  const channels = (SK.config.contact && SK.config.contact.channels) || {};
+  return Object.keys(SK.CHANNEL_META).filter(key => String(channels[key] || '').trim());
+};
+
+SK.primaryContactUrl = function (message) {
+  const c = SK.config.contact || {};
+  const preferred = c.primaryChannel || 'whatsapp';
+  return SK.contactUrl(preferred, message || c.orderMessage || 'Hi!') ||
+    (SK.channels()[0] ? SK.contactUrl(SK.channels()[0], message || c.orderMessage || 'Hi!') : null);
+};
+
+SK.buildOrderMessage = function (method) {
+  const base = (SK.config.contact && SK.config.contact.orderMessage) || 'Hi! I want to place an order.';
+  const labels = {
+    cod: 'Cash on Delivery', social: 'Social / Direct', stripe: 'Card (Stripe)',
+    paypal: 'PayPal', razorpay: 'Razorpay'
+  };
+  const lines = SK.cartLines().map(line =>
+    `• ${line.name} ×${line.qty} — ${SK.price(line.unit)} each = ${SK.price(line.total)}`
+  ).join('\n');
+  const payment = method ? `\n*Payment: ${labels[method] || method}*` : '';
+  return `${base}\n\n*Order #${SK._getOrderId()}*\n${lines}\n\n*Total: ${SK.price(SK.cartTotal())}*${payment}`;
 };
 
 SK._getOrderId = function () {
-  if (!sessionStorage.getItem('sk_oid')) sessionStorage.setItem('sk_oid', 'ORD' + Date.now().toString(36).toUpperCase());
+  if (!sessionStorage.getItem('sk_oid')) {
+    sessionStorage.setItem('sk_oid', 'ORD' + Date.now().toString(36).toUpperCase());
+  }
   return sessionStorage.getItem('sk_oid');
 };
 
-// ── RECENTLY VIEWED ─────────────────────────────────────────
+SK.resetOrderId = function () {
+  try { sessionStorage.removeItem('sk_oid'); } catch (e) { /* ignore */ }
+};
+
+/* ── Recently viewed ──────────────────────────────────────── */
 SK.addRecentlyViewed = function (id) {
-  let rv = JSON.parse(localStorage.getItem('sk_rv') || '[]');
-  rv = [id, ...rv.filter(x => x !== id)].slice(0, 8);
-  localStorage.setItem('sk_rv', JSON.stringify(rv));
+  try {
+    let rv = JSON.parse(localStorage.getItem('sk_rv') || '[]');
+    rv = [id, ...rv.filter(x => String(x) !== String(id))].slice(0, 8);
+    localStorage.setItem('sk_rv', JSON.stringify(rv));
+  } catch (e) { /* ignore */ }
 };
 
 SK.getRecentlyViewed = function () {
-  return JSON.parse(localStorage.getItem('sk_rv') || '[]');
+  try { return JSON.parse(localStorage.getItem('sk_rv') || '[]'); } catch { return []; }
 };
 
-// ── TOAST ───────────────────────────────────────────────────
+/* ── Toast ────────────────────────────────────────────────── */
 let _toastTimer;
-SK.toast = function (msg, type = '') {
-  let t = document.getElementById('_sk_toast');
-  if (!t) {
-    t = document.createElement('div'); t.id = '_sk_toast';
-    t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--primary);padding:12px 20px;border-radius:10px;font-size:14px;font-weight:500;z-index:9999;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;pointer-events:none;font-family:var(--font-body);color:var(--text);';
-    document.body.appendChild(t);
+SK.toast = function (message, type) {
+  let toast = document.getElementById('_sk_toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = '_sk_toast';
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
   }
-  t.textContent = msg;
-  t.style.borderLeftColor = type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--primary)';
-  t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+  toast.textContent = message;
+  toast.style.background = type === 'error' ? 'var(--skx-danger)' : 'var(--ink)';
+  toast.style.color = 'var(--paper)';
+  toast.classList.add('is-visible');
   clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(20px)'; }, 2800);
+  _toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
 };
 
-// ── NAV RENDERER ─────────────────────────────────────────────
-SK.renderNav = function (activePage = 'home') {
-  const nav = document.getElementById('mainNav');
-  if (!nav) return;
-  const f = SK.config.features || {};
-  const cartCount = SK.cartCount();
-  nav.innerHTML = `
-    <a href="./index.html" class="nav-logo" id="navLogoWrap" data-store-name>${SK.config.store?.name || 'My Store'}</a>
-    <div class="nav-right">
-      ${f.search ? `<div class="search-wrap"><svg class="search-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" id="navSearch" placeholder="Search…" autocomplete="off" /></div>` : ''}
-      ${f.cart !== false ? `<a href="./cart.html" class="cart-btn" title="Cart"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span data-cart-count style="display:${cartCount>0?'flex':'none'}">${cartCount}</span></a>` : ''}
+/* ── Photo discovery ──────────────────────────────────────── */
+SK._imgCache = new Map();
+
+SK._probeImage = function (src) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = src;
+  });
+};
+
+SK.firstExisting = async function (basePath) {
+  if (!basePath) return null;
+  if (/^https?:\/\//i.test(basePath) || /^\/\//.test(basePath)) return basePath;
+  if (SK._imgCache.has(basePath)) return SK._imgCache.get(basePath);
+  const formats = (SK.config.images && Array.isArray(SK.config.images.formats))
+    ? SK.config.images.formats : ['jpg', 'webp', 'png', 'jpeg'];
+  const hasExt = /\.(jpe?g|png|webp|avif|gif|svg)$/i.test(basePath);
+  const candidates = hasExt ? [basePath] : formats.map(ext => `${basePath}.${ext}`);
+  let found = null;
+  for (const candidate of candidates) {
+    if (await SK._probeImage(candidate)) { found = candidate; break; }
+  }
+  SK._imgCache.set(basePath, found);
+  return found;
+};
+
+SK.heroImages = async function () {
+  if (SK.config.images && SK.config.images.autoDiscover === false) return [];
+  const out = [];
+  for (let i = 1; i <= 8; i++) {
+    const found = await SK.firstExisting(`assets/hero/hero-${i}`);
+    if (!found) break;
+    out.push(found);
+  }
+  return out;
+};
+
+SK.categoryImage = function (name) {
+  return SK.firstExisting(`assets/categories/${SK.slug(name)}`);
+};
+
+SK.editorialImage = function () {
+  return SK.firstExisting('assets/editorial/main');
+};
+
+/* ── Renderers ────────────────────────────────────────────── */
+SK.productUrl = function (product) {
+  return `product.html?id=${encodeURIComponent(product && product.id != null ? product.id : '')}`;
+};
+
+SK.renderProductCard = function (p, opts) {
+  if (!p) return '';
+  const o = opts || {};
+  const images = SK.getProductImages(p);
+  const href = SK.productUrl(p);
+  const stock = p.stock || 'in_stock';
+  const soldOut = stock === 'out_of_stock';
+  const moq = SK.getMoq(p);
+  const step = SK.getStep(p);
+  const unit = p.unit || 'pc';
+  const from = SK.minPrice(p);
+  const oldPrice = Number(p.oldPrice);
+  const showFrom = !(SK.config.bulk && SK.config.bulk.showFromPrice === false);
+  const showMoq = !(SK.config.bulk && SK.config.bulk.showMoqTag === false);
+  const addLabel = SK.text('content.product.addToCart', 'Add to cart');
+
+  const media = images.length
+    ? `<img src="${SK.attr(images[0])}" alt="${SK.attr(p.name || 'Product')}" loading="lazy" decoding="async">`
+    : SK.productPlaceholder();
+
+  return `
+    <article class="product" data-reveal${o.delay ? ` style="--reveal-delay:${o.delay}ms"` : ''}>
+      <div class="product-media">
+        <a href="${SK.attr(href)}" aria-label="${SK.attr(p.name || 'Product')}">${media}</a>
+        ${p.badge ? `<span class="badge">${SK.esc(p.badge)}</span>` : ''}
+        ${soldOut ? `<span class="oos">Out of stock</span>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="product-top">
+          <h3><a href="${SK.attr(href)}">${SK.esc(p.name || 'Product')}</a></h3>
+          <span class="price${Number.isFinite(oldPrice) && oldPrice > from ? ' sale' : ''}">
+            ${showFrom ? '<span class="visually-hidden">From </span>' : ''}${SK.price(from)}${Number.isFinite(oldPrice) && oldPrice > from ? ` <s>${SK.price(oldPrice)}</s>` : ''}
+          </span>
+        </div>
+        ${p.category ? `<p class="product-meta">${SK.esc(p.category)}</p>` : ''}
+        ${showMoq && moq > 1 ? `<p class="product-moq">MOQ ${moq} ${SK.esc(unit)}${step > 1 ? ` · step ${step}` : ''}</p>` : ''}
+        <button class="quick-add" type="button" data-quick-add="${SK.attr(p.id)}"${soldOut ? ' disabled' : ''} aria-label="${SK.attr(addLabel + ': ' + (p.name || ''))}">
+          ${soldOut ? 'Sold out' : SK.esc(addLabel)}<span aria-hidden="true">+</span>
+        </button>
+      </div>
+    </article>`;
+};
+
+SK.renderSkeletonCards = function (count) {
+  return Array.from({ length: count || 4 }, () => `
+    <div class="skeleton-card">
+      <div class="sk-img skeleton"></div>
+      <div class="sk-body">
+        <div class="skeleton skeleton-line" style="width:80%"></div>
+        <div class="skeleton skeleton-line" style="width:45%"></div>
+        <div class="skeleton skeleton-line" style="width:60%"></div>
+      </div>
+    </div>`).join('');
+};
+
+SK.emptyState = function (title, copy, ctaText, ctaUrl) {
+  return `
+    <div class="empty-state">
+      ${SK.ICONS.image}
+      <h2>${SK.esc(title || 'Nothing here yet')}</h2>
+      ${copy ? `<p>${SK.esc(copy)}</p>` : ''}
+      ${ctaText && ctaUrl ? `<a class="pill pill-dark" href="${SK.attr(ctaUrl)}">${SK.esc(ctaText)}</a>` : ''}
+    </div>`;
+};
+
+/* ── Shell: utility, header, footer, drawer ───────────────── */
+SK.navItems = function () {
+  const labels = (SK.config.content && SK.config.content.nav) || {};
+  return [
+    { key: 'home', label: labels.home || 'Home', href: 'index.html' },
+    { key: 'shop', label: labels.shop || 'Shop', href: 'shop.html' },
+    { key: 'about', label: labels.about || 'About', href: 'about.html' },
+    { key: 'contact', label: labels.contact || 'Contact', href: 'contact.html' }
+  ];
+};
+
+SK.renderUtilityBar = function () {
+  const el = document.getElementById('utilityBar');
+  if (!el) return;
+  const u = SK.config.utilityBar || {};
+  if (!u.enabled) { el.innerHTML = ''; el.hidden = true; return; }
+  el.hidden = false;
+  el.className = 'utility-bar';
+
+  let links = Array.isArray(u.links)
+    ? u.links.filter(l => l && l.label && l.url).map(l =>
+        `<a href="${SK.attr(l.url)}">${SK.esc(l.label)}</a>`)
+    : [];
+  if (!links.length) {
+    links = SK.channels().slice(0, 3).map(ch => {
+      const meta = SK.CHANNEL_META[ch];
+      return `<a class="u-channel" href="${SK.attr(SK.contactUrl(ch, ''))}" target="_blank" rel="noopener">${meta.icon}${SK.esc(meta.label)}</a>`;
+    });
+  }
+  if (!links.length) links = [`<a href="contact.html">${SK.esc(SK.text('content.nav.contact', 'Contact'))}</a>`];
+
+  el.innerHTML = `
+    <div class="shell utility-inner">
+      <p>${SK.esc(u.message || SK.text('store.tagline', ''))}</p>
+      <div class="utility-links">${links.join('')}</div>
+    </div>`;
+};
+
+SK.renderHeader = function (activePage) {
+  const el = document.getElementById('siteHeader');
+  if (!el) return;
+  const store = SK.config.store || {};
+  const nav = SK.navItems().map(item =>
+    `<a href="${item.href}"${item.key === activePage ? ' aria-current="page"' : ''}>${SK.esc(item.label)}</a>`
+  ).join('');
+  const logo = store.logo
+    ? `<img src="${SK.attr(store.logo)}" alt="${SK.attr(store.name || 'Store')}">`
+    : `<span class="brand-text">${SK.esc(store.name || 'Store')}</span>`;
+  const search = SK.config.features && SK.config.features.search !== false
+    ? `<form class="search-pill" action="shop.html" method="get" role="search">
+         ${SK.ICONS.search}
+         <label class="visually-hidden" for="navSearch">Search products</label>
+         <input id="navSearch" name="q" type="search" placeholder="Search" autocomplete="off">
+       </form>` : '';
+
+  el.className = 'site-header';
+  el.innerHTML = `
+    <div class="shell header-inner">
+      <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" id="navLogoWrap" href="index.html">${logo}</a>
+      <nav class="main-nav" id="siteNav" data-nav aria-label="Primary">
+        <button class="nav-close" type="button" data-nav-close>Close</button>
+        ${nav}
+      </nav>
+      <div class="header-actions">
+        ${search}
+        <button class="bag-btn" type="button" data-cart-open aria-label="Open cart">
+          ${SK.ICONS.bag}<span class="bag-count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>`;
+  SK._updateCartBadge();
+};
+
+SK.renderFooter = function () {
+  const el = document.getElementById('siteFooter');
+  if (!el) return;
+  const store = SK.config.store || {};
+  const tagline = (SK.config.footer && SK.config.footer.tagline) || SK.text('content.footer.tagline', '');
+  const logo = store.logo;
+  const brandMark = logo
+    ? `<img src="${SK.attr(logo)}" alt="${SK.attr(store.name || 'Store')}">`
+    : `<span class="footer-wordmark">${SK.esc(store.name || 'Store')}</span>`;
+
+  const cats = SK.categories().slice(0, 5).map(c =>
+    `<a href="shop.html?category=${encodeURIComponent(c.slug)}">${SK.esc(c.name)}</a>`
+  ).join('') || `<a href="shop.html">${SK.esc(SK.text('content.shop.all', 'All products'))}</a>`;
+
+  const channelLinks = SK.channels().map(ch => {
+    const meta = SK.CHANNEL_META[ch];
+    return `<a href="${SK.attr(SK.contactUrl(ch, ''))}" target="_blank" rel="noopener">${meta.icon}${SK.esc(meta.label)}</a>`;
+  }).join('') || `<a href="contact.html">${SK.esc(SK.text('content.nav.contact', 'Contact'))}</a>`;
+
+  const powered = SK.config.footer && SK.config.footer.showPoweredBy
+    ? `<span>Powered by StorefrontKit</span>` : '';
+
+  el.className = 'site-footer';
+  el.innerHTML = `
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" aria-label="${SK.attr(store.name || 'Store')} home">${brandMark}</a>
+          <p>${SK.esc(tagline || SK.text('content.footer.note', ''))}</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          ${cats}
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">${SK.esc(SK.text('content.nav.about', 'About'))}</a>
+          <a href="contact.html">${SK.esc(SK.text('content.nav.contact', 'Contact'))}</a>
+          <a href="shop.html">${SK.esc(SK.text('content.nav.shop', 'Shop'))}</a>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="cart.html">${SK.esc(SK.text('content.cart.title', 'Your cart'))}</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          ${channelLinks}
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ${new Date().getFullYear()} ${SK.esc(store.name || 'Store')}</span>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+        ${powered}
+      </div>
+    </div>`;
+};
+
+SK.renderCartDrawer = function () {
+  let drawer = document.querySelector('[data-cart]');
+  if (!drawer) {
+    drawer = document.createElement('aside');
+    drawer.className = 'cart-drawer';
+    drawer.setAttribute('data-cart', '');
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.setAttribute('aria-label', 'Shopping cart');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(drawer);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'cart-overlay';
+    overlay.setAttribute('data-cart-overlay', '');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(overlay, drawer);
+  }
+
+  const lines = SK.cartLines();
+  const items = lines.map(line => {
+    const image = line.image
+      ? `<img src="${SK.attr(line.image)}" alt="${SK.attr(line.name)}" loading="lazy">`
+      : SK.productPlaceholder(line.name);
+    return `
+      <div class="cart-line">
+        <a class="cart-line-img" href="product.html?id=${encodeURIComponent(line.item.id)}">${image}</a>
+        <div class="cart-line-info">
+          <a class="cart-line-name" href="product.html?id=${encodeURIComponent(line.item.id)}">${SK.esc(line.name)}</a>
+          <span class="cart-line-meta">${SK.price(line.unit)} / ${SK.esc(line.unitName)}${line.product && SK.getMoq(line.product) > 1 ? ` · MOQ ${SK.getMoq(line.product)}` : ''}</span>
+          <div class="cart-line-bottom">
+            <div class="qty">
+              <button type="button" data-dec="${SK.attr(line.item.id)}" aria-label="Decrease quantity">−</button>
+              <span>${line.qty}</span>
+              <button type="button" data-inc="${SK.attr(line.item.id)}" aria-label="Increase quantity">+</button>
+            </div>
+            <span class="cart-line-price">${SK.price(line.total)}</span>
+          </div>
+          <button class="cart-remove" type="button" data-remove="${SK.attr(line.item.id)}">${SK.esc(SK.text('content.cart.remove', 'Remove'))}</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  drawer.innerHTML = `
+    <div class="cart-header">
+      <span class="cart-title">${SK.esc(SK.text('content.cart.title', 'Your cart'))} (<span data-cart-count>0</span>)</span>
+      <button class="cart-close" type="button" data-cart-close aria-label="Close cart">${SK.ICONS.close}</button>
     </div>
-  `;
-  SK._applyLogo();
-  // Search handler
-  const si = document.getElementById('navSearch');
-  if (si && activePage === 'home') {
-    si.addEventListener('input', e => {
-      if (typeof SK._onSearch === 'function') SK._onSearch(e.target.value);
+    <div class="cart-body">
+      <div class="cart-items">${items}</div>
+      <div class="cart-empty${lines.length ? '' : ' is-visible'}">
+        <span class="cart-empty-mark">${SK.ICONS.bag}</span>
+        <p>${SK.esc(SK.text('content.cart.empty', 'Your cart is empty.'))}</p>
+        <a class="pill pill-dark" href="shop.html">${SK.esc(SK.text('content.cart.emptyCta', 'Browse products'))}</a>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal"><span>${SK.esc(SK.text('content.cart.subtotal', 'Subtotal'))}</span><strong>${SK.price(SK.cartTotal())}</strong></div>
+      <p class="cart-note">${SK.esc(SK.text('content.cart.note', 'Tier prices are recalculated from the quantity in your cart.'))}</p>
+      <a class="cart-checkout" href="checkout.html" data-cart-checkout${lines.length ? '' : ' aria-disabled="true" tabindex="-1"'}>${SK.esc(SK.text('content.cart.checkout', 'Checkout'))}</a>
+      <a class="cart-view" href="cart.html">${SK.esc(SK.text('content.cart.title', 'Your cart'))}</a>
+    </div>`;
+  SK._updateCartBadge();
+};
+
+SK.renderFloatingContact = function () {
+  document.querySelectorAll('.sk-floating').forEach(el => el.remove());
+  if (!(SK.config.features && SK.config.features.floatingContact)) return;
+  const c = SK.config.contact || {};
+  if (c.floatingButton === false) return;
+  const channel = c.floatingChannel || c.primaryChannel || 'whatsapp';
+  const url = SK.contactUrl(channel, c.orderMessage || 'Hi!');
+  if (!url) return;
+  const meta = SK.CHANNEL_META[channel] || { label: 'Contact', icon: SK.ICONS.email };
+  const link = document.createElement('a');
+  link.className = 'sk-floating';
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.title = 'Contact us via ' + meta.label;
+  link.setAttribute('aria-label', 'Contact us via ' + meta.label);
+  link.innerHTML = `<span>${meta.icon}</span>`;
+  document.body.appendChild(link);
+};
+
+SK.renderTicker = function (target) {
+  const el = typeof target === 'string' ? document.querySelector(target) : target;
+  if (!el) return;
+  const ticker = SK.config.ticker || {};
+  if (!ticker.enabled || !Array.isArray(ticker.items) || !ticker.items.length) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  el.hidden = false;
+  el.className = 'ticker';
+  el.setAttribute('aria-hidden', 'true');
+  const items = ticker.items.filter(Boolean);
+  const row = items.concat(items).map(item => `<span>${SK.esc(item)}&nbsp;&nbsp;—&nbsp;&nbsp;</span>`).join('');
+  el.innerHTML = `<div class="ticker-track">${row}</div>`;
+};
+
+/* ── Hero slider ───────────────────────────────────────────── */
+SK.renderHeroSlider = async function (target) {
+  const el = typeof target === 'string' ? document.querySelector(target) : target;
+  if (!el) return;
+
+  const hero = SK.config.hero || {};
+  if (hero.enabled === false) { el.hidden = true; el.innerHTML = ''; return; }
+
+  const discovered = await SK.heroImages();
+  let slides = Array.isArray(hero.slides) ? hero.slides.filter(Boolean) : [];
+  if (!slides.length) {
+    slides = [{
+      image: hero.backgroundImage || '',
+      eyebrow: '',
+      headline: hero.headline || '',
+      copy: hero.subheadline || '',
+      cta1Text: hero.ctaText || 'Shop now',
+      cta1Url: hero.ctaUrl || 'shop.html',
+      cta2Text: '',
+      cta2Url: ''
+    }];
+  }
+  const total = Math.max(slides.length, discovered.length, 1);
+  const data = Array.from({ length: total }, (_, i) => {
+    const slide = slides[i] || slides[0];
+    return { ...slide, image: slide.image || discovered[i] || '' };
+  });
+
+  const pad = n => String(n).padStart(2, '0');
+  const slideHTML = data.map((s, i) => {
+    const media = s.image
+      ? `<img class="hero-img" src="${SK.attr(s.image)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+      : '';
+    return `
+      <article class="hero-slide${s.image ? '' : ' no-photo'}${i === 0 ? ' is-active' : ''}" data-hero-slide aria-roledescription="slide" aria-label="${i + 1} of ${total}"${i === 0 ? '' : ' aria-hidden="true"'}>
+        ${media}
+        <div class="hero-shade"></div>
+        <div class="hero-inner">
+          <div class="hero-content">
+            ${s.eyebrow ? `<p class="hero-eyebrow">${SK.esc(s.eyebrow)}</p>` : ''}
+            ${s.headline ? `<h1>${SK.lineBreaks(s.headline, true)}</h1>` : ''}
+            ${s.copy ? `<p class="hero-copy">${SK.esc(s.copy)}</p>` : ''}
+            <div class="hero-actions">
+              ${s.cta1Text ? `<a class="pill pill-light" href="${SK.attr(s.cta1Url || 'shop.html')}">${SK.esc(s.cta1Text)}</a>` : ''}
+              ${s.cta2Text ? `<a class="pill pill-outline" href="${SK.attr(s.cta2Url || '#')}">${SK.esc(s.cta2Text)}</a>` : ''}
+            </div>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+
+  const meta = Array.isArray(hero.meta) ? hero.meta.filter(Boolean) : [];
+  const metaHTML = meta.map(item => `<span>${SK.esc(item)}</span>`).join('');
+  const arrows = hero.showArrows !== false && total > 1
+    ? `<div class="hero-arrows">
+         <button class="hero-arrow" type="button" data-hero-prev aria-label="Previous slide">${SK.ICONS.arrowLeft}</button>
+         <button class="hero-arrow" type="button" data-hero-next aria-label="Next slide">${SK.ICONS.arrow}</button>
+       </div>` : '';
+  const dots = hero.showDots !== false && total > 1
+    ? `<div class="hero-dots">${data.map((_, i) =>
+        `<button class="hero-dot${i === 0 ? ' is-active' : ''}" type="button" data-hero-dot="${i}" aria-label="Go to slide ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : '';
+
+  el.hidden = false;
+  el.className = 'hero';
+  el.innerHTML = `
+    <div class="hero-slides">${slideHTML}</div>
+    ${arrows}
+    ${dots}
+    <div class="hero-meta">
+      <span><strong data-hero-index>${pad(1)}</strong> / ${pad(total)}</span>
+      ${metaHTML}
+    </div>`;
+
+  const slideEls = [...el.querySelectorAll('[data-hero-slide]')];
+  const dotsEls = [...el.querySelectorAll('[data-hero-dot]')];
+  const indexEl = el.querySelector('[data-hero-index]');
+  let index = 0;
+  let timer = null;
+  let paused = false;
+
+  const go = next => {
+    index = (next + total) % total;
+    slideEls.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === index);
+      if (i === index) slide.removeAttribute('aria-hidden');
+      else slide.setAttribute('aria-hidden', 'true');
     });
-  } else if (si) {
-    si.addEventListener('keydown', e => {
-      if (e.key === 'Enter') window.location.href = `./index.html#search=${encodeURIComponent(e.target.value)}`;
+    dotsEls.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === index);
+      if (i === index) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
     });
+    if (indexEl) indexEl.textContent = pad(index + 1);
+  };
+
+  el.querySelectorAll('[data-hero-prev]').forEach(btn => btn.addEventListener('click', () => { go(index - 1); restart(); }));
+  el.querySelectorAll('[data-hero-next]').forEach(btn => btn.addEventListener('click', () => { go(index + 1); restart(); }));
+  dotsEls.forEach(dot => dot.addEventListener('click', () => { go(Number(dot.dataset.heroDot) || 0); restart(); }));
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stop = () => { if (timer) clearInterval(timer); timer = null; };
+  const start = () => {
+    stop();
+    if (reduce || hero.autoplay === false || total < 2 || paused) return;
+    const ms = Math.max(2500, Number(hero.intervalMs) || 5500);
+    timer = setInterval(() => go(index + 1), ms);
+  };
+  const restart = () => start();
+
+  if (hero.pauseOnHover !== false) {
+    el.addEventListener('mouseenter', () => { paused = true; stop(); });
+    el.addEventListener('mouseleave', () => { paused = false; start(); });
+    el.addEventListener('focusin', () => { paused = true; stop(); });
+    el.addEventListener('focusout', () => { paused = false; start(); });
+  }
+
+  let touchX = null;
+  el.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (touchX == null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 42) { go(index + (dx < 0 ? 1 : -1)); restart(); }
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else start();
+  });
+
+  start();
+};
+
+/* ── Reviews / stars ──────────────────────────────────────── */
+SK.renderStars = function (rating, size) {
+  const s = size || 13;
+  const full = Math.round((Number(rating) || 0) * 2) / 2;
+  let out = '';
+  for (let i = 1; i <= 5; i++) {
+    const on = i <= full;
+    out += `<span style="display:inline-flex;width:${s}px;height:${s}px;color:${on ? 'var(--accent)' : 'var(--line)'}">${SK.ICONS.star}</span>`;
+  }
+  return out;
+};
+
+/* ── Reveal / shell bindings ──────────────────────────────── */
+SK.observeReveal = function () {
+  const items = document.querySelectorAll('[data-reveal]:not(.is-visible)');
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+  items.forEach(el => io.observe(el));
+};
+
+SK.openCart = function () {
+  document.body.classList.add('cart-open');
+  const drawer = document.querySelector('[data-cart]');
+  if (drawer) {
+    drawer.setAttribute('aria-hidden', 'false');
+    const close = drawer.querySelector('[data-cart-close]');
+    if (close) close.focus();
   }
 };
 
-// ── FLOATING CONTACT ─────────────────────────────────────────
-SK.renderFloatingContact = function () {
-  if (!(SK.config.features?.floatingContact)) return;
-  const c = SK.config.contact || {};
-  const ch = c.floatingChannel || c.primaryChannel || 'whatsapp';
-  const url = SK.contactUrl(ch, c.orderMessage || 'Hi!');
-  if (!url) return;
-  const meta = SK.CHANNEL_META[ch] || { icon: SK.ICONS.email, bg: '#6366f1', label: 'Contact' };
-  const btn = document.createElement('a');
-  btn.href = url; btn.target = '_blank';
-  btn.style.cssText = `position:fixed;bottom:24px;right:24px;z-index:800;width:52px;height:52px;border-radius:50%;background:${meta.bg};display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 20px rgba(0,0,0,0.4);text-decoration:none;transition:transform .2s;`;
-  btn.innerHTML = `<span style="width:24px;height:24px;display:flex">${meta.icon}</span>`;
-  btn.title = 'Contact us via ' + meta.label;
-  btn.addEventListener('mouseenter', () => btn.style.transform = 'scale(1.1)');
-  btn.addEventListener('mouseleave', () => btn.style.transform = 'scale(1)');
-  document.body.appendChild(btn);
+SK.closeCart = function () {
+  document.body.classList.remove('cart-open');
+  const drawer = document.querySelector('[data-cart]');
+  if (drawer) drawer.setAttribute('aria-hidden', 'true');
 };
 
-// ── SHARED CSS (injected into page head) ─────────────────────
-SK.injectBaseCSS = function () {
-  if (document.getElementById('sk-base-css')) return;
-  const s = document.createElement('style'); s.id = 'sk-base-css';
-  s.textContent = `
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --primary: #6366f1; --accent: #f59e0b; --success: #22c55e; --danger: #ef4444;
-      --bg: #0a0a0f; --bg2: #12121a; --bg3: #1a1a26;
-      --border: rgba(255,255,255,0.07);
-      --text: #f0f0f8; --text2: #8888aa; --text3: #555570;
-      --radius-sm: 10px; --radius-md: 16px; --radius-lg: 22px; --radius-full: 50px;
-      --font-head: 'Syne', sans-serif; --font-body: 'DM Sans', sans-serif;
+SK._setNav = function (open) {
+  document.body.classList.toggle('nav-open', open);
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const nav = document.querySelector('[data-nav]');
+  if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (nav) {
+    const mobile = window.matchMedia('(max-width: 900px)').matches;
+    if (!mobile) {
+      nav.removeAttribute('aria-hidden');
+      if ('inert' in nav) nav.inert = false;
+    } else {
+      nav.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if ('inert' in nav) nav.inert = !open;
+      if (open) {
+        const close = nav.querySelector('[data-nav-close]');
+        if (close) close.focus();
+      } else if (toggle) toggle.focus();
     }
-    [data-theme="light"] { --bg:#f4f4f8; --bg2:#ffffff; --bg3:#eeeef4; --border:rgba(0,0,0,0.08); --text:#111118; --text2:#555570; --text3:#aaaacc; }
-    html { scroll-behavior: smooth; }
-    body.sk-default { background: var(--bg); color: var(--text); font-family: var(--font-body); min-height:100vh; overflow-x:hidden; }
-    #announcementBar { display:none; padding:8px 20px; text-align:center; font-size:13px; font-weight:600; }
-    nav#mainNav {
-      position:sticky; top:0; z-index:200;
-      background:rgba(10,10,15,.88); backdrop-filter:blur(24px);
-      border-bottom:1px solid var(--border);
-      height:60px; padding:0 24px;
-      display:flex; align-items:center; justify-content:space-between; gap:16px;
-    }
-    [data-theme="light"] nav#mainNav { background:rgba(244,244,248,.9); }
-    .nav-logo {
-      font-family:var(--font-head); font-weight:800; font-size:1.3rem;
-      color:var(--primary); text-decoration:none; letter-spacing:-0.5px;
-      display:flex; align-items:center; gap:8px; white-space:nowrap;
-    }
-    .nav-logo img { height:30px; border-radius:6px; }
-    .nav-right { display:flex; align-items:center; gap:10px; }
-    .search-wrap { position:relative; display:flex; align-items:center; }
-    .search-wrap input {
-      background:var(--bg3); border:1px solid var(--border); border-radius:var(--radius-full);
-      padding:8px 16px 8px 36px; color:var(--text); font-family:var(--font-body); font-size:13px;
-      width:180px; outline:none; transition:border-color .2s,width .3s;
-    }
-    .search-wrap input:focus { border-color:var(--primary); width:230px; }
-    .search-wrap input::placeholder { color:var(--text3); }
-    .search-icon { position:absolute; left:11px; color:var(--text3); pointer-events:none; }
-    .cart-btn {
-      position:relative; background:var(--bg3); border:1px solid var(--border);
-      border-radius:50%; width:42px; height:42px;
-      display:flex; align-items:center; justify-content:center;
-      text-decoration:none; color:var(--text);
-      transition:background .2s, border-color .2s;
-    }
-    .cart-btn:hover { background:var(--primary); border-color:var(--primary); color:#fff; }
-    .sk-default [data-cart-count] {
-      position:absolute; top:-4px; right:-4px;
-      background:var(--accent); color:#000; font-size:10px; font-weight:700;
-      width:18px; height:18px; border-radius:50%;
-      display:flex; align-items:center; justify-content:center;
-    }
-    .btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-head); font-weight:700; border:none; cursor:pointer; transition:transform .15s, opacity .2s, box-shadow .2s; text-decoration:none; }
-    .btn-primary { background:var(--primary); color:#fff; border-radius:var(--radius-full); padding:13px 28px; font-size:15px; box-shadow:0 4px 20px color-mix(in srgb,var(--primary) 40%,transparent); }
-    .btn-primary:hover { opacity:.88; transform:translateY(-1px); box-shadow:0 6px 28px color-mix(in srgb,var(--primary) 50%,transparent); }
-    .btn-ghost { background:var(--bg3); border:1px solid var(--border); color:var(--text); border-radius:var(--radius-full); padding:11px 22px; font-size:14px; }
-    .btn-ghost:hover { border-color:var(--primary); color:var(--primary); }
-    .section { padding:48px 24px; max-width:1280px; margin:0 auto; }
-    .section-label { font-family:var(--font-head); font-size:.7rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--primary); margin-bottom:8px; }
-    .section-title { font-family:var(--font-head); font-size:clamp(1.4rem,3vw,2rem); font-weight:800; letter-spacing:-.5px; margin-bottom:24px; }
-    .cat-pills { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px; }
-    .cat-pill { padding:7px 16px; border-radius:var(--radius-full); background:var(--bg3); border:1px solid var(--border); color:var(--text2); font-size:13px; font-weight:500; cursor:pointer; transition:all .2s; user-select:none; }
-    .cat-pill:hover, .cat-pill.active { background:var(--primary); border-color:var(--primary); color:#fff; }
-    .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px; }
-    .product-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; cursor:pointer; transition:transform .22s, box-shadow .22s, border-color .22s; display:flex; flex-direction:column; }
-    .product-card:hover { transform:translateY(-5px); box-shadow:0 18px 45px rgba(0,0,0,.35); border-color:color-mix(in srgb,var(--primary) 35%,transparent); }
-    .product-img-wrap { position:relative; aspect-ratio:1; background:var(--bg3); overflow:hidden; }
-    .product-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
-    .product-card:hover .product-img-wrap img { transform:scale(1.06); }
-    .img-dots { position:absolute; bottom:8px; left:50%; transform:translateX(-50%); display:flex; gap:4px; }
-    .img-dot { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.4); }
-    .img-dot.active { background:#fff; }
-    .product-badge { position:absolute; top:10px; left:10px; background:var(--accent); color:#000; font-size:10px; font-weight:700; padding:3px 8px; border-radius:var(--radius-full); letter-spacing:.5px; }
-    .product-body { padding:14px; flex:1; display:flex; flex-direction:column; }
-    .product-cat { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--primary); margin-bottom:5px; }
-    .product-name { font-family:var(--font-head); font-size:.95rem; font-weight:700; margin-bottom:5px; line-height:1.3; }
-    .product-desc { font-size:12px; color:var(--text2); margin-bottom:12px; flex:1; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .product-footer { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-    .product-price { font-family:var(--font-head); font-size:1.1rem; font-weight:800; }
-    .product-old { font-size:.8rem; color:var(--text3); text-decoration:line-through; }
-    .add-btn { background:var(--primary); color:#fff; border:none; border-radius:var(--radius-full); padding:7px 14px; font-size:12px; font-weight:700; cursor:pointer; font-family:var(--font-body); transition:background .2s,transform .15s; white-space:nowrap; }
-    .add-btn:hover { opacity:.85; transform:scale(1.04); }
-    .stock-in { color:var(--success); } .stock-limited { color:var(--accent); } .stock-out { color:var(--danger); }
-    .skeleton { background:linear-gradient(90deg,var(--bg3) 25%,color-mix(in srgb,var(--bg3) 60%,#fff 6%) 50%,var(--bg3) 75%); background-size:800px 100%; animation:shimmer 1.4s infinite; border-radius:8px; }
-    @keyframes shimmer { 0%{background-position:-400px 0} 100%{background-position:400px 0} }
-    .sk-default footer { border-top:1px solid var(--border); padding:28px 24px; text-align:center; color:var(--text3); font-size:13px; }
-    .sk-default footer a { color:var(--primary); text-decoration:none; }
-    @media(max-width:600px) { .search-wrap{display:none} .products-grid{grid-template-columns:repeat(2,1fr);gap:12px} }
-    @media(max-width:360px) { .products-grid{grid-template-columns:1fr} }
-  `;
-  document.head.appendChild(s);
+  }
 };
 
-// ── HERO MEDIA (image/video with graceful fallback) ──────────
-// Every template's hero looks for ./assets/templates/<id>/hero.mp4 first;
-// if it 404s or fails to play, the <video> hides itself and the hero
-// image (or gradient) underneath shows instead. Works the same way for
-// a user's own uploaded media — just replace the file, same filename.
+SK._syncNavState = function () {
+  const nav = document.querySelector('[data-nav]');
+  const toggle = document.querySelector('[data-nav-toggle]');
+  if (!nav) return;
+  const mobile = window.matchMedia('(max-width: 900px)').matches;
+  const open = document.body.classList.contains('nav-open');
+  if (!mobile) {
+    nav.removeAttribute('aria-hidden');
+    if ('inert' in nav) nav.inert = false;
+  } else {
+    nav.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if ('inert' in nav) nav.inert = !open;
+  }
+  if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+};
+
+SK._trapFocus = function (event, container) {
+  if (!container || event.key !== 'Tab') return;
+  const focusable = [...container.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.offsetParent !== null || el === document.activeElement);
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+};
+
+SK._bindShell = function () {
+  if (SK._shellBound) return;
+  SK._shellBound = true;
+
+  document.addEventListener('click', event => {
+    const target = event.target;
+
+    if (target.closest('[data-nav-toggle]')) {
+      event.preventDefault();
+      SK._setNav(!document.body.classList.contains('nav-open'));
+      return;
+    }
+    if (target.closest('[data-nav-close]')) {
+      event.preventDefault();
+      SK._setNav(false);
+      return;
+    }
+    if (target.closest('[data-nav] a')) {
+      SK._setNav(false);
+    }
+    if (target.closest('[data-cart-open]')) {
+      event.preventDefault();
+      SK.openCart();
+      return;
+    }
+    if (target.closest('[data-cart-close]') || target.closest('[data-cart-overlay]')) {
+      event.preventDefault();
+      SK.closeCart();
+      return;
+    }
+    const quick = target.closest('[data-quick-add]');
+    if (quick) {
+      event.preventDefault();
+      const product = SK.getProductById(quick.dataset.quickAdd);
+      if (product) { SK.addToCart(product, SK.getMoq(product)); SK.openCart(); }
+      return;
+    }
+    const inc = target.closest('[data-inc]');
+    if (inc) { event.preventDefault(); SK.changeQty(inc.dataset.inc, 1); return; }
+    const dec = target.closest('[data-dec]');
+    if (dec) { event.preventDefault(); SK.changeQty(dec.dataset.dec, -1); return; }
+    const remove = target.closest('[data-remove]');
+    if (remove) { event.preventDefault(); SK.removeFromCart(remove.dataset.remove); return; }
+
+    const checkout = target.closest('[data-cart-checkout]');
+    if (checkout && !SK.cartLines().length) {
+      event.preventDefault();
+      SK.toast('Your cart is empty', 'error');
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (document.body.classList.contains('cart-open')) SK.closeCart();
+      if (document.body.classList.contains('nav-open')) SK._setNav(false);
+    }
+    if (document.body.classList.contains('cart-open')) SK._trapFocus(event, document.querySelector('[data-cart]'));
+    else if (document.body.classList.contains('nav-open')) SK._trapFocus(event, document.querySelector('[data-nav]'));
+  });
+
+  window.addEventListener('resize', () => {
+    if (!window.matchMedia('(max-width: 900px)').matches) {
+      document.body.classList.remove('nav-open');
+      SK._syncNavState();
+    }
+  });
+};
+
+SK.renderShell = function (activePage) {
+  SK.renderUtilityBar();
+  SK.renderHeader(activePage || 'home');
+  SK.renderFooter();
+  SK.renderCartDrawer();
+  SK.renderFloatingContact();
+  SK._bindShell();
+  SK._syncNavState();
+  SK.observeReveal();
+};
+
+/* ── Legacy helpers kept for compatibility ────────────────── */
+SK.stockLabel = function (stock) {
+  if (stock === 'out_of_stock') return { label: 'Out of Stock', cls: 'stock-out' };
+  if (stock === 'limited') return { label: 'Limited Stock', cls: 'stock-limited' };
+  return { label: 'In Stock', cls: 'stock-in' };
+};
+
 SK.bindHeroVideo = function (videoEl) {
   if (!videoEl) return;
   const fail = () => { videoEl.style.display = 'none'; };
@@ -421,34 +1366,27 @@ SK.bindHeroVideo = function (videoEl) {
   videoEl.play().catch(fail);
 };
 
-// ── STAR RATING (no emoji) ────────────────────────────────────
-SK.renderStars = function (rating, size) {
-  const s = size || 14;
-  const full = Math.round((rating || 0) * 2) / 2;
-  let out = '';
-  for (let i = 1; i <= 5; i++) {
-    const fill = i <= full ? 1 : (i - 0.5 === full ? 0.5 : 0);
-    out += `<span style="display:inline-flex;width:${s}px;height:${s}px;color:${fill ? 'var(--accent)' : 'var(--text3)'}">${SK.ICONS.star}</span>`;
-  }
-  return out;
+SK.injectBaseCSS = function () {
+  if (document.querySelector('link[href*="css/store.css"]')) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'css/store.css';
+  document.head.appendChild(link);
+};
+
+SK.renderNav = function (activePage) {
+  SK.renderHeader(activePage || 'home');
 };
 
 SK.init = async function () {
   SK.injectBaseCSS();
   await SK.loadConfig();
   SK._updateCartBadge();
-  SK.renderFloatingContact();
+  return SK.config;
 };
 
-// ── FOUC GUARD ─────────────────────────────────────────────
-// Pages start with html.sk-loading (body hidden via inline <style> in <head>).
-// Call SK.reveal() once the real theme + content for that page is in place.
-// This stops users from seeing a flash of default/wrong-theme content before
-// config.json loads — whatever loads first (default config or a configured
-// store) is the only thing they ever see.
+/* ── FOUC guard ───────────────────────────────────────────── */
 SK.reveal = function () {
   document.documentElement.classList.remove('sk-loading');
 };
-// Safety net: if a page errors out before calling SK.reveal(), never leave
-// it hidden forever.
 setTimeout(SK.reveal, 2500);

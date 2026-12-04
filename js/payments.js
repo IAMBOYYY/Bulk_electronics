@@ -99,7 +99,7 @@ SK.highlightShippingErrors = function () {
 
 // ── ORDER OBJECT ───────────────────────────────────────────────
 SK.buildOrderObject = function (method) {
-  const cart = SK.getCart();
+  const lines = SK.cartLines();
   const shipping = SK.collectShipping();
   const store = SK.config.store || {};
   return {
@@ -107,13 +107,20 @@ SK.buildOrderObject = function (method) {
     createdAt: new Date().toISOString(),
     status: 'new',
     paymentMethod: method,
-    paymentStatus: method === 'cod' ? 'cod' : (method === 'social' ? 'pending' : 'pending'),
+    paymentStatus: method === 'cod' ? 'cod' : 'pending',
     customer: shipping,
-    items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+    items: lines.map(line => ({
+      id: line.item.id,
+      name: line.name,
+      price: line.unit,
+      qty: line.qty,
+      unit: line.unitName,
+      lineTotal: line.total,
+    })),
     total: SK.cartTotal(),
-    currency: store.currency || 'USD',
-    currencySymbol: store.currencySymbol || '$',
-    storeName: store.name || 'My Store',
+    currency: store.currency || 'INR',
+    currencySymbol: store.currencySymbol || '₹',
+    storeName: store.name || 'Bulk Electronics',
   };
 };
 
@@ -232,7 +239,7 @@ SK.placeOrder = async function (homeFile, btnEl) {
       const channels = c.channels || {};
       const checkoutChannels = c.checkoutChannels?.length ? c.checkoutChannels : Object.keys(channels).filter(k => channels[k]);
       const firstChannel = checkoutChannels.find(ch => channels[ch]) || c.primaryChannel;
-      const msg = SK.buildOrderMessage() + `\n\nName: ${shipping.name}\nPhone: ${shipping.phone}\nAddress: ${[shipping.address1, shipping.address2, shipping.city, shipping.state, shipping.zip, shipping.country].filter(Boolean).join(', ')}`;
+      const msg = SK.buildOrderMessage('social') + `\n\nName: ${shipping.name}\nPhone: ${shipping.phone}\nAddress: ${[shipping.address1, shipping.address2, shipping.city, shipping.state, shipping.zip, shipping.country].filter(Boolean).join(', ')}`;
       const url = SK.contactUrl(firstChannel, msg);
       if (url) window.open(url, '_blank');
       SK.goToCongrats(order.id, homeFile, { method: 'social' });
@@ -248,8 +255,8 @@ SK.placeOrder = async function (homeFile, btnEl) {
       const rzp = new Razorpay({
         key: rp.keyId,
         amount: Math.round(order.total * 100),
-        currency: store.currency || 'USD',
-        name: store.name || 'My Store',
+        currency: store.currency || 'INR',
+        name: store.name || 'Bulk Electronics',
         description: 'Order #' + order.id,
         prefill: { name: shipping.name, email: shipping.email, contact: shipping.phone },
         handler: async function () {
@@ -304,7 +311,7 @@ SK.renderPayPalButton = async function (containerId, homeFile) {
         const shipping = SK.collectShipping();
         const check = SK.validateShipping(shipping);
         if (!check.valid) { SK.highlightShippingErrors(); SK.toast(check.errors[0], 'error'); return Promise.reject(new Error('invalid')); }
-        return actions.order.create({ purchase_units: [{ amount: { value: SK.cartTotal().toFixed(2), currency_code: pp.currency || 'USD' } }] });
+        return actions.order.create({ purchase_units: [{ amount: { value: SK.cartTotal().toFixed(2), currency_code: pp.currency || 'INR' } }] });
       },
       onApprove: async function (data, actions) {
         const order = SK.buildOrderObject('paypal');
