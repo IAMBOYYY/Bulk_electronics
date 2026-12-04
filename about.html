@@ -1,82 +1,114 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="sk-loading">
+<html lang="en" class="sk-loading">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us</title>
-  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" />
-  <style>html.sk-loading body{opacity:0}body{opacity:1;transition:opacity .25s ease}</style>
-  <script>setTimeout(function(){document.documentElement.classList.remove("sk-loading");},1800);</script>
-  <style>
-    .about-hero { max-width:760px; margin:0 auto; padding:60px 24px 20px; text-align:center; }
-    .about-hero .label { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--primary); font-weight:700; margin-bottom:14px; }
-    .about-hero h1 { font-family:var(--font-head); font-size:clamp(1.9rem,5vw,2.8rem); margin-bottom:18px; }
-    .about-hero p { color:var(--text2); font-size:15px; line-height:1.75; }
-    .about-img { max-width:1000px; margin:30px auto 0; aspect-ratio:16/7; background:var(--bg2); border-radius:14px; overflow:hidden; }
-    .about-img img { width:100%; height:100%; object-fit:cover; display:block; }
-    .about-grid { max-width:1000px; margin:0 auto; padding:60px 24px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-    .about-grid div { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:26px; }
-    .about-grid svg { width:24px; height:24px; color:var(--primary); margin-bottom:12px; }
-    .about-grid h3 { font-family:var(--font-head); font-size:1rem; margin-bottom:6px; }
-    .about-grid p { color:var(--text2); font-size:13.5px; line-height:1.6; }
-    .about-cta { max-width:760px; margin:0 auto; padding:0 24px 70px; text-align:center; }
-    .about-cta a { display:inline-flex; background:var(--primary); color:#fff; padding:14px 28px; border-radius:var(--radius-sm); font-weight:600; text-decoration:none; }
-    @media(max-width:700px){.about-grid{grid-template-columns:1fr}}
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Bulk Electronics</title>
+  <meta name="description" content="Bulk Electronics supplies wholesale electronics from Indian makers to shops and resellers.">
+  <meta name="theme-color" content="#F1EEE7">
+  <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="assets/brand/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/store.css">
+  <style>html.sk-loading body { opacity: 0; }</style>
+  <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
 </head>
-<body class="sk-default">
-  <div id="announcementBar"></div>
-  <nav id="mainNav"></nav>
+<body class="store-stride">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="utilityBar"></div>
+  <header id="siteHeader"></header>
 
-  <div class="about-hero">
-    <div class="label">Our Story</div>
-    <h1 id="aboutTitle">About <span data-store-name>My Store</span></h1>
-    <p id="aboutStory">We started this store because we believe in doing a few things really well, instead of everything halfway. Every product here is something we'd genuinely use ourselves — chosen carefully, never rushed.</p>
-  </div>
+  <main id="main">
+    <section class="content-hero">
+      <div class="shell">
+        <p class="eyebrow" id="aboutEyebrow">Our story</p>
+        <h1 id="aboutTitle">Built for bulk.</h1>
+        <p id="aboutIntro"></p>
+      </div>
+    </section>
 
-  <div class="about-img"><img src="./assets/site/about.jpg" alt="" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--bg2),var(--bg3))';this.remove()"></div>
+    <section class="content-body">
+      <div class="shell">
+        <div class="content-narrow">
+          <h2>What we do</h2>
+          <p id="aboutStory"></p>
+          <h2>How we work</h2>
+          <p id="aboutMission"></p>
 
-  <div class="about-grid">
-    <div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-      <h3>Quality First</h3>
-      <p id="aboutMission">We check every product ourselves before it goes on the shelf — no exceptions.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-      <h3>Real Support</h3>
-      <p>Questions go to an actual person, not a bot maze. Reach out any time.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg>
-      <h3>Easy Returns</h3>
-      <p id="aboutReturns">Not happy with something? Reach out and we'll sort it out.</p>
-    </div>
-  </div>
+          <div class="info-grid">
+            <article class="info-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h11v11H3z"/><path d="M14 9h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+              <h3>Bulk quantities</h3>
+              <p>Clear minimum order quantities and step sizes on every product, shown before you add to cart.</p>
+            </article>
+            <article class="info-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></svg>
+              <h3>Tiered pricing</h3>
+              <p>The unit price drops as your quantity grows. Tiers recalculate automatically in the cart and at checkout.</p>
+            </article>
+            <article class="info-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <h3>Direct contact</h3>
+              <p>Order on the site or send your list over your preferred chat channel. A real person handles the details.</p>
+            </article>
+          </div>
 
-  <div class="about-cta">
-    <a href="./index.html#products" id="aboutCtaLink">Shop Now</a>
-  </div>
+          <div id="aboutBusiness" hidden style="margin-top:34px">
+            <h2>Business details</h2>
+            <table class="specs-table" id="aboutBusinessTable"></table>
+          </div>
 
-  <footer style="border-top:1px solid var(--border);padding:28px 24px;text-align:center;color:var(--text3);font-size:13px">
-    &copy; <span id="yr"></span> <span data-store-name>My Store</span> &middot; <a href="./privacy.html" style="color:var(--primary)">Privacy</a> &middot; <a href="./terms.html" style="color:var(--primary)">Terms</a> &middot; <a href="./services.html" style="color:var(--primary)">Services</a>
-  </footer>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:34px">
+            <a class="pill pill-dark" href="shop.html">Shop the range</a>
+            <a class="pill pill-outline-dark" href="contact.html">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <script src="./js/app.js"></script>
+  <footer id="siteFooter"></footer>
+
+  <script src="js/app.js"></script>
   <script>
-    async function main(){
+    (async function () {
       await SK.init();
-      SK.renderNav();
-      document.getElementById('yr').textContent = new Date().getFullYear();
+      await SK.loadProducts();
+      SK.renderShell('about');
+
       const about = SK.config.about || {};
-      const biz = SK.config.business || {};
-      if (about.story) document.getElementById('aboutStory').textContent = about.story;
-      if (about.mission) document.getElementById('aboutMission').textContent = about.mission;
-      if (biz.returnsWindowDays) document.getElementById('aboutReturns').textContent = `Returns accepted within ${biz.returnsWindowDays} days — reach out and we'll sort it out.`;
-      document.title = `About — ${SK.config.store?.name || 'My Store'}`;
+      const content = (SK.config.content && SK.config.content.about) || {};
+      const business = SK.config.business || {};
+      const setText = (id, value) => { const el = document.getElementById(id); if (el && value) el.textContent = value; };
+
+      setText('aboutEyebrow', content.eyebrow || 'Our story');
+      setText('aboutTitle', content.title || 'Built for bulk.');
+      setText('aboutIntro', (SK.config.store && SK.config.store.tagline) || '');
+      setText('aboutStory', content.story || about.story || '');
+      setText('aboutMission', content.mission || about.mission || '');
+
+      const rows = [
+        ['Legal name', business.legalName],
+        ['Address', business.address],
+        ['Email', business.supportEmail],
+        ['Phone', business.supportPhone],
+        ['Returns', business.returnsWindowDays ? business.returnsWindowDays + ' days' : '']
+      ].filter(([, value]) => value);
+      if (rows.length) {
+        document.getElementById('aboutBusiness').hidden = false;
+        document.getElementById('aboutBusinessTable').innerHTML = rows.map(([key, value]) => `<tr><td>${SK.esc(key)}</td><td>${SK.esc(value)}</td></tr>`).join('');
+      }
+
+      const story = document.getElementById('aboutStory');
+      const mission = document.getElementById('aboutMission');
+      if (!story.textContent) story.closest('.content-narrow').querySelector('h2').hidden = true;
+      if (!mission.textContent) mission.previousElementSibling.hidden = true;
+
+      SK.observeReveal();
       SK.reveal();
-    }
-    main();
+    })();
   </script>
 </body>
 </html>

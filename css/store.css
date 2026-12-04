@@ -351,6 +351,7 @@ body.cart-open .cart-drawer { transform: translateX(0); }
 .filters-toggle svg { width: 14px; height: 14px; }
 .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 26px); }
 .load-more-wrap { display: flex; justify-content: center; padding-top: 34px; }
+.product-grid > .empty-state, .shop-grid > .empty-state, .related-grid > .empty-state { grid-column: 1 / -1; }
 .empty-state { text-align: center; padding: 64px 20px; border: 1px solid var(--line); background: var(--surface); }
 .empty-state svg { width: 42px; height: 42px; margin: 0 auto 14px; opacity: .35; }
 .empty-state h2 { font-family: var(--display); font-size: 40px; font-weight: 400; text-transform: uppercase; line-height: 1; }

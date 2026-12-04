@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" class="sk-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Bulk Electronics</title>
+  <meta name="description" content="Talk to Bulk Electronics about stock, quantities and wholesale pricing.">
+  <meta name="theme-color" content="#F1EEE7">
+  <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="assets/brand/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/store.css">
+  <style>html.sk-loading body { opacity: 0; }</style>
+  <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
+</head>
+<body class="store-stride">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="utilityBar"></div>
+  <header id="siteHeader"></header>
+
+  <main id="main">
+    <section class="content-hero">
+      <div class="shell">
+        <p class="eyebrow" id="contactEyebrow">Contact</p>
+        <h1 id="contactTitle">Let's talk stock.</h1>
+        <p id="contactIntro"></p>
+      </div>
+    </section>
+
+    <section class="content-body">
+      <div class="shell">
+        <div class="contact-layout">
+          <div>
+            <h2 class="display-title" style="font-size:clamp(34px,4vw,56px)">Ways to reach us</h2>
+            <div class="channel-grid" id="channelGrid"></div>
+            <div class="info-grid" id="businessInfo" style="grid-template-columns:1fr" hidden>
+              <article class="info-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3.5v5.5c0 5-3.4 8-8 9.5-4.6-1.5-8-4.5-8-9.5V6.5z"/><path d="m9 12 2 2 4-4"/></svg>
+                <h3>Before you order</h3>
+                <p>Include the product names and quantities you need so we can confirm availability, lead time and the best tier price.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="contact-form">
+            <h2 id="formTitle">Send a message</h2>
+            <form id="contactForm" novalidate>
+              <div class="skx-frow">
+                <label for="ctName">Your name *</label>
+                <input class="skx-input" id="ctName" autocomplete="name" required>
+              </div>
+              <div class="skx-frow">
+                <label for="ctEmail">Email</label>
+                <input class="skx-input" id="ctEmail" type="email" autocomplete="email">
+              </div>
+              <div class="skx-frow">
+                <label for="ctMessage">What do you need? *</label>
+                <textarea class="skx-textarea" id="ctMessage" rows="5" placeholder="Product names, quantities, delivery city..." required></textarea>
+              </div>
+              <button class="pill pill-dark" type="submit" id="contactSubmit">Send message</button>
+              <p class="form-success" id="contactMsg" role="status" aria-live="polite"></p>
+              <p class="summary-note" id="formNote"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      await SK.init();
+      await SK.loadProducts();
+      SK.renderShell('contact');
+
+      const content = (SK.config.content && SK.config.content.contact) || {};
+      const business = SK.config.business || {};
+      const setText = (id, value) => { const el = document.getElementById(id); if (el && value) el.textContent = value; };
+
+      setText('contactEyebrow', content.eyebrow || 'Contact');
+      setText('contactTitle', content.title || "Let's talk stock.");
+      setText('contactIntro', content.intro || '');
+      setText('formTitle', content.formTitle || 'Send a message');
+      setText('formNote', content.formNote || '');
+
+      const channelGrid = document.getElementById('channelGrid');
+      const configured = SK.channels();
+      let channelCards = configured.map(ch => {
+        const meta = SK.CHANNEL_META[ch];
+        const url = SK.contactUrl(ch, SK.config.contact.orderMessage || 'Hi!');
+        return `<a class="channel-card" href="${SK.attr(url)}" target="_blank" rel="noopener">
+          ${meta.icon}
+          <span><strong>${SK.esc(meta.label)}</strong><span>${SK.esc(ch === 'email' ? 'Send an email' : 'Open ' + meta.label)}</span></span>
+        </a>`;
+      });
+
+      if (!configured.includes('email') && business.supportEmail) {
+        channelCards.push(`<a class="channel-card" href="mailto:${SK.attr(business.supportEmail)}">
+          ${SK.ICONS.email}
+          <span><strong>Email</strong><span>${SK.esc(business.supportEmail)}</span></span>
+        </a>`);
+      }
+      if (!configured.includes('phone') && business.supportPhone) {
+        channelCards.push(`<a class="channel-card" href="tel:${SK.attr(business.supportPhone)}">
+          ${SK.ICONS.phone}
+          <span><strong>Call</strong><span>${SK.esc(business.supportPhone)}</span></span>
+        </a>`);
+      }
+
+      if (channelCards.length) channelGrid.innerHTML = channelCards.join('');
+      else channelGrid.innerHTML = `<p class="page-intro" style="grid-column:1/-1">Contact channels have not been set up yet. Add one from the setup page and it will appear here.</p>`;
+
+      const rows = [business.address, business.supportEmail, business.supportPhone].filter(Boolean);
+      if (rows.length) {
+        document.getElementById('businessInfo').hidden = false;
+        document.getElementById('businessInfo').innerHTML = `<article class="info-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <h3>${SK.esc(business.legalName || 'Bulk Electronics')}</h3>
+          <p>${rows.map(SK.esc).join('<br>')}</p>
+        </article>`;
+      }
+
+      document.getElementById('contactForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const name = document.getElementById('ctName').value.trim();
+        const email = document.getElementById('ctEmail').value.trim();
+        const message = document.getElementById('ctMessage').value.trim();
+        const msg = document.getElementById('contactMsg');
+        if (!name || !message) {
+          msg.textContent = 'Add your name and what you need.';
+          msg.classList.add('is-visible');
+          return;
+        }
+        const text = `Hi! Message from ${name}${email ? ' (' + email + ')' : ''}:\n\n${message}`;
+        let url = SK.primaryContactUrl(text);
+        if (!url && business.supportEmail) url = 'mailto:' + business.supportEmail + '?subject=' + encodeURIComponent('Website enquiry') + '&body=' + encodeURIComponent(text);
+        if (!url) {
+          msg.textContent = 'Contact is not connected yet. Add a channel from the setup page.';
+          msg.classList.add('is-visible');
+          return;
+        }
+        msg.textContent = 'Opening your preferred contact channel with the message ready to send.';
+        msg.classList.add('is-visible');
+        window.open(url, '_blank', 'noopener');
+      });
+
+      SK.observeReveal();
+      SK.reveal();
+    })();
+  </script>
+</body>
+</html>

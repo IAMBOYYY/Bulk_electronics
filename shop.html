@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" class="sk-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Bulk Electronics</title>
+  <meta name="description" content="Browse the full wholesale electronics range. Filter by category, price and stock.">
+  <meta name="theme-color" content="#F1EEE7">
+  <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="assets/brand/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/store.css">
+  <style>html.sk-loading body { opacity: 0; }</style>
+  <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
+</head>
+<body class="store-stride">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="utilityBar"></div>
+  <header id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <p class="eyebrow" id="shopEyebrow">Catalogue</p>
+        <h1 id="shopTitle">All products</h1>
+        <p id="shopIntro"></p>
+      </div>
+    </section>
+
+    <div class="shell">
+      <div class="mobile-filterbar">
+        <button class="filters-toggle" type="button" id="filtersToggle" aria-expanded="false" aria-controls="filtersPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16M7 12h10M10 19h4"/></svg>
+          <span id="filtersLabel">Filters</span>
+        </button>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="shop-sidebar filters-panel" id="filtersPanel">
+          <div class="filter-group">
+            <span class="filter-title" id="categoryLabel">Category</span>
+            <div class="filter-cats" id="categoryFilter"></div>
+          </div>
+          <div class="filter-group">
+            <label class="filter-title" for="priceRange" id="priceLabel">Max price</label>
+            <input class="filter-range" id="priceRange" type="range" min="1" max="100" value="100">
+            <p class="filter-range-val" id="priceValue"></p>
+          </div>
+          <div class="filter-group">
+            <label class="check-row"><input type="checkbox" id="inStockFilter"> <span id="inStockLabel">In stock only</span></label>
+          </div>
+          <div class="filter-group">
+            <button class="underline-link" type="button" id="clearFilters"><span id="clearLabel">Clear filters</span></button>
+          </div>
+        </aside>
+
+        <div>
+          <div class="shop-toolbar">
+            <p class="shop-count" id="shopCount"></p>
+            <div class="shop-tools">
+              <label class="shop-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <span class="visually-hidden">Search products</span>
+                <input type="search" id="shopSearch" placeholder="Search the range" autocomplete="off">
+              </label>
+              <label class="visually-hidden" for="sortSelect">Sort products</label>
+              <select class="sort-select" id="sortSelect"></select>
+            </div>
+          </div>
+
+          <div class="shop-grid" id="shopGrid"></div>
+          <div class="load-more-wrap" id="loadMoreWrap" hidden>
+            <button class="pill pill-outline-dark" type="button" id="loadMore">Load more</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      await SK.init();
+      await SK.loadProducts();
+      SK.renderShell('shop');
+
+      const content = (SK.config.content && SK.config.content.shop) || {};
+      const setText = (id, value) => { const el = document.getElementById(id); if (el && value) el.textContent = value; };
+      setText('shopEyebrow', content.eyebrow);
+      setText('shopTitle', content.title);
+      setText('shopIntro', content.intro);
+      setText('filtersLabel', content.filters);
+      setText('categoryLabel', content.category);
+      setText('priceLabel', content.maxPrice);
+      setText('inStockLabel', content.inStock);
+      setText('clearLabel', content.clear);
+
+      const cats = SK.categories();
+      const prices = SK.products.map(p => SK.minPrice(p)).filter(n => Number.isFinite(n));
+      const maxPrice = Math.max(1, ...prices);
+      const initialCategory = SK.param('category');
+      const state = {
+        category: cats.some(c => c.slug === initialCategory) ? initialCategory : 'all',
+        q: SK.param('q'),
+        max: maxPrice,
+        inStock: false,
+        sort: 'featured',
+        shown: 12
+      };
+
+      const sortSelect = document.getElementById('sortSelect');
+      sortSelect.innerHTML = [
+        ['featured', content.sortFeatured || 'Featured'],
+        ['price-asc', content.sortPriceAsc || 'Price: low to high'],
+        ['price-desc', content.sortPriceDesc || 'Price: high to low'],
+        ['name', content.sortName || 'Name A–Z']
+      ].map(([value, label]) => `<option value="${value}">${SK.esc(label)}</option>`).join('');
+
+      const search = document.getElementById('shopSearch');
+      if (state.q) search.value = state.q;
+
+      const range = document.getElementById('priceRange');
+      range.min = 1;
+      range.max = maxPrice;
+      range.value = maxPrice;
+      range.step = 1;
+
+      const categoryFilter = document.getElementById('categoryFilter');
+      categoryFilter.innerHTML = [
+        `<button class="filter-cat${state.category === 'all' ? ' is-active' : ''}" type="button" data-cat="all"><span>${SK.esc(content.all || 'All products')}</span><span class="count">${SK.products.length}</span></button>`,
+        ...cats.map(c => `<button class="filter-cat${state.category === c.slug ? ' is-active' : ''}" type="button" data-cat="${SK.attr(c.slug)}"><span>${SK.esc(c.name)}</span><span class="count">${c.count}</span></button>`)
+      ].join('');
+
+      const grid = document.getElementById('shopGrid');
+      const count = document.getElementById('shopCount');
+      const loadWrap = document.getElementById('loadMoreWrap');
+      const priceValue = document.getElementById('priceValue');
+      const inStock = document.getElementById('inStockFilter');
+
+      function filtered() {
+        let list = SK.products.slice();
+        if (state.category !== 'all') list = list.filter(p => SK.slug(p.category) === state.category);
+        if (state.q) {
+          const q = state.q.toLowerCase();
+          list = list.filter(p => [p.name, p.category, p.description, p.sku].filter(Boolean).join(' ').toLowerCase().includes(q));
+        }
+        if (state.inStock) list = list.filter(p => (p.stock || 'in_stock') !== 'out_of_stock');
+        if (state.max < maxPrice) list = list.filter(p => SK.minPrice(p) <= state.max);
+        if (state.sort === 'price-asc') list.sort((a, b) => SK.minPrice(a) - SK.minPrice(b));
+        else if (state.sort === 'price-desc') list.sort((a, b) => SK.minPrice(b) - SK.minPrice(a));
+        else if (state.sort === 'name') list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        return list;
+      }
+
+      function syncUrl() {
+        const params = new URLSearchParams();
+        if (state.category !== 'all') params.set('category', state.category);
+        if (state.q) params.set('q', state.q);
+        if (state.sort !== 'featured') params.set('sort', state.sort);
+        const next = params.toString();
+        history.replaceState(null, '', next ? 'shop.html?' + next : 'shop.html');
+      }
+
+      function render() {
+        const list = filtered();
+        count.innerHTML = `<strong>${list.length}</strong> ${SK.esc(content.result || 'products')}`;
+        priceValue.textContent = 'Up to ' + SK.price(state.max);
+        grid.innerHTML = list.length
+          ? list.slice(0, state.shown).map((p, i) => SK.renderProductCard(p, { delay: (i % 4) * 50 })).join('')
+          : `<div style="grid-column:1/-1">${SK.emptyState(
+              SK.products.length ? (content.noMatch || 'No products match these filters.') : (content.empty || 'No products have been added yet.'),
+              SK.products.length ? 'Try clearing a filter or searching for something else.' : '',
+              SK.products.length ? (content.clear || 'Clear filters') : 'Contact us',
+              SK.products.length ? '#' : 'contact.html'
+            )}</div>`;
+        loadWrap.hidden = list.length <= state.shown;
+        if (!loadWrap.hidden) document.getElementById('loadMore').textContent = content.loadMore || 'Load more';
+        categoryFilter.querySelectorAll('[data-cat]').forEach(btn => btn.classList.toggle('is-active', btn.dataset.cat === state.category));
+        syncUrl();
+        SK.observeReveal();
+      }
+
+      categoryFilter.addEventListener('click', event => {
+        const btn = event.target.closest('[data-cat]');
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        state.shown = 12;
+        render();
+      });
+
+      range.addEventListener('input', () => { state.max = Number(range.value) || maxPrice; render(); });
+      inStock.addEventListener('change', () => { state.inStock = inStock.checked; state.shown = 12; render(); });
+      sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; state.shown = 12; render(); });
+
+      let searchTimer;
+      search.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => { state.q = search.value.trim(); state.shown = 12; render(); }, 160);
+      });
+
+      document.getElementById('loadMore').addEventListener('click', () => { state.shown += 12; render(); });
+
+      function clearFilters() {
+        state.category = 'all';
+        state.q = '';
+        state.max = maxPrice;
+        state.inStock = false;
+        state.sort = 'featured';
+        state.shown = 12;
+        range.value = maxPrice;
+        inStock.checked = false;
+        search.value = '';
+        sortSelect.value = 'featured';
+        render();
+      }
+      document.getElementById('clearFilters').addEventListener('click', clearFilters);
+      grid.addEventListener('click', event => {
+        const link = event.target.closest('a[href="#"]');
+        if (link) { event.preventDefault(); clearFilters(); }
+      });
+
+      const toggle = document.getElementById('filtersToggle');
+      const panel = document.getElementById('filtersPanel');
+      toggle.addEventListener('click', () => {
+        const open = panel.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      render();
+      SK.reveal();
+    })();
+  </script>
+</body>
+</html>

@@ -1,332 +1,372 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="sk-loading">
+<html lang="en" class="sk-loading">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product — My Store</title>
-  <style>html.sk-loading body{opacity:0}body{opacity:1;transition:opacity .25s ease}</style>
-  <script>setTimeout(function(){document.documentElement.classList.remove("sk-loading");},1800);</script>
-  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" />
-  <style>
-    .breadcrumb { padding:14px 24px; max-width:1280px; margin:0 auto; font-size:13px; color:var(--text3); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-    .breadcrumb a { color:var(--text2); text-decoration:none; } .breadcrumb a:hover { color:var(--primary); }
-    .breadcrumb span { color:var(--text3); }
-
-    .product-layout { max-width:1280px; margin:0 auto; padding:0 24px 60px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
-    @media(max-width:768px){ .product-layout{grid-template-columns:1fr;gap:28px} }
-
-    /* GALLERY */
-    .gallery { position:sticky; top:80px; }
-    .gallery-main { position:relative; aspect-ratio:1; border-radius:var(--radius-lg); overflow:hidden; background:var(--bg2); border:1px solid var(--border); margin-bottom:12px; }
-    .gallery-main img { width:100%; height:100%; object-fit:cover; transition:opacity .25s; }
-    .gallery-main .badge-lg { position:absolute; top:16px; left:16px; background:var(--accent); color:#000; font-size:12px; font-weight:700; padding:4px 12px; border-radius:var(--radius-full); }
-    .gallery-arrow { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,.55); border:none; color:#fff; width:38px; height:38px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:2; transition:background .2s; backdrop-filter:blur(4px); }
-    .gallery-arrow:hover { background:var(--primary); }
-    .gallery-arrow-l { left:12px; }
-    .gallery-arrow-r { right:12px; }
-    .gallery-counter { position:absolute; bottom:12px; right:12px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; font-weight:600; padding:3px 10px; border-radius:50px; backdrop-filter:blur(4px); }
-    .gallery-thumbs { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; }
-    .gallery-thumbs::-webkit-scrollbar { height:3px; }
-    .gallery-thumbs::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
-    .thumb { width:70px; height:70px; border-radius:var(--radius-sm); overflow:hidden; cursor:pointer; border:2px solid transparent; transition:border-color .2s; flex-shrink:0; }
-    .thumb img { width:100%; height:100%; object-fit:cover; }
-    .thumb.active { border-color:var(--primary); }
-
-    /* PRODUCT INFO */
-    .product-info { padding-top:8px; }
-    .pi-cat { font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--primary); margin-bottom:10px; }
-    .pi-name { font-family:var(--font-head); font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; letter-spacing:-.5px; line-height:1.15; margin-bottom:16px; }
-    .pi-price-row { display:flex; align-items:baseline; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
-    .pi-price { font-family:var(--font-head); font-size:2.4rem; font-weight:800; }
-    .pi-old { font-size:1.1rem; color:var(--text3); text-decoration:line-through; }
-    .pi-save { font-size:.8rem; font-weight:700; background:color-mix(in srgb,var(--success) 15%,transparent); color:var(--success); border:1px solid color-mix(in srgb,var(--success) 25%,transparent); padding:3px 10px; border-radius:var(--radius-full); }
-    .pi-stock { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; margin-bottom:20px; }
-    .pi-stock::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; display:inline-block; }
-    .pi-desc { color:var(--text2); font-size:15px; line-height:1.8; margin-bottom:24px; }
-
-    /* QTY */
-    .qty-row { display:flex; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
-    .qty-label { font-size:13px; font-weight:600; color:var(--text2); }
-    .qty-ctrl { display:flex; align-items:center; gap:0; background:var(--bg3); border:1px solid var(--border); border-radius:var(--radius-full); overflow:hidden; }
-    .qty-ctrl button { background:none; border:none; color:var(--text); width:38px; height:38px; cursor:pointer; font-size:18px; display:flex; align-items:center; justify-content:center; transition:background .2s; }
-    .qty-ctrl button:hover { background:var(--primary); color:#fff; }
-    .qty-ctrl span { min-width:38px; text-align:center; font-weight:700; font-size:15px; }
-
-    .pi-actions { display:flex; gap:10px; margin-bottom:28px; flex-wrap:wrap; }
-    .pi-actions .btn { flex:1; min-width:140px; justify-content:center; }
-    .pi-actions .btn-buy { background:var(--accent); color:#000; border-radius:var(--radius-full); }
-
-    /* SPECS */
-    .specs-title { font-family:var(--font-head); font-size:1rem; font-weight:700; margin-bottom:12px; }
-    .specs-table { width:100%; border-collapse:collapse; font-size:14px; }
-    .specs-table tr:not(:last-child) td { border-bottom:1px solid var(--border); }
-    .specs-table td { padding:10px 12px; }
-    .specs-table td:first-child { color:var(--text2); font-weight:500; width:40%; }
-    .specs-table td:last-child { font-weight:600; }
-
-    /* RELATED */
-    .related-section { max-width:1280px; margin:0 auto; padding:0 24px 60px; }
-    .related-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:14px; }
-
-    /* TOUCH SWIPE hint */
-    .swipe-hint { position:absolute; bottom:50px; left:50%; transform:translateX(-50%); font-size:11px; color:rgba(255,255,255,.4); pointer-events:none; display:none; }
-    @media(max-width:768px){.swipe-hint{display:block}.gallery{position:static}}
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Bulk Electronics</title>
+  <meta name="description" content="Wholesale product details, minimum order quantity and tiered pricing.">
+  <meta name="theme-color" content="#F1EEE7">
+  <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="assets/brand/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/store.css">
+  <style>html.sk-loading body { opacity: 0; }</style>
+  <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
 </head>
-<body class="sk-default">
-<div id="announcementBar"></div>
-<nav id="mainNav"></nav>
+<body class="store-stride">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="utilityBar"></div>
+  <header id="siteHeader"></header>
 
-<div class="breadcrumb" id="breadcrumb">
-  <a href="./index.html">Home</a>
-  <span>›</span>
-  <span id="bcCat"></span>
-  <span id="bcSep" style="display:none">›</span>
-  <span id="bcName" style="color:var(--text)"></span>
-</div>
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <div class="shell">
+        <a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span id="crumb">Product</span>
+      </div>
+    </nav>
 
-<div class="product-layout">
-  <!-- GALLERY -->
-  <div class="gallery" id="gallery">
-    <div class="gallery-main" id="galleryMain">
-      <img id="mainImg" src="" alt="" />
-      <div class="swipe-hint">← swipe →</div>
-      <div class="gallery-counter" id="galleryCounter" style="display:none"></div>
-    </div>
-    <div class="gallery-thumbs" id="thumbs"></div>
-  </div>
+    <div class="shell">
+      <div class="product-notfound" id="productNotFound" hidden>
+        <h1 class="page-title">Product not found</h1>
+        <p class="page-intro">This product may have been removed, or the link is incomplete.</p>
+        <a class="pill pill-dark" href="shop.html" style="margin-top:20px">Browse the range</a>
+      </div>
 
-  <!-- INFO -->
-  <div class="product-info" id="productInfo">
-    <div class="pi-cat" id="piCat"></div>
-    <h1 class="pi-name" id="piName">Loading…</h1>
-    <div class="pi-price-row">
-      <span class="pi-old" id="piOld" style="display:none"></span>
-      <span class="pi-price" id="piPrice"></span>
-      <span class="pi-save" id="piSave" style="display:none"></span>
-    </div>
-    <div class="pi-stock" id="piStock"></div>
-    <div class="pi-desc" id="piDesc"></div>
+      <div id="productView" hidden>
+        <div class="product-layout">
+          <div class="gallery">
+            <div class="gallery-main" id="galleryMain"></div>
+            <div class="gallery-thumbs" id="galleryThumbs"></div>
+          </div>
 
-    <div class="qty-row">
-      <span class="qty-label">Quantity</span>
-      <div class="qty-ctrl">
-        <button onclick="changeQty(-1)">−</button>
-        <span id="qtyVal">1</span>
-        <button onclick="changeQty(1)">+</button>
+          <div class="product-detail">
+            <p class="pi-cat" id="piCat"></p>
+            <h1 class="pi-name" id="piName"></h1>
+            <span class="pi-stock stock-in" id="piStock"></span>
+            <p class="pi-desc" id="piDesc"></p>
+
+            <div class="price-block">
+              <div class="price-line">
+                <span class="pi-price" id="piPrice"></span>
+                <span class="pi-unit" id="piUnit"></span>
+                <span class="pi-old" id="piOld" hidden></span>
+                <span class="pi-save" id="piSave" hidden></span>
+              </div>
+              <p class="pi-moq" id="piMoq"></p>
+            </div>
+
+            <div class="tier-wrap" id="tierWrap" hidden>
+              <p class="tier-title" id="tierTitle">Bulk pricing</p>
+              <table class="tier-table">
+                <thead><tr><th> Quantity </th><th> Unit price </th><th> You save </th></tr></thead>
+                <tbody id="tierBody"></tbody>
+              </table>
+            </div>
+
+            <div class="buy-row">
+              <div class="buy-qty">
+                <label for="qtyInput" id="qtyLabel">Quantity</label>
+                <div class="qty-ctrl">
+                  <button type="button" id="qtyDec" aria-label="Decrease quantity">−</button>
+                  <input id="qtyInput" type="number" inputmode="numeric" value="1" min="1" step="1">
+                  <button type="button" id="qtyInc" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+              <div class="buy-total">
+                <span id="totalLabel">Total</span>
+                <strong id="lineTotal"></strong>
+              </div>
+            </div>
+
+            <div class="pi-actions">
+              <button class="pill pill-dark" type="button" id="addBtn">Add to cart</button>
+              <button class="pill pill-outline-dark" type="button" id="buyNow">Buy it now</button>
+            </div>
+            <a class="pill pill-outline-dark pi-wa" id="waBtn" hidden target="_blank" rel="noopener">Ask on WhatsApp</a>
+
+            <div class="tabs">
+              <div class="tab-list" role="tablist">
+                <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="description" id="tabDescription">Description</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="specs" id="tabSpecs">Specifications</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="shipping" id="tabShipping">Shipping</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="reviews" id="tabReviews" hidden>Reviews</button>
+              </div>
+              <div class="tab-panel is-active" role="tabpanel" data-panel="description" id="panelDescription"></div>
+              <div class="tab-panel" role="tabpanel" data-panel="specs" id="panelSpecs" hidden></div>
+              <div class="tab-panel" role="tabpanel" data-panel="shipping" id="panelShipping" hidden></div>
+              <div class="tab-panel" role="tabpanel" data-panel="reviews" id="panelReviews" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="related-section" id="relatedSection" hidden>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">More in this range</p>
+              <h2 class="display-title">Related products</h2>
+            </div>
+            <a class="underline-link" href="shop.html">Shop all <span>→</span></a>
+          </div>
+          <div class="related-grid" id="relatedGrid"></div>
+        </section>
+
+        <section class="related-section" id="recentSection" hidden>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Pick up where you left off</p>
+              <h2 class="display-title">Recently viewed</h2>
+            </div>
+          </div>
+          <div class="related-grid" id="recentGrid"></div>
+        </section>
       </div>
     </div>
+  </main>
 
-    <div class="pi-actions">
-      <button class="btn btn-primary" id="addCartBtn" onclick="addToCartAction()">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        Add to Cart
-      </button>
-      <a href="./cart.html" class="btn btn-buy" id="buyNowBtn" onclick="buyNow(event)">Buy Now</a>
-    </div>
-
-    <!-- SPECS -->
-    <div id="specsWrap" style="display:none">
-      <div class="specs-title">Specifications</div>
-      <table class="specs-table" id="specsTable"></table>
-    </div>
+  <div class="sticky-buy" id="stickyBuy" hidden>
+    <div class="sticky-buy-total"><span>Total</span><strong id="stickyTotal"></strong></div>
+    <button class="pill pill-dark" type="button" id="stickyAdd">Add to cart</button>
   </div>
-</div>
 
-<!-- RELATED -->
-<div class="related-section" id="relatedSection" style="display:none">
-  <p class="section-label">More Like This</p>
-  <h2 class="section-title">Related Products</h2>
-  <div class="related-grid" id="relatedGrid"></div>
-</div>
+  <footer id="siteFooter"></footer>
 
-<footer>
-  <span id="footerTagline"></span>
-  <span> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></span>
-  <span id="poweredBy"> · Built with <a href="https://github.com/IAMBOYYY/storefront-kit" target="_blank">StorefrontKit</a></span>
-</footer>
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      await SK.init();
+      await SK.loadProducts();
+      SK.renderShell('shop');
 
-<script src="./js/app.js"></script>
-<script>
-  const productId = new URLSearchParams(location.search).get('id');
-  let currentProduct = null;
-  let currentImageIdx = 0;
-  let qty = 1;
-  let images = [];
+      const c = SK.config.content || {};
+      const pc = c.product || {};
+      const product = SK.getProductById(SK.param('id'));
+      const notFound = document.getElementById('productNotFound');
+      const view = document.getElementById('productView');
 
-  async function main() {
-    await SK.init();
-    SK.renderNav();
-    if (!productId) { window.location.href = './index.html'; return; }
-    await SK.loadProducts();
-    currentProduct = SK.products.find(p => p.id === productId);
-    if (!currentProduct) { window.location.href = './index.html'; return; }
-    SK.addRecentlyViewed(productId);
-    renderProduct();
-    renderRelated();
-    const ft = SK.config.footer || {};
-    document.getElementById('footerTagline').textContent = ft.tagline || '';
-    document.getElementById('poweredBy').style.display = ft.showPoweredBy === false ? 'none' : '';
-    document.title = `${currentProduct.name} — ${SK.config.store?.name || 'My Store'}`;
-    SK.reveal();
-  }
+      const setText = (id, value) => { const el = document.getElementById(id); if (el && value != null) el.textContent = value; };
+      setText('tabDescription', pc.description || 'Description');
+      setText('tabSpecs', pc.specs || 'Specifications');
+      setText('tabShipping', pc.shipping || 'Shipping');
+      setText('tabReviews', pc.reviews || 'Reviews');
+      setText('tierTitle', pc.tierTitle || 'Bulk pricing');
+      setText('qtyLabel', pc.qty || 'Quantity');
+      setText('totalLabel', pc.total || 'Total');
+      setText('addBtn', pc.addToCart || 'Add to cart');
+      setText('buyNow', pc.buyNow || 'Buy it now');
+      setText('stickyAdd', pc.addToCart || 'Add to cart');
 
-  function renderProduct() {
-    const p = currentProduct;
-    images = SK.getProductImages(p);
+      if (!product) {
+        notFound.hidden = false;
+        document.getElementById('stickyBuy').hidden = true;
+        SK.observeReveal();
+        SK.reveal();
+        return;
+      }
 
-    // Breadcrumb
-    if (p.category) {
-      document.getElementById('bcCat').textContent = p.category;
-      document.getElementById('bcSep').style.display = '';
-    }
-    document.getElementById('bcName').textContent = p.name;
+      view.hidden = false;
+      document.getElementById('stickyBuy').hidden = false;
+      document.title = product.name + ' — ' + (SK.config.store && SK.config.store.name || 'Bulk Electronics');
+      document.getElementById('crumb').textContent = product.name || 'Product';
 
-    // Gallery
-    buildGallery();
+      const images = SK.getProductImages(product);
+      const imgMain = document.getElementById('galleryMain');
+      const thumbs = document.getElementById('galleryThumbs');
+      let current = 0;
 
-    // Info
-    document.getElementById('piCat').textContent = p.category || '';
-    document.getElementById('piName').textContent = p.name;
+      function renderMain() {
+        const image = images[current];
+        imgMain.innerHTML = image
+          ? `<img src="${SK.attr(image)}" alt="${SK.attr(product.name)}"${current === 0 ? ' fetchpriority="high"' : ''}>`
+          : SK.productPlaceholder(product.name);
+        if (images.length > 1) {
+          imgMain.insertAdjacentHTML('beforeend', `
+            <button class="gallery-arrow gallery-arrow-l" type="button" data-gal="-1" aria-label="Previous image">${SK.ICONS.arrowLeft}</button>
+            <button class="gallery-arrow gallery-arrow-r" type="button" data-gal="1" aria-label="Next image">${SK.ICONS.arrow}</button>
+            <span class="gallery-counter">${current + 1} / ${images.length}</span>`);
+        }
+        thumbs.querySelectorAll('.thumb').forEach((thumb, i) => thumb.classList.toggle('active', i === current));
+      }
 
-    if (p.oldPrice) {
-      document.getElementById('piOld').textContent = SK.price(p.oldPrice);
-      document.getElementById('piOld').style.display = '';
-      const saved = Math.round((1 - p.price/p.oldPrice)*100);
-      document.getElementById('piSave').textContent = `Save ${saved}%`;
-      document.getElementById('piSave').style.display = '';
-    }
-    document.getElementById('piPrice').textContent = SK.price(p.price);
+      function showImage(index) {
+        if (!images.length) return;
+        current = (index + images.length) % images.length;
+        renderMain();
+      }
 
-    const stock = SK.stockLabel(p.stock || 'in_stock');
-    const stockEl = document.getElementById('piStock');
-    stockEl.textContent = stock.label;
-    stockEl.className = 'pi-stock ' + stock.cls;
+      imgMain.className = 'gallery-main' + (images.length ? ' zoom' : '');
+      if (images.length) {
+        thumbs.innerHTML = images.length > 1
+          ? images.map((image, i) => `<button class="thumb${i === 0 ? ' active' : ''}" type="button" data-thumb="${i}" aria-label="View image ${i + 1}"><img src="${SK.attr(image)}" alt="" loading="lazy"></button>`).join('')
+          : '';
+        renderMain();
+        imgMain.addEventListener('click', event => {
+          const arrow = event.target.closest('[data-gal]');
+          if (arrow) showImage(current + Number(arrow.dataset.gal));
+        });
+        thumbs.addEventListener('click', event => {
+          const thumb = event.target.closest('[data-thumb]');
+          if (thumb) showImage(Number(thumb.dataset.thumb));
+        });
+      } else {
+        imgMain.innerHTML = SK.productPlaceholder(product.name);
+      }
 
-    document.getElementById('piDesc').textContent = p.description || '';
+      setText('piCat', product.category || '');
+      setText('piName', product.name || 'Product');
+      setText('piDesc', product.description || '');
 
-    // Disable add if OOS
-    if (p.stock === 'out_of_stock') {
-      document.getElementById('addCartBtn').disabled = true;
-      document.getElementById('addCartBtn').style.opacity = '0.5';
-      document.getElementById('buyNowBtn').style.display = 'none';
-    }
+      const stock = SK.stockLabel(product.stock);
+      const stockEl = document.getElementById('piStock');
+      stockEl.textContent = stock.label;
+      stockEl.className = 'pi-stock ' + stock.cls;
 
-    // Specs
-    const specs = p.specs || {};
-    const specKeys = Object.keys(specs);
-    if (SK.config.features?.productSpecs !== false && specKeys.length) {
-      document.getElementById('specsWrap').style.display = '';
-      document.getElementById('specsTable').innerHTML = specKeys.map(k => `<tr><td>${k}</td><td>${specs[k]}</td></tr>`).join('');
-    }
-  }
+      const moq = SK.getMoq(product);
+      const step = SK.getStep(product);
+      const unit = product.unit || 'pc';
+      const out = (product.stock || 'in_stock') === 'out_of_stock';
+      let qty = moq;
 
-  function buildGallery() {
-    const mainImg = document.getElementById('mainImg');
-    mainImg.src = images[0];
-    mainImg.alt = currentProduct.name;
+      setText('piMoq', 'MOQ ' + moq + ' ' + unit + (step > 1 ? ' · order in steps of ' + step : ''));
+      setText('piUnit', '/ ' + unit);
 
-    const counter = document.getElementById('galleryCounter');
-    if (images.length > 1) {
-      counter.style.display = '';
-      counter.textContent = `1 / ${images.length}`;
+      const qtyInput = document.getElementById('qtyInput');
+      qtyInput.min = moq;
+      qtyInput.step = step;
+      qtyInput.value = qty;
 
-      // Arrows
-      const gm = document.getElementById('galleryMain');
-      const arL = document.createElement('button');
-      arL.className = 'gallery-arrow gallery-arrow-l';
-      arL.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>';
-      arL.onclick = () => setImage(currentImageIdx - 1);
-      const arR = document.createElement('button');
-      arR.className = 'gallery-arrow gallery-arrow-r';
-      arR.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';
-      arR.onclick = () => setImage(currentImageIdx + 1);
-      gm.appendChild(arL); gm.appendChild(arR);
+      const tiers = SK.tiers(product);
+      const tierWrap = document.getElementById('tierWrap');
+      const tierBody = document.getElementById('tierBody');
+      if (tiers.length && !(SK.config.bulk && SK.config.bulk.showTierTable === false)) {
+        tierWrap.hidden = false;
+        tierBody.innerHTML = tiers.map(t => {
+          const save = tiers[0].price > 0 ? Math.round((1 - t.price / tiers[0].price) * 100) : 0;
+          return `<tr data-tier-min="${t.min}"><td>${t.min}+ ${SK.esc(unit)}</td><td>${SK.price(t.price)}</td><td>${save > 0 ? save + '%' : '—'}</td></tr>`;
+        }).join('');
+      }
 
-      // Thumbnails
-      const thumbsEl = document.getElementById('thumbs');
-      thumbsEl.innerHTML = images.map((img, i) => `
-        <div class="thumb ${i===0?'active':''}" onclick="setImage(${i})">
-          <img src="${img}" loading="lazy" onerror="this.src='https://placehold.co/70x70/1a1a26/555570?text=?'" />
-        </div>`).join('');
+      function activeTierMin() {
+        let min = null;
+        tiers.forEach(t => { if (qty >= t.min) min = t.min; });
+        return min;
+      }
 
-      // Touch swipe
-      let startX = 0;
-      const gm2 = document.getElementById('galleryMain');
-      gm2.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-      gm2.addEventListener('touchend', e => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 40) setImage(currentImageIdx + (dx < 0 ? 1 : -1));
+      function updatePrice() {
+        const unitPrice = SK.unitPrice(product, qty);
+        setText('piPrice', SK.price(unitPrice));
+        const oldPrice = Number(product.oldPrice);
+        const oldEl = document.getElementById('piOld');
+        const saveEl = document.getElementById('piSave');
+        if (Number.isFinite(oldPrice) && oldPrice > unitPrice) {
+          oldEl.hidden = false;
+          oldEl.textContent = SK.price(oldPrice);
+          saveEl.hidden = false;
+          saveEl.textContent = 'Save ' + Math.round((1 - unitPrice / oldPrice) * 100) + '%';
+        } else {
+          oldEl.hidden = true;
+          saveEl.hidden = true;
+        }
+        const total = unitPrice * qty;
+        setText('lineTotal', SK.price(total));
+        setText('stickyTotal', SK.price(total));
+        if (tiers.length) {
+          const min = activeTierMin();
+          tierBody.querySelectorAll('tr').forEach(row => row.classList.toggle('is-active', Number(row.dataset.tierMin) === min));
+        }
+      }
+
+      function setQty(value) {
+        qty = SK.snapQty(product, value);
+        qtyInput.value = qty;
+        updatePrice();
+      }
+
+      document.getElementById('qtyDec').addEventListener('click', () => setQty(Math.max(moq, qty - step)));
+      document.getElementById('qtyInc').addEventListener('click', () => setQty(qty + step));
+      qtyInput.addEventListener('change', () => setQty(qtyInput.value));
+
+      function add(goCheckout) {
+        if (out) return;
+        SK.addToCart(product, qty);
+        if (goCheckout) { window.location.href = 'checkout.html'; return; }
+        SK.openCart();
+      }
+      document.getElementById('addBtn').addEventListener('click', () => add(false));
+      document.getElementById('buyNow').addEventListener('click', () => add(true));
+      const stickyAdd = document.getElementById('stickyAdd');
+      stickyAdd.disabled = out;
+      if (out) { document.getElementById('addBtn').disabled = true; document.getElementById('buyNow').disabled = true; }
+      stickyAdd.addEventListener('click', () => add(false));
+
+      const waBtn = document.getElementById('waBtn');
+      const waUrl = SK.primaryContactUrl('Hi! I would like to ask about ' + product.name + ' — quantity ' + moq + ' ' + unit + '.');
+      if (waUrl) { waBtn.hidden = false; waBtn.href = waUrl; setText('waBtn', pc.whatsapp || 'Ask on WhatsApp'); }
+
+      updatePrice();
+
+      document.getElementById('panelDescription').innerHTML = `<p>${SK.esc(product.description || 'Product details will be added soon.')}</p>`;
+      const specs = product.specs && typeof product.specs === 'object' ? Object.entries(product.specs).filter(([, v]) => v !== '' && v != null) : [];
+      if (specs.length) {
+        document.getElementById('panelSpecs').innerHTML = `<table class="specs-table">${specs.map(([k, v]) => `<tr><td>${SK.esc(k)}</td><td>${SK.esc(v)}</td></tr>`).join('')}</table>`;
+      } else {
+        document.getElementById('tabSpecs').hidden = true;
+        document.getElementById('panelSpecs').hidden = true;
+      }
+
+      const business = SK.config.business || {};
+      const shipLines = [];
+      if (product.leadTime) shipLines.push('Lead time: ' + product.leadTime + '.');
+      if (business.shippingNote) shipLines.push(business.shippingNote);
+      if (business.returnsWindowDays) shipLines.push('Returns are accepted within ' + business.returnsWindowDays + ' days of delivery.');
+      document.getElementById('panelShipping').innerHTML = shipLines.length ? `<p>${SK.esc(shipLines.join(' '))}</p>` : '<p>Delivery timing is confirmed after your order.</p>';
+
+      const reviews = Array.isArray(product.reviews) ? product.reviews.filter(r => r && (r.quote || r.text)) : [];
+      if (reviews.length) {
+        document.getElementById('tabReviews').hidden = false;
+        document.getElementById('panelReviews').innerHTML = reviews.map(r => `
+          <article class="review" style="margin-bottom:12px">
+            <div class="review-stars">${SK.renderStars(r.rating || 5, 13)}</div>
+            <p class="review-quote">“${SK.esc(r.quote || r.text)}”</p>
+            <p class="review-author">${SK.esc(r.author || r.name || '')}</p>
+          </article>`).join('');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
+          document.querySelectorAll('.tab-panel').forEach(panel => { panel.classList.remove('is-active'); panel.hidden = true; });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+          const panel = document.querySelector(`[data-panel="${btn.dataset.tab}"]`);
+          if (panel) { panel.classList.add('is-active'); panel.hidden = false; }
+        });
       });
-    }
 
-    // Badge
-    if (currentProduct.badge) {
-      const gm = document.getElementById('galleryMain');
-      const b = document.createElement('span');
-      b.className = 'badge-lg';
-      b.textContent = currentProduct.badge;
-      gm.appendChild(b);
-    }
-  }
+      SK.addRecentlyViewed(product.id);
 
-  function setImage(idx) {
-    currentImageIdx = ((idx % images.length) + images.length) % images.length;
-    const img = document.getElementById('mainImg');
-    img.style.opacity = '0';
-    setTimeout(() => { img.src = images[currentImageIdx]; img.style.opacity = '1'; }, 150);
-    document.getElementById('galleryCounter').textContent = `${currentImageIdx+1} / ${images.length}`;
-    document.querySelectorAll('.thumb').forEach((t, i) => t.classList.toggle('active', i === currentImageIdx));
-    document.querySelectorAll('.thumb')[currentImageIdx]?.scrollIntoView({ behavior:'smooth', inline:'nearest', block:'nearest' });
-  }
+      let related = SK.products.filter(p => String(p.id) !== String(product.id) && product.category && p.category === product.category);
+      if (related.length < 4) {
+        related = related.concat(SK.products.filter(p => String(p.id) !== String(product.id) && !related.some(r => String(r.id) === String(p.id))));
+      }
+      related = related.slice(0, 4);
+      if (related.length) {
+        document.getElementById('relatedSection').hidden = false;
+        document.getElementById('relatedGrid').innerHTML = related.map(p => SK.renderProductCard(p)).join('');
+      }
 
-  function changeQty(delta) {
-    qty = Math.max(1, qty + delta);
-    document.getElementById('qtyVal').textContent = qty;
-  }
+      if (!(SK.config.features && SK.config.features.recentlyViewed === false)) {
+        const recent = SK.getRecentlyViewed().map(SK.getProductById).filter(p => p && String(p.id) !== String(product.id)).slice(0, 4);
+        if (recent.length) {
+          document.getElementById('recentSection').hidden = false;
+          document.getElementById('recentGrid').innerHTML = recent.map(p => SK.renderProductCard(p)).join('');
+        }
+      }
 
-  function addToCartAction() {
-    if (!currentProduct || currentProduct.stock === 'out_of_stock') return;
-    SK.addToCart(currentProduct, qty);
-    const btn = document.getElementById('addCartBtn');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:12px;height:12px;display:inline-block;vertical-align:-1px"><path d="m5 12 5 5 9-10"/></svg> Added!';
-    btn.style.background = 'var(--success)';
-    setTimeout(() => {
-      btn.innerHTML = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Add to Cart`;
-      btn.style.background = '';
-    }, 1800);
-  }
-
-  function buyNow(e) {
-    e.preventDefault();
-    if (!currentProduct || currentProduct.stock === 'out_of_stock') return;
-    SK.addToCart(currentProduct, qty);
-    window.location.href = './checkout.html';
-  }
-
-  function renderRelated() {
-    if (!SK.config.features?.relatedProducts) return;
-    const p = currentProduct;
-    const related = SK.products.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
-    if (!related.length) return;
-    const sec = document.getElementById('relatedSection');
-    sec.style.display = '';
-    document.getElementById('relatedGrid').innerHTML = related.map(r => {
-      const img = SK.getProductImages(r)[0];
-      return `
-      <div class="product-card" onclick="window.location.href='./product.html?id=${r.id}'" style="cursor:pointer">
-        <div class="product-img-wrap" style="aspect-ratio:1;background:var(--bg3);overflow:hidden;border-radius:var(--radius-md) var(--radius-md) 0 0">
-          <img src="${img}" alt="${r.name}" style="width:100%;height:100%;object-fit:cover" loading="lazy" onerror="this.src='https://placehold.co/200x200/1a1a26/555570?text=?'" />
-        </div>
-        <div class="product-body">
-          <div class="product-name" style="font-size:.85rem">${r.name}</div>
-          <div class="product-price" style="font-size:1rem;margin-top:6px">${SK.price(r.price)}</div>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  main();
-</script>
+      SK.observeReveal();
+      SK.reveal();
+    })();
+  </script>
 </body>
 </html>

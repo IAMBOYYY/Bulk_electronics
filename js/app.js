@@ -463,6 +463,7 @@ SK.saveCart = function (cart) {
   try { localStorage.setItem(SK.CART_KEY, JSON.stringify(cart)); } catch (e) { /* storage unavailable */ }
   SK._updateCartBadge();
   SK.renderCartDrawer();
+  document.dispatchEvent(new CustomEvent('sk:cart'));
 };
 
 SK.addToCart = function (product, qty) {
@@ -505,6 +506,7 @@ SK.clearCart = function () {
   try { localStorage.removeItem(SK.CART_KEY); } catch (e) { /* ignore */ }
   SK._updateCartBadge();
   SK.renderCartDrawer();
+  document.dispatchEvent(new CustomEvent('sk:cart'));
 };
 
 SK.cartLines = function () {

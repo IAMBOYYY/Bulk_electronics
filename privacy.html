@@ -1,82 +1,92 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="sk-loading">
+<html lang="en" class="sk-loading">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy</title>
-  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" />
-  <style>html.sk-loading body{opacity:0}body{opacity:1;transition:opacity .25s ease}</style>
-  <script>setTimeout(function(){document.documentElement.classList.remove("sk-loading");},1800);</script>
-  <style>
-    .legal-wrap { max-width:760px; margin:0 auto; padding:50px 24px 90px; line-height:1.7; }
-    .legal-wrap h1 { font-family:var(--font-head); font-size:clamp(1.7rem,4vw,2.3rem); margin-bottom:8px; }
-    .legal-wrap .updated { color:var(--text2); font-size:13px; margin-bottom:36px; }
-    .legal-wrap h2 { font-family:var(--font-head); font-size:1.1rem; margin:30px 0 10px; }
-    .legal-wrap p { color:var(--text2); font-size:14.5px; margin-bottom:14px; }
-    .legal-wrap a { color:var(--primary); }
-    .legal-wrap ul { color:var(--text2); font-size:14.5px; margin:0 0 14px 20px; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy — Bulk Electronics</title>
+  <meta name="description" content="How Bulk Electronics handles cart and order information.">
+  <meta name="theme-color" content="#F1EEE7">
+  <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="assets/brand/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/store.css">
+  <style>html.sk-loading body { opacity: 0; }</style>
+  <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
 </head>
-<body class="sk-default">
-  <div id="announcementBar"></div>
-  <nav id="mainNav"></nav>
+<body class="store-stride">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="utilityBar"></div>
+  <header id="siteHeader"></header>
 
-  <div class="legal-wrap">
-    <h1>Privacy Policy</h1>
-    <div class="updated" id="updatedLine"></div>
+  <main id="main">
+    <section class="content-hero">
+      <div class="shell">
+        <p class="eyebrow">Privacy</p>
+        <h1>Privacy policy</h1>
+        <p>How this store handles the information you share when you browse and order.</p>
+      </div>
+    </section>
 
-    <p>This Privacy Policy explains how <strong id="storeNameInline">this store</strong> collects, uses, and protects the information you share with us when you visit our site or place an order.</p>
+    <section class="content-body">
+      <div class="shell">
+        <div class="content-narrow">
+          <h2>What we collect</h2>
+          <p>Your cart is stored in your own browser so it survives a page reload. When you check out, you enter your name, phone number, email, delivery address and any order notes. Payment providers may also collect the details needed to process your chosen payment method.</p>
 
-    <h2>Information We Collect</h2>
-    <p>When you place an order, we collect details you provide directly, such as your name, delivery address, phone number, and contact channel of choice. We do not collect payment card details — orders are confirmed manually and paid via the methods listed at checkout.</p>
+          <h2>How we use it</h2>
+          <p>We use your details to confirm stock, price your order and arrange delivery. We may contact you using the phone number, email address or chat channel you provide.</p>
 
-    <h2>How We Use Your Information</h2>
-    <ul>
-      <li>To confirm and fulfil your order</li>
-      <li>To contact you about delivery or order updates</li>
-      <li>To respond to support requests</li>
-    </ul>
-    <p>We do not sell or rent your personal information to third parties.</p>
+          <h2>Where it is stored</h2>
+          <p>Cart data stays in your browser's local storage. Order details are sent to the store's configured order backend when you place an order. Payment details are handled by the payment provider you choose and are not stored on this site.</p>
 
-    <h2>Data Storage</h2>
-    <p>Order details you send us are only used to process your purchase. We keep this information only as long as needed to fulfil your order and for basic record-keeping.</p>
+          <h2>Your choices</h2>
+          <p>You can clear your cart at any time from the cart page or by clearing this site's data in your browser. To ask about an order, or to request that your order details be removed, contact us using one of the channels on the <a href="contact.html">contact page</a>.</p>
 
-    <h2 id="returnsHeading" style="display:none">Returns &amp; Refunds</h2>
-    <p id="returnsText" style="display:none"></p>
+          <div id="legalNotes" hidden>
+            <h2>Additional notes</h2>
+            <p id="legalNotesText"></p>
+          </div>
 
-    <h2>Contact Us</h2>
-    <p id="contactLine">If you have questions about this policy, please reach out to us using the contact details on our site.</p>
-  </div>
+          <div id="businessDetails" hidden>
+            <h2>Business details</h2>
+            <table class="specs-table" id="businessTable"></table>
+          </div>
 
-  <footer id="legalFoot" style="border-top:1px solid var(--border);padding:28px 24px;text-align:center;color:var(--text3);font-size:13px">
-    &copy; <span id="yr"></span> <span data-store-name>My Store</span>. All rights reserved. &middot; <a href="./terms.html" style="color:var(--primary)">Terms of Service</a>
-  </footer>
+          <p style="margin-top:28px"><a href="terms.html">Read the terms of sale</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <script src="./js/app.js"></script>
+  <footer id="siteFooter"></footer>
+
+  <script src="js/app.js"></script>
   <script>
-    async function main(){
+    (async function () {
       await SK.init();
-      SK.renderNav();
-      document.getElementById('yr').textContent = new Date().getFullYear();
-      document.getElementById('storeNameInline').textContent = SK.config.store?.name || 'this store';
-      document.getElementById('updatedLine').textContent = 'Last updated ' + new Date().toLocaleDateString('en-US',{year:'numeric',month:'long'});
-      const biz = SK.config.business || {};
+      await SK.loadProducts();
+      SK.renderShell('home');
+
       const legal = SK.config.legal || {};
+      const business = SK.config.business || {};
       if (legal.privacyNotes) {
-        document.querySelector('.legal-wrap').insertAdjacentHTML('beforeend', `<h2>Additional Notes</h2><p>${legal.privacyNotes}</p>`);
+        document.getElementById('legalNotes').hidden = false;
+        document.getElementById('legalNotesText').textContent = legal.privacyNotes;
       }
-      if (legal.returnsNotes || biz.returnsWindowDays) {
-        document.getElementById('returnsHeading').style.display = '';
-        const t = document.getElementById('returnsText');
-        t.style.display = '';
-        t.textContent = legal.returnsNotes || `You may request a return or exchange within ${biz.returnsWindowDays || 30} days of delivery. Contact us to arrange it.`;
+      const rows = [
+        ['Legal name', business.legalName],
+        ['Address', business.address],
+        ['Email', business.supportEmail],
+        ['Phone', business.supportPhone]
+      ].filter(([, value]) => value);
+      if (rows.length) {
+        document.getElementById('businessDetails').hidden = false;
+        document.getElementById('businessTable').innerHTML = rows.map(([key, value]) => `<tr><td>${SK.esc(key)}</td><td>${SK.esc(value)}</td></tr>`).join('');
       }
-      const email = SK.config.contact?.channels?.email;
-      if (email) document.getElementById('contactLine').innerHTML = `If you have questions about this policy, email us at <a href="mailto:${email}">${email}</a>.`;
-      document.title = `Privacy Policy — ${SK.config.store?.name || 'My Store'}`;
       SK.reveal();
-    }
-    main();
+    })();
   </script>
 </body>
 </html>
