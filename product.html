@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product — Bulk Electronics</title>
-  <meta name="description" content="Wholesale product details, minimum order quantity and tiered pricing.">
-  <meta name="theme-color" content="#F1EEE7">
+  <meta name="description" content="Product details, colours, specifications and reviews from Bulk Electronics.">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,8 +44,14 @@
           <div class="product-detail">
             <p class="pi-cat" id="piCat"></p>
             <h1 class="pi-name" id="piName"></h1>
+            <div class="pi-rating" id="piRating" hidden></div>
             <span class="pi-stock stock-in" id="piStock"></span>
             <p class="pi-desc" id="piDesc"></p>
+
+            <div class="pi-colors" id="piColors" hidden>
+              <div class="color-label"><span id="colorLabel">Colour</span><strong id="colorName"></strong></div>
+              <div class="color-swatches" id="colorSwatches"></div>
+            </div>
 
             <div class="price-block">
               <div class="price-line">
@@ -83,8 +89,30 @@
             <div class="pi-actions">
               <button class="pill pill-dark" type="button" id="addBtn">Add to cart</button>
               <button class="pill pill-outline-dark" type="button" id="buyNow">Buy it now</button>
+              <button class="pill pill-outline-dark wish-toggle" type="button" id="wishBtn" aria-pressed="false" aria-label="Save to wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              </button>
             </div>
-            <a class="pill pill-outline-dark pi-wa" id="waBtn" hidden target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a class="pill pill-outline-dark pi-wa" id="waBtn" hidden target="_blank" rel="noopener">Ask about this product</a>
+
+            <div class="trust-strip" aria-label="Purchase benefits">
+              <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h11v11H3z"/><path d="M14 9h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+                <div><strong>Free shipping</strong><span>Orders over ₹2,999</span></div>
+              </div>
+              <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3.5v5.5c0 5-3.4 8-8 9.5-4.6-1.5-8-4.5-8-9.5V6.5z"/><path d="m9 12 2 2 4-4"/></svg>
+                <div><strong>1-year warranty</strong><span>Covered on every device</span></div>
+              </div>
+              <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg>
+                <div><strong>30-day returns</strong><span>Unused, in original packaging</span></div>
+              </div>
+              <div class="trust-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <div><strong>Secure checkout</strong><span>COD, UPI and cards</span></div>
+              </div>
+            </div>
 
             <div class="tabs">
               <div class="tab-list" role="tablist">
@@ -150,12 +178,13 @@
       setText('tabSpecs', pc.specs || 'Specifications');
       setText('tabShipping', pc.shipping || 'Shipping');
       setText('tabReviews', pc.reviews || 'Reviews');
-      setText('tierTitle', pc.tierTitle || 'Bulk pricing');
+      setText('tierTitle', pc.tierTitle || 'Buy more, save more');
       setText('qtyLabel', pc.qty || 'Quantity');
       setText('totalLabel', pc.total || 'Total');
       setText('addBtn', pc.addToCart || 'Add to cart');
       setText('buyNow', pc.buyNow || 'Buy it now');
       setText('stickyAdd', pc.addToCart || 'Add to cart');
+      setText('colorLabel', pc.color || 'Colour');
 
       if (!product) {
         notFound.hidden = false;
@@ -178,7 +207,7 @@
       function renderMain() {
         const image = images[current];
         imgMain.innerHTML = image
-          ? `<img src="${SK.attr(image)}" alt="${SK.attr(product.name)}"${current === 0 ? ' fetchpriority="high"' : ''}>`
+          ? `<img src="${SK.attr(image)}" alt="${SK.attr(product.name)}"${current === 0 ? ' fetchpriority="high"' : ''} onerror="this.style.display='none'">`
           : SK.productPlaceholder(product.name);
         if (images.length > 1) {
           imgMain.insertAdjacentHTML('beforeend', `
@@ -198,7 +227,7 @@
       imgMain.className = 'gallery-main' + (images.length ? ' zoom' : '');
       if (images.length) {
         thumbs.innerHTML = images.length > 1
-          ? images.map((image, i) => `<button class="thumb${i === 0 ? ' active' : ''}" type="button" data-thumb="${i}" aria-label="View image ${i + 1}"><img src="${SK.attr(image)}" alt="" loading="lazy"></button>`).join('')
+          ? images.map((image, i) => `<button class="thumb${i === 0 ? ' active' : ''}" type="button" data-thumb="${i}" aria-label="View image ${i + 1}"><img src="${SK.attr(image)}" alt="" loading="lazy" onerror="this.style.display='none'"></button>`).join('')
           : '';
         renderMain();
         imgMain.addEventListener('click', event => {
@@ -222,13 +251,45 @@
       stockEl.textContent = stock.label;
       stockEl.className = 'pi-stock ' + stock.cls;
 
+      const rating = Number(product.rating) || 0;
+      const reviewCount = Number(product.reviewCount) || 0;
+      if (rating) {
+        const ratingEl = document.getElementById('piRating');
+        ratingEl.hidden = false;
+        ratingEl.innerHTML = `${SK.renderStars(rating, 14)}<span><strong>${rating.toFixed(1)}</strong>${reviewCount ? ` · ${reviewCount} reviews` : ''}</span>`;
+      }
+
+      const colors = Array.isArray(product.colors) ? product.colors.filter(c => c && c.hex) : [];
+      let selectedColor = colors[0] ? colors[0].name : '';
+      if (colors.length) {
+        document.getElementById('piColors').hidden = false;
+        const swatches = document.getElementById('colorSwatches');
+        const colorName = document.getElementById('colorName');
+        const renderColors = () => {
+          colorName.textContent = selectedColor;
+          swatches.innerHTML = colors.map(c =>
+            `<button class="color-swatch${c.name === selectedColor ? ' is-active' : ''}" type="button" data-color="${SK.attr(c.name)}" style="--swatch:${SK.attr(c.hex)}" aria-label="${SK.attr(c.name)}" aria-pressed="${c.name === selectedColor ? 'true' : 'false'}" title="${SK.attr(c.name)}"></button>`
+          ).join('');
+        };
+        renderColors();
+        swatches.addEventListener('click', event => {
+          const btn = event.target.closest('[data-color]');
+          if (!btn) return;
+          selectedColor = btn.dataset.color;
+          renderColors();
+        });
+      }
+
       const moq = SK.getMoq(product);
       const step = SK.getStep(product);
       const unit = product.unit || 'pc';
       const out = (product.stock || 'in_stock') === 'out_of_stock';
       let qty = moq;
 
-      setText('piMoq', 'MOQ ' + moq + ' ' + unit + (step > 1 ? ' · order in steps of ' + step : ''));
+      const moqText = moq > 1
+        ? 'MOQ ' + moq + ' ' + unit + (step > 1 ? ' · order in steps of ' + step : '')
+        : (product.leadTime || 'Ships in 24 hours');
+      setText('piMoq', moqText);
       setText('piUnit', '/ ' + unit);
 
       const qtyInput = document.getElementById('qtyInput');
@@ -289,7 +350,7 @@
 
       function add(goCheckout) {
         if (out) return;
-        SK.addToCart(product, qty);
+        SK.addToCart(product, qty, selectedColor);
         if (goCheckout) { window.location.href = 'checkout.html'; return; }
         SK.openCart();
       }
@@ -300,9 +361,23 @@
       if (out) { document.getElementById('addBtn').disabled = true; document.getElementById('buyNow').disabled = true; }
       stickyAdd.addEventListener('click', () => add(false));
 
+      const wishBtn = document.getElementById('wishBtn');
+      const syncWish = () => {
+        const on = SK.isWishlisted(product.id);
+        wishBtn.classList.toggle('is-active', on);
+        wishBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        wishBtn.setAttribute('aria-label', on ? 'Remove from wishlist' : 'Save to wishlist');
+      };
+      syncWish();
+      wishBtn.addEventListener('click', () => {
+        const on = SK.toggleWishlist(product.id);
+        syncWish();
+        SK.toast(on ? 'Saved to wishlist' : 'Removed from wishlist', 'success');
+      });
+
       const waBtn = document.getElementById('waBtn');
-      const waUrl = SK.primaryContactUrl('Hi! I would like to ask about ' + product.name + ' — quantity ' + moq + ' ' + unit + '.');
-      if (waUrl) { waBtn.hidden = false; waBtn.href = waUrl; setText('waBtn', pc.whatsapp || 'Ask on WhatsApp'); }
+      const waUrl = SK.primaryContactUrl('Hi! I would like to ask about ' + product.name + ' — ' + (selectedColor ? selectedColor + ', ' : '') + 'quantity ' + moq + ' ' + unit + '.');
+      if (waUrl) { waBtn.hidden = false; waBtn.href = waUrl; setText('waBtn', pc.whatsapp || 'Ask about this product'); }
 
       updatePrice();
 
@@ -320,7 +395,9 @@
       if (product.leadTime) shipLines.push('Lead time: ' + product.leadTime + '.');
       if (business.shippingNote) shipLines.push(business.shippingNote);
       if (business.returnsWindowDays) shipLines.push('Returns are accepted within ' + business.returnsWindowDays + ' days of delivery.');
-      document.getElementById('panelShipping').innerHTML = shipLines.length ? `<p>${SK.esc(shipLines.join(' '))}</p>` : '<p>Delivery timing is confirmed after your order.</p>';
+      document.getElementById('panelShipping').innerHTML = shipLines.length
+        ? `<p>${SK.esc(shipLines.join(' '))}</p><p><a class="underline-link" href="shipping-returns.html">Read shipping &amp; returns <span>→</span></a></p>`
+        : '<p>Delivery timing is confirmed after your order. <a class="underline-link" href="shipping-returns.html">Read shipping &amp; returns <span>→</span></a></p>';
 
       const reviews = Array.isArray(product.reviews) ? product.reviews.filter(r => r && (r.quote || r.text)) : [];
       if (reviews.length) {
@@ -363,6 +440,33 @@
           document.getElementById('recentGrid').innerHTML = recent.map(p => SK.renderProductCard(p)).join('');
         }
       }
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.content = product.description || (product.name + ' at Bulk Electronics.');
+      const ld = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        description: product.description,
+        sku: product.sku || product.id,
+        image: SK.getProductImages(product),
+        brand: { '@type': 'Brand', name: 'Bulk Electronics' },
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          price: SK.minPrice(product),
+          availability: (product.stock || 'in_stock') === 'out_of_stock'
+            ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+          url: location.href
+        }
+      };
+      if (rating) {
+        ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: rating, reviewCount: reviewCount || 1 };
+      }
+      const ldScript = document.createElement('script');
+      ldScript.type = 'application/ld+json';
+      ldScript.textContent = JSON.stringify(ld).replace(/</g, '\\u003c');
+      document.head.appendChild(ldScript);
 
       SK.observeReveal();
       SK.reveal();

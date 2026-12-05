@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Order received — Bulk Electronics</title>
-  <meta name="description" content="Your wholesale order has been received.">
-  <meta name="theme-color" content="#F1EEE7">
+  <meta name="description" content="Your Bulk Electronics order has been received.">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,11 +31,12 @@
       <div class="cg-order-id" id="cgOrderWrap" hidden>
         <span>Order</span><strong id="cgOrder"></strong>
       </div>
+      <div class="cg-summary" id="cgSummary" hidden></div>
       <p class="cg-note" id="cgPaymentNote" hidden></p>
       <div class="cg-media" id="cgMedia" hidden></div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <div class="cg-actions">
         <a class="pill pill-dark" href="index.html" id="cgContinue">Continue shopping</a>
-        <a class="pill pill-outline-dark" href="shop.html">Browse the range</a>
+        <a class="pill pill-outline-dark" href="track.html" id="cgTrack">Track order</a>
       </div>
     </div>
   </main>
@@ -54,8 +55,9 @@
       const orderId = SK.param('order');
       const method = SK.param('method');
       const paid = SK.param('paid') === '1';
+      const demo = SK.param('demo') === '1';
       const homeParam = SK.param('home');
-      const home = /^[A-Za-z0-9._\/-]+$/.test(homeParam) ? homeParam : 'index.html';
+      const home = /^(?:\.\/)?[A-Za-z0-9._-]+\.html$/.test(homeParam) ? homeParam : 'index.html';
 
       const setText = (id, value) => { const el = document.getElementById(id); if (el && value != null) el.textContent = value; };
       setText('cgHeading', cg.heading || 'Order received!');
@@ -66,9 +68,41 @@
         document.getElementById('cgOrder').textContent = orderId;
       }
 
-      const labels = { cod: 'Cash on Delivery', social: 'Sent via chat', stripe: 'Card payment', paypal: 'PayPal', razorpay: 'Razorpay' };
+      let order = SK.getOrderById(orderId);
+      if (!order && orderId) {
+        try {
+          const last = JSON.parse(localStorage.getItem('sk_last_order') || 'null');
+          if (last && String(last.id) === String(orderId)) order = last;
+        } catch (e) {}
+      }
+      if (order) {
+        const summary = document.getElementById('cgSummary');
+        summary.hidden = false;
+        const items = (order.items || []).map(item => `
+          <div class="order-line">
+            <div class="order-line-info">
+              <p class="order-line-name">${SK.esc(item.name)}${item.color ? ` · ${SK.esc(item.color)}` : ''}</p>
+              <p class="order-line-qty">${item.qty} × ${SK.price(item.price)}</p>
+            </div>
+            <span class="order-line-price">${SK.price(item.lineTotal)}</span>
+          </div>`).join('');
+        summary.innerHTML = `
+          <h2>Order summary</h2>
+          ${items}
+          <div class="totals-list">
+            <div class="totals-row"><span>Subtotal</span><strong>${SK.price(order.subtotal != null ? order.subtotal : order.total)}</strong></div>
+            ${order.discount ? `<div class="totals-row is-discount"><span>Discount${order.couponCode ? ` · ${SK.esc(order.couponCode)}` : ''}</span><strong>−${SK.price(order.discount)}</strong></div>` : ''}
+            <div class="totals-row${order.shippingFee ? '' : ' is-free'}"><span>Shipping</span><strong>${order.shippingFee ? SK.price(order.shippingFee) : 'Free'}</strong></div>
+            <div class="totals-row is-total"><span>Total</span><strong>${SK.price(order.total)}</strong></div>
+          </div>`;
+      }
+
+      const labels = { cod: 'Cash on Delivery', social: 'Sent by message', stripe: 'Card payment', paypal: 'PayPal', razorpay: 'UPI / Card' };
       const note = document.getElementById('cgPaymentNote');
-      if (method) {
+      if (demo) {
+        note.hidden = false;
+        note.textContent = 'Demo checkout — no live payment was captured. We will confirm stock, payment and delivery with you.';
+      } else if (method) {
         note.hidden = false;
         note.textContent = paid
           ? (labels[method] || method) + ' — payment confirmed.'
@@ -79,6 +113,8 @@
       }
 
       document.getElementById('cgContinue').href = home;
+      const trackId = order ? order.id : orderId;
+      document.getElementById('cgTrack').href = trackId ? 'track.html?order=' + encodeURIComponent(trackId) : 'track.html';
 
       const probe = async (path) => {
         try {

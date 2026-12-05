@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy — Bulk Electronics</title>
-  <meta name="description" content="How Bulk Electronics handles cart and order information.">
-  <meta name="theme-color" content="#F1EEE7">
+  <meta name="description" content="How Bulk Electronics handles cart, wishlist and order information.">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,16 +33,16 @@
       <div class="shell">
         <div class="content-narrow">
           <h2>What we collect</h2>
-          <p>Your cart is stored in your own browser so it survives a page reload. When you check out, you enter your name, phone number, email, delivery address and any order notes. Payment providers may also collect the details needed to process your chosen payment method.</p>
+          <p>Your bag, wishlist and promo code are stored in your own browser so they survive a page reload. When you check out, you enter your name, phone number, email, delivery address and any order notes. Payment providers may also collect the details needed to process your chosen payment method.</p>
 
           <h2>How we use it</h2>
           <p>We use your details to confirm stock, price your order and arrange delivery. We may contact you using the phone number, email address or chat channel you provide.</p>
 
           <h2>Where it is stored</h2>
-          <p>Cart data stays in your browser's local storage. Order details are sent to the store's configured order backend when you place an order. Payment details are handled by the payment provider you choose and are not stored on this site.</p>
+          <p>Bag, wishlist, promo and order data stay in your browser's local storage on this device. Payment details are handled by the payment provider you choose and are not stored on this site.</p>
 
           <h2>Your choices</h2>
-          <p>You can clear your cart at any time from the cart page or by clearing this site's data in your browser. To ask about an order, or to request that your order details be removed, contact us using one of the channels on the <a href="contact.html">contact page</a>.</p>
+          <p>You can clear your bag at any time from the bag page or by clearing this site's data in your browser. To ask about an order, or to request that your order details be removed, contact us using one of the channels on the <a href="contact.html">contact page</a>.</p>
 
           <div id="legalNotes" hidden>
             <h2>Additional notes</h2>
@@ -54,7 +54,7 @@
             <table class="specs-table" id="businessTable"></table>
           </div>
 
-          <p style="margin-top:28px"><a href="terms.html">Read the terms of sale</a></p>
+          <p style="margin-top:28px"><a href="terms.html">Read the terms of sale</a> · <a href="shipping-returns.html">Shipping &amp; returns</a> · <a href="faq.html">FAQ</a></p>
         </div>
       </div>
     </section>
@@ -67,7 +67,7 @@
     (async function () {
       await SK.init();
       await SK.loadProducts();
-      SK.renderShell('home');
+      SK.renderShell('legal');
 
       const legal = SK.config.legal || {};
       const business = SK.config.business || {};

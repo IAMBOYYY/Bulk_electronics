@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — Bulk Electronics</title>
-  <meta name="description" content="Talk to Bulk Electronics about stock, quantities and wholesale pricing.">
-  <meta name="theme-color" content="#F1EEE7">
+  <meta name="description" content="Questions about an order, a product or a return? Contact Bulk Electronics and a real person will help.">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
     <section class="content-hero">
       <div class="shell">
         <p class="eyebrow" id="contactEyebrow">Contact</p>
-        <h1 id="contactTitle">Let's talk stock.</h1>
+        <h1 id="contactTitle">We're here to help.</h1>
         <p id="contactIntro"></p>
       </div>
     </section>
@@ -38,8 +38,8 @@
             <div class="info-grid" id="businessInfo" style="grid-template-columns:1fr" hidden>
               <article class="info-card">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3.5v5.5c0 5-3.4 8-8 9.5-4.6-1.5-8-4.5-8-9.5V6.5z"/><path d="m9 12 2 2 4-4"/></svg>
-                <h3>Before you order</h3>
-                <p>Include the product names and quantities you need so we can confirm availability, lead time and the best tier price.</p>
+                <h3>Faster answers</h3>
+                <p>Include your order number or product name so we can help quickly. For shipping times and returns, see <a class="underline-link" href="shipping-returns.html">shipping &amp; returns</a> or the <a class="underline-link" href="faq.html">FAQ</a>.</p>
               </article>
             </div>
           </div>
@@ -56,8 +56,8 @@
                 <input class="skx-input" id="ctEmail" type="email" autocomplete="email">
               </div>
               <div class="skx-frow">
-                <label for="ctMessage">What do you need? *</label>
-                <textarea class="skx-textarea" id="ctMessage" rows="5" placeholder="Product names, quantities, delivery city..." required></textarea>
+                <label for="ctMessage">How can we help? *</label>
+                <textarea class="skx-textarea" id="ctMessage" rows="5" placeholder="Order number, product name or your question..." required></textarea>
               </div>
               <button class="pill pill-dark" type="submit" id="contactSubmit">Send message</button>
               <p class="form-success" id="contactMsg" role="status" aria-live="polite"></p>
@@ -83,7 +83,7 @@
       const setText = (id, value) => { const el = document.getElementById(id); if (el && value) el.textContent = value; };
 
       setText('contactEyebrow', content.eyebrow || 'Contact');
-      setText('contactTitle', content.title || "Let's talk stock.");
+      setText('contactTitle', content.title || "We're here to help.");
       setText('contactIntro', content.intro || '');
       setText('formTitle', content.formTitle || 'Send a message');
       setText('formNote', content.formNote || '');

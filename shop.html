@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop — Bulk Electronics</title>
-  <meta name="description" content="Browse the full wholesale electronics range. Filter by category, price and stock.">
-  <meta name="theme-color" content="#F1EEE7">
+  <meta name="description" content="Browse audio, power, smart home, wearables, computing and accessories. Filter by category, price, stock and deals.">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
     <section class="page-hero">
       <div class="shell">
         <p class="eyebrow" id="shopEyebrow">Catalogue</p>
-        <h1 id="shopTitle">All products</h1>
+        <h1 id="shopTitle">All gear</h1>
         <p id="shopIntro"></p>
       </div>
     </section>
@@ -50,6 +50,7 @@
           </div>
           <div class="filter-group">
             <label class="check-row"><input type="checkbox" id="inStockFilter"> <span id="inStockLabel">In stock only</span></label>
+            <label class="check-row"><input type="checkbox" id="onSaleFilter"> <span id="onSaleLabel">On sale only</span></label>
           </div>
           <div class="filter-group">
             <button class="underline-link" type="button" id="clearFilters"><span id="clearLabel">Clear filters</span></button>
@@ -97,28 +98,34 @@
       setText('categoryLabel', content.category);
       setText('priceLabel', content.maxPrice);
       setText('inStockLabel', content.inStock);
+      setText('onSaleLabel', content.onSale);
       setText('clearLabel', content.clear);
 
       const cats = SK.categories();
       const prices = SK.products.map(p => SK.minPrice(p)).filter(n => Number.isFinite(n));
       const maxPrice = Math.max(1, ...prices);
       const initialCategory = SK.param('category');
+      const allowedSorts = ['featured', 'new', 'price-asc', 'price-desc', 'name'];
+      const initialSort = allowedSorts.includes(SK.param('sort')) ? SK.param('sort') : 'featured';
       const state = {
         category: cats.some(c => c.slug === initialCategory) ? initialCategory : 'all',
         q: SK.param('q'),
         max: maxPrice,
         inStock: false,
-        sort: 'featured',
+        onSale: SK.param('deals') === '1',
+        sort: initialSort,
         shown: 12
       };
 
       const sortSelect = document.getElementById('sortSelect');
       sortSelect.innerHTML = [
         ['featured', content.sortFeatured || 'Featured'],
+        ['new', content.sortNew || 'Newest'],
         ['price-asc', content.sortPriceAsc || 'Price: low to high'],
         ['price-desc', content.sortPriceDesc || 'Price: high to low'],
         ['name', content.sortName || 'Name A–Z']
       ].map(([value, label]) => `<option value="${value}">${SK.esc(label)}</option>`).join('');
+      sortSelect.value = state.sort;
 
       const search = document.getElementById('shopSearch');
       if (state.q) search.value = state.q;
@@ -140,6 +147,8 @@
       const loadWrap = document.getElementById('loadMoreWrap');
       const priceValue = document.getElementById('priceValue');
       const inStock = document.getElementById('inStockFilter');
+      const onSale = document.getElementById('onSaleFilter');
+      onSale.checked = state.onSale;
 
       function filtered() {
         let list = SK.products.slice();
@@ -149,11 +158,13 @@
           list = list.filter(p => [p.name, p.category, p.description, p.sku].filter(Boolean).join(' ').toLowerCase().includes(q));
         }
         if (state.inStock) list = list.filter(p => (p.stock || 'in_stock') !== 'out_of_stock');
+        if (state.onSale) list = list.filter(p => Number(p.oldPrice) > Number(p.price));
         if (state.max < maxPrice) list = list.filter(p => SK.minPrice(p) <= state.max);
         if (state.sort === 'price-asc') list.sort((a, b) => SK.minPrice(a) - SK.minPrice(b));
         else if (state.sort === 'price-desc') list.sort((a, b) => SK.minPrice(b) - SK.minPrice(a));
         else if (state.sort === 'name') list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
-        else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        else if (state.sort === 'new') list.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (Number(b.rating) || 0) - (Number(a.rating) || 0));
         return list;
       }
 
@@ -162,6 +173,7 @@
         if (state.category !== 'all') params.set('category', state.category);
         if (state.q) params.set('q', state.q);
         if (state.sort !== 'featured') params.set('sort', state.sort);
+        if (state.onSale) params.set('deals', '1');
         const next = params.toString();
         history.replaceState(null, '', next ? 'shop.html?' + next : 'shop.html');
       }
@@ -195,6 +207,7 @@
 
       range.addEventListener('input', () => { state.max = Number(range.value) || maxPrice; render(); });
       inStock.addEventListener('change', () => { state.inStock = inStock.checked; state.shown = 12; render(); });
+      onSale.addEventListener('change', () => { state.onSale = onSale.checked; state.shown = 12; render(); });
       sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; state.shown = 12; render(); });
 
       let searchTimer;
@@ -210,10 +223,12 @@
         state.q = '';
         state.max = maxPrice;
         state.inStock = false;
+        state.onSale = false;
         state.sort = 'featured';
         state.shown = 12;
         range.value = maxPrice;
         inStock.checked = false;
+        onSale.checked = false;
         search.value = '';
         sortSelect.value = 'featured';
         render();

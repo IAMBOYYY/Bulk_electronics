@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms — Bulk Electronics</title>
-  <meta name="description" content="Terms of sale for wholesale orders from Bulk Electronics.">
-  <meta name="theme-color" content="#F1EEE7">
+  <meta name="description" content="Terms of sale for orders from Bulk Electronics.">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,18 +25,18 @@
       <div class="shell">
         <p class="eyebrow">Terms</p>
         <h1>Terms of sale</h1>
-        <p>The basics that apply when you place a wholesale order with this store.</p>
+        <p>The basics that apply when you place an order with Bulk Electronics.</p>
       </div>
     </section>
 
     <section class="content-body">
       <div class="shell">
         <div class="content-narrow">
-          <h2>Orders and minimums</h2>
-          <p>Each product shows a minimum order quantity and an order step. The cart rounds quantities up to the next valid step. An order is confirmed only after we have checked stock and replied to you using the contact details you provide.</p>
+          <h2>Orders</h2>
+          <p>Add items to your bag and check out with your delivery details. An order is confirmed once payment is captured or, for Cash on Delivery, once we have confirmed stock and dispatch. Some bundle deals require a minimum quantity, shown on the product page.</p>
 
           <h2>Pricing</h2>
-          <p>Prices are shown per unit and are calculated from the quantity tiers listed on each product. The unit price in the cart and at checkout is the price for the quantity you have entered. Prices may change without notice; the price shown at checkout is the price that applies to that order.</p>
+          <p>Prices are shown per unit and bundle tiers are calculated automatically from the quantity in your bag. The price shown at checkout is the price that applies to that order. Prices and offers may change without notice.</p>
 
           <h2>Availability</h2>
           <p>Stock levels shown on the site are an indication rather than a live guarantee. If an item is unavailable after you order, we will contact you to arrange a substitute, a later delivery or a refund of that item.</p>
@@ -49,6 +49,7 @@
 
           <h2>Returns</h2>
           <p id="returnsNote">Returns are handled on a case-by-case basis after delivery.</p>
+          <p>See <a href="shipping-returns.html">shipping &amp; returns</a> for the full process.</p>
 
           <div id="legalNotes" hidden>
             <h2>Additional notes</h2>
@@ -60,7 +61,7 @@
             <table class="specs-table" id="businessTable"></table>
           </div>
 
-          <p style="margin-top:28px"><a href="privacy.html">Read the privacy policy</a></p>
+          <p style="margin-top:28px"><a href="privacy.html">Read the privacy policy</a> · <a href="shipping-returns.html">Shipping &amp; returns</a> · <a href="faq.html">FAQ</a></p>
         </div>
       </div>
     </section>
@@ -73,7 +74,7 @@
     (async function () {
       await SK.init();
       await SK.loadProducts();
-      SK.renderShell('home');
+      SK.renderShell('legal');
 
       const legal = SK.config.legal || {};
       const business = SK.config.business || {};

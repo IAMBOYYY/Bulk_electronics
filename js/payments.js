@@ -20,10 +20,10 @@ Object.assign(SK.ICONS || (SK.ICONS = {}), {
 // ── PAYMENT METHOD METADATA ───────────────────────────────────
 SK.PAYMENT_META = {
   cod:      { label: 'Cash on Delivery', desc: 'Pay when your order arrives',        icon: 'truck',  bg: '#22c55e' },
-  social:   { label: 'Order via Chat',   desc: 'Send your order over WhatsApp/etc.', icon: 'chat',   bg: '#6366f1' },
+  social:   { label: 'Order by message', desc: 'Send your order over email or chat', icon: 'chat',   bg: '#6366f1' },
   stripe:   { label: 'Card Payment',     desc: 'Pay securely by card (Stripe)',      icon: 'card',   bg: '#635bff' },
   paypal:   { label: 'PayPal',           desc: 'Pay with your PayPal account',       icon: 'paypal', bg: '#0070ba' },
-  razorpay: { label: 'UPI / Card / Bank', desc: 'Pay via Razorpay',                  icon: 'bolt2',  bg: '#0c2451' },
+  razorpay: { label: 'UPI / Card / Bank', desc: 'Demo checkout — no live payment',    icon: 'bolt2',  bg: '#0c2451' },
 };
 
 // Returns the ordered list of payment method keys that are enabled in config.json
@@ -102,6 +102,7 @@ SK.buildOrderObject = function (method) {
   const lines = SK.cartLines();
   const shipping = SK.collectShipping();
   const store = SK.config.store || {};
+  const totals = SK.cartTotals();
   return {
     id: SK._getOrderId(),
     createdAt: new Date().toISOString(),
@@ -111,13 +112,19 @@ SK.buildOrderObject = function (method) {
     customer: shipping,
     items: lines.map(line => ({
       id: line.item.id,
+      key: line.key,
       name: line.name,
+      color: line.color || '',
       price: line.unit,
       qty: line.qty,
       unit: line.unitName,
       lineTotal: line.total,
     })),
-    total: SK.cartTotal(),
+    subtotal: totals.subtotal,
+    discount: totals.discount,
+    shippingFee: totals.shipping,
+    couponCode: totals.coupon ? totals.coupon.code : '',
+    total: totals.total,
     currency: store.currency || 'INR',
     currencySymbol: store.currencySymbol || '₹',
     storeName: store.name || 'Bulk Electronics',
@@ -126,14 +133,14 @@ SK.buildOrderObject = function (method) {
 
 // ── GITHUB PERSISTENCE (orders.json) — mirrors admin.html's product save pattern
 SK.saveOrder = async function (order) {
+  try {
+    const local = JSON.parse(localStorage.getItem('sk_pending_orders') || '[]');
+    const next = [order, ...local.filter(o => String(o.id) !== String(order.id))].slice(0, 25);
+    localStorage.setItem('sk_pending_orders', JSON.stringify(next));
+    localStorage.setItem('sk_last_order', JSON.stringify(order));
+  } catch (e) { /* storage unavailable */ }
   const api = SK.config.api || {};
   if (!api.githubToken || api.githubToken === 'YOUR_GITHUB_TOKEN_HERE' || !api.githubRepo) {
-    // No GitHub configured — keep a local fallback so the order isn't silently lost
-    try {
-      const pending = JSON.parse(localStorage.getItem('sk_pending_orders') || '[]');
-      pending.push(order);
-      localStorage.setItem('sk_pending_orders', JSON.stringify(pending));
-    } catch (e) {}
     return false;
   }
   try {
@@ -248,7 +255,11 @@ SK.placeOrder = async function (homeFile, btnEl) {
 
     if (method === 'razorpay') {
       const rp = SK.config.payments?.razorpay || {};
-      if (!rp.keyId) { SK.toast('Razorpay is not configured yet', 'error'); throw 0; }
+      if (!rp.keyId) {
+        await SK.saveOrder(order);
+        SK.goToCongrats(order.id, homeFile, { method: 'razorpay', demo: '1' });
+        return;
+      }
       await SK.saveOrder(order);
       await SK.loadScript('https://checkout.razorpay.com/v1/checkout.js');
       const store = SK.config.store || {};
@@ -337,7 +348,7 @@ SK.renderPlaceOrderArea = function (containerId, homeFile) {
       el.innerHTML = `<div id="skPayPalArea"></div>`;
       SK.renderPayPalButton('skPayPalArea', homeFile);
     } else {
-      const labels = { cod: 'Place Order — Cash on Delivery', social: 'Send Order via Chat', stripe: 'Continue to Card Payment', razorpay: 'Pay Now' };
+      const labels = { cod: 'Place order — Cash on Delivery', social: 'Send order via email', stripe: 'Continue to card payment', razorpay: 'Place order — UPI / Card' };
       el.innerHTML = `<button type="button" class="skx-place-btn" onclick="SK.placeOrder('${homeFile}', this)">${labels[method] || 'Place Order'}</button>`;
     }
   };

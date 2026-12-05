@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your cart — Bulk Electronics</title>
-  <meta name="description" content="Review your wholesale cart. Quantity tiers are recalculated as you change quantities.">
-  <meta name="theme-color" content="#F1EEE7">
+  <title>Your bag — Bulk Electronics</title>
+  <meta name="description" content="Review your bag, apply a promo code and see shipping and discounts before checkout.">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,8 @@
   <main id="main">
     <section class="page-hero">
       <div class="shell">
-        <p class="eyebrow">Wholesale order</p>
-        <h1 class="page-title" id="cartTitle">Your cart</h1>
+        <p class="eyebrow">Your order</p>
+        <h1 class="page-title" id="cartTitle">Your bag</h1>
         <p class="page-intro" id="cartNote"></p>
       </div>
     </section>
@@ -37,19 +37,35 @@
         </div>
         <aside class="summary-box">
           <h2 id="summaryTitle">Order summary</h2>
+          <div id="shipProgress"></div>
           <div class="summary-row"><span id="itemCountLabel">Items</span><span id="itemCount">0</span></div>
-          <div class="summary-row total"><span id="subtotalLabel">Subtotal</span><span id="cartSubtotal">₹0</span></div>
+          <div id="summaryTotals"></div>
+          <div id="couponBox"></div>
           <p class="summary-note" id="summaryNote"></p>
           <a class="pill pill-dark" href="checkout.html" id="checkoutBtn">Checkout</a>
           <a class="link-line" href="shop.html">Continue shopping</a>
+          <button class="link-line" type="button" id="clearCart">Clear bag</button>
         </aside>
       </div>
 
       <div class="empty-page" id="cartEmpty" hidden>
-        <h2>Your cart is empty</h2>
-        <p>Add some products and their tiered wholesale prices will show up here.</p>
+        <h2>Your bag is empty</h2>
+        <p>Add something you love and it will show up here. Free shipping over ₹2,999.</p>
         <a class="pill pill-dark" href="shop.html">Browse products</a>
       </div>
+
+      <section class="cart-recommend" id="recommendSection" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">One more thing</p>
+            <h2>You might also like.</h2>
+          </div>
+          <div class="section-head-right">
+            <a class="underline-link" href="shop.html">Shop all <span>→</span></a>
+          </div>
+        </div>
+        <div class="product-grid" id="recommendGrid"></div>
+      </section>
     </div>
   </main>
 
@@ -64,26 +80,40 @@
 
       const c = (SK.config.content && SK.config.content.cart) || {};
       const setText = (id, value) => { const el = document.getElementById(id); if (el && value) el.textContent = value; };
-      setText('cartTitle', c.title || 'Your cart');
+      setText('cartTitle', c.title || 'Your bag');
       setText('cartNote', c.note);
       setText('summaryTitle', c.summary || 'Order summary');
-      setText('subtotalLabel', c.subtotal || 'Subtotal');
+      setText('itemCountLabel', 'Items');
       setText('summaryNote', c.note);
       setText('checkoutBtn', c.checkout || 'Checkout');
 
       const list = document.getElementById('cartList');
       const content = document.getElementById('cartContent');
       const empty = document.getElementById('cartEmpty');
+      const couponBox = document.getElementById('couponBox');
+      const summaryTotals = document.getElementById('summaryTotals');
+      const shipProgress = document.getElementById('shipProgress');
+      const recommendSection = document.getElementById('recommendSection');
+      const recommendGrid = document.getElementById('recommendGrid');
+      let couponMessage = null;
 
       function render() {
         const lines = SK.cartLines();
+        const totals = SK.cartTotals();
         content.hidden = lines.length === 0;
         empty.hidden = lines.length > 0;
-        if (!lines.length) return;
+        recommendSection.hidden = lines.length === 0;
+        if (!lines.length) {
+          couponBox.innerHTML = '';
+          summaryTotals.innerHTML = '';
+          shipProgress.innerHTML = '';
+          recommendGrid.innerHTML = '';
+          return;
+        }
 
         list.innerHTML = lines.map(line => {
           const image = line.image
-            ? `<img src="${SK.attr(line.image)}" alt="${SK.attr(line.name)}" loading="lazy">`
+            ? `<img src="${SK.attr(line.image)}" alt="${SK.attr(line.name)}" loading="lazy" onerror="this.style.display='none'">`
             : SK.productPlaceholder(line.name);
           const moq = line.product ? SK.getMoq(line.product) : 1;
           const step = line.product ? SK.getStep(line.product) : 1;
@@ -92,14 +122,14 @@
               <a class="cart-item-img" href="product.html?id=${encodeURIComponent(line.item.id)}">${image}</a>
               <div>
                 <a class="cart-item-name" href="product.html?id=${encodeURIComponent(line.item.id)}">${SK.esc(line.name)}</a>
-                <p class="cart-item-meta">${SK.price(line.unit)} / ${SK.esc(line.unitName)}${moq > 1 ? ` · MOQ ${moq}` : ''}${step > 1 ? ` · step ${step}` : ''}</p>
+                <p class="cart-item-meta">${SK.price(line.unit)} / ${SK.esc(line.unitName)}${line.color ? ` · <span class="cart-item-color">${SK.esc(line.color)}</span>` : ''}${moq > 1 ? ` · MOQ ${moq}` : ''}${step > 1 ? ` · step ${step}` : ''}</p>
                 <div class="cart-item-controls">
                   <div class="qty">
-                    <button type="button" data-dec="${SK.attr(line.item.id)}" aria-label="Decrease quantity">−</button>
+                    <button type="button" data-dec="${SK.attr(line.key)}" aria-label="Decrease quantity">−</button>
                     <span>${line.qty}</span>
-                    <button type="button" data-inc="${SK.attr(line.item.id)}" aria-label="Increase quantity">+</button>
+                    <button type="button" data-inc="${SK.attr(line.key)}" aria-label="Increase quantity">+</button>
                   </div>
-                  <button class="cart-remove" type="button" data-remove="${SK.attr(line.item.id)}">${SK.esc(c.remove || 'Remove')}</button>
+                  <button class="cart-remove" type="button" data-remove="${SK.attr(line.key)}">${SK.esc(c.remove || 'Remove')}</button>
                 </div>
               </div>
               <div class="cart-item-total">${SK.price(line.total)}</div>
@@ -107,12 +137,74 @@
         }).join('');
 
         document.getElementById('itemCount').textContent = SK.cartCount();
-        document.getElementById('cartSubtotal').textContent = SK.price(SK.cartTotal());
+        shipProgress.innerHTML = SK.renderFreeShip(totals);
+        summaryTotals.innerHTML = `
+          <div class="totals-list">
+            <div class="totals-row"><span>${SK.esc(c.subtotal || 'Subtotal')}</span><strong>${SK.price(totals.subtotal)}</strong></div>
+            ${totals.discount ? `<div class="totals-row is-discount"><span>${SK.esc(c.discount || 'Discount')}${totals.coupon ? ` · ${SK.esc(totals.coupon.code)}` : ''}</span><strong>−${SK.price(totals.discount)}</strong></div>` : ''}
+            <div class="totals-row${totals.shipping ? '' : ' is-free'}"><span>${SK.esc(c.shipping || 'Shipping')}</span><strong>${totals.shipping ? SK.price(totals.shipping) : SK.esc(c.free || 'Free')}</strong></div>
+            <div class="totals-row is-total"><span>${SK.esc(c.total || 'Total')}</span><strong>${SK.price(totals.total)}</strong></div>
+          </div>`;
+
+        const info = totals.coupon;
+        if (info && (!info.min || totals.subtotal >= info.min)) {
+          couponBox.innerHTML = `
+            <div class="coupon-box">
+              <span class="coupon-label">${SK.esc(c.coupon || 'Promo code')}</span>
+              <div class="coupon-applied">
+                <strong>${SK.ICONS.check}${SK.esc(info.code)} · ${SK.esc(info.label)}</strong>
+                <button type="button" data-coupon-remove>${SK.esc(c.couponRemove || 'Remove')}</button>
+              </div>
+              ${couponMessage ? `<p class="coupon-msg ${couponMessage.cls}">${SK.esc(couponMessage.text)}</p>` : ''}
+            </div>`;
+        } else {
+          couponBox.innerHTML = `
+            <div class="coupon-box">
+              <label class="coupon-label" for="couponInput">${SK.esc(c.coupon || 'Promo code')}</label>
+              <form class="coupon-form" id="couponForm">
+                <input id="couponInput" type="text" placeholder="${SK.attr(c.couponPlaceholder || 'Enter code')}" autocomplete="off" aria-label="Promo code">
+                <button type="submit">${SK.esc(c.couponApply || 'Apply')}</button>
+              </form>
+              ${couponMessage ? `<p class="coupon-msg ${couponMessage.cls}">${SK.esc(couponMessage.text)}</p>` : `<p class="coupon-msg">Try WELCOME10 or FREESHIP.</p>`}
+            </div>`;
+        }
+
+        const inCart = new Set(lines.map(line => String(line.item.id)));
+        const picks = SK.products.filter(p => !inCart.has(String(p.id)))
+          .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (Number(b.rating) || 0) - (Number(a.rating) || 0))
+          .slice(0, 4);
+        recommendSection.hidden = !picks.length;
+        recommendGrid.innerHTML = picks.map(p => SK.renderProductCard(p)).join('');
+        SK.observeReveal();
       }
 
+      couponBox.addEventListener('submit', event => {
+        if (!event.target.matches('#couponForm')) return;
+        event.preventDefault();
+        const input = document.getElementById('couponInput');
+        const result = SK.applyCoupon(input ? input.value : '');
+        couponMessage = { text: result.message, cls: result.ok ? 'is-success' : 'is-error' };
+        render();
+      });
+
+      couponBox.addEventListener('click', event => {
+        if (event.target.closest('[data-coupon-remove]')) {
+          SK.clearCoupon();
+          couponMessage = { text: 'Promo removed.', cls: '' };
+          render();
+        }
+      });
+
+      document.getElementById('clearCart').addEventListener('click', () => {
+        if (!SK.cartLines().length) return;
+        SK.clearCart();
+        couponMessage = null;
+        render();
+      });
+
       document.addEventListener('sk:cart', render);
+      document.addEventListener('sk:coupon', () => { couponMessage = null; render(); });
       render();
-      SK.observeReveal();
       SK.reveal();
     })();
   </script>

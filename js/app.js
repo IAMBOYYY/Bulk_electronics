@@ -185,6 +185,75 @@ SK.DEFAULTS = {
   }
 };
 
+/* Consumer-storefront defaults layered over the legacy block above. */
+Object.assign(SK.DEFAULTS.store, {
+  tagline: 'Big tech. Small prices.'
+});
+Object.assign(SK.DEFAULTS.design, {
+  primaryColor: '#111111', accentColor: '#FF4D1C', onAccentColor: '#111111',
+  bgColor: '#FFFFFF', surfaceColor: '#F5F5F5', lineColor: '#E6E6E6',
+  textColor: '#111111', mutedColor: '#6B6B6B', successColor: '#0A7B47', dangerColor: '#D30005'
+});
+Object.assign(SK.DEFAULTS.utilityBar, {
+  enabled: true,
+  message: 'Free shipping over ₹2,999 · 30-day returns · 1-year warranty',
+  links: [
+    { label: 'Track order', url: 'track.html' },
+    { label: 'Help', url: 'faq.html' },
+    { label: 'Wishlist', url: 'wishlist.html' }
+  ]
+});
+SK.DEFAULTS.ticker = {
+  enabled: true,
+  items: ['Free shipping over ₹2,999', '30-day easy returns', '1-year warranty on every device', 'New drops every Friday', 'Pay on delivery or UPI']
+};
+SK.DEFAULTS.home = {
+  featuredCount: 8,
+  sections: { featured: true, editorial: true, categories: true, deals: true, benefits: true, bestsellers: true, brands: true, reviews: true, priceList: true }
+};
+SK.DEFAULTS.bulk = { defaultStep: 1, showFromPrice: false, showTierTable: true, showMoqTag: false };
+SK.DEFAULTS.commerce = { freeShippingThreshold: 2999, shippingFee: 99, codFee: 0 };
+SK.DEFAULTS.coupons = {
+  WELCOME10: { type: 'percent', value: 10, label: '10% off your first order' },
+  BULK500: { type: 'fixed', value: 500, label: '₹500 off orders over ₹4,999', min: 4999 },
+  FREESHIP: { type: 'shipping', value: 0, label: 'Free shipping on this order' }
+};
+SK.DEFAULTS.categoryImages = {};
+SK.DEFAULTS.brands = ['ANKER', 'boAt', 'NOISE', 'realme', 'MI', 'SAMSUNG', 'SONY', 'JBL'];
+Object.assign(SK.DEFAULTS.contact, {
+  primaryChannel: 'email',
+  checkoutChannels: ['email'],
+  orderMessage: "Hi! I'd like to place an order from Bulk Electronics.",
+  floatingChannel: 'email'
+});
+Object.assign(SK.DEFAULTS.checkout, {
+  deliveryNote: 'Demo checkout — no live payment is captured. We will confirm stock, payment and delivery with you after you place the order.',
+  thankYouMessage: 'Your order is in. We will confirm stock and delivery with you shortly.',
+  requireEmail: true,
+  defaultCountry: 'India'
+});
+SK.DEFAULTS.payments = {
+  methods: { cod: true, social: true, stripe: false, paypal: false, razorpay: true },
+  order: ['cod', 'razorpay', 'social', 'stripe', 'paypal'],
+  stripe: { publishableKey: '', note: '' },
+  paypal: { clientId: '', currency: 'INR' },
+  razorpay: { keyId: '' }
+};
+SK.DEFAULTS.features = { search: true, categories: true, cart: true, wishlist: true, coupons: true, relatedProducts: true, productSpecs: true, stockBadge: true, floatingContact: true, recentlyViewed: true };
+Object.assign(SK.DEFAULTS.footer, {
+  tagline: 'Big tech. Small prices. Audio, power, smart home and desk gear for everyday life.'
+});
+SK.DEFAULTS.about = {
+  story: 'Bulk Electronics is a direct-to-you tech store. We work with makers and skip the layers in between so better audio, power and smart-home gear costs less. Every product is checked before it ships and backed by a one-year warranty.',
+  mission: 'Honest pricing, fast dispatch and a real person to talk to when something goes wrong.'
+};
+Object.assign(SK.DEFAULTS.business, {
+  legalName: 'Bulk Electronics', address: 'Bengaluru, India',
+  supportEmail: 'hello@bulkelectronics.in',
+  returnsWindowDays: '30',
+  shippingNote: 'Free shipping over ₹2,999. Orders placed before 4pm ship the same day.'
+});
+
 SK.config = {};
 SK.products = [];
 SK._productsLoaded = false;
@@ -252,12 +321,12 @@ SK.loadConfig = async function () {
 SK.applyDesign = function () {
   const d = SK.config.design || {};
   const root = document.documentElement;
-  const ink = d.textColor || d.primaryColor || '#17181A';
+  const ink = d.textColor || d.primaryColor || '#111111';
   const paper = d.bgColor || '#FFFFFF';
-  const surface = d.surfaceColor || d.cardColor || '#F1EEE7';
-  const line = d.lineColor || '#E3DFD6';
-  const muted = d.mutedColor || '#5F636A';
-  const accent = d.accentColor || '#E4572E';
+  const surface = d.surfaceColor || d.cardColor || '#F5F5F5';
+  const line = d.lineColor || '#E6E6E6';
+  const muted = d.mutedColor || '#6B6B6B';
+  const accent = d.accentColor || '#FF4D1C';
   const onAccent = d.onAccentColor || ink;
   const display = d.displayFont || d.headingFont || 'Bebas Neue';
   const body = d.bodyFont || 'Inter';
@@ -266,6 +335,7 @@ SK.applyDesign = function () {
   const vars = {
     '--ink': ink, '--paper': paper, '--surface': surface, '--line': line,
     '--muted': muted, '--accent': accent, '--on-accent': onAccent,
+    '--success': d.successColor || '#0A7B47', '--accent-soft': '#FFF0EB',
     '--charcoal': '#2A2B2E', '--display': `'${display}', 'Arial Narrow', Impact, sans-serif`,
     '--sans': `'${body}', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`,
     '--radius': '0px', '--radius-sm': '4px', '--radius-md': '8px', '--radius-pill': '999px',
@@ -452,10 +522,17 @@ SK.lineTotal = function (p, qty) {
 /* ── Cart ─────────────────────────────────────────────────── */
 SK.CART_KEY = 'sk_cart';
 
+SK.lineKey = function (item) {
+  if (!item) return '';
+  return String(item.key || (item.id + (item.color ? '::' + item.color : '')));
+};
+
 SK.getCart = function () {
   try {
     const raw = JSON.parse(localStorage.getItem(SK.CART_KEY) || '[]');
-    return Array.isArray(raw) ? raw.filter(i => i && i.id != null) : [];
+    return Array.isArray(raw)
+      ? raw.filter(i => i && i.id != null).map(i => ({ ...i, key: SK.lineKey(i) }))
+      : [];
   } catch { return []; }
 };
 
@@ -466,33 +543,38 @@ SK.saveCart = function (cart) {
   document.dispatchEvent(new CustomEvent('sk:cart'));
 };
 
-SK.addToCart = function (product, qty) {
+SK.addToCart = function (product, qty, color) {
   if (!product) return;
   const amount = SK.snapQty(product, qty == null ? SK.getMoq(product) : qty);
+  const colors = Array.isArray(product.colors) ? product.colors.filter(c => c && c.name) : [];
+  const chosen = color || (colors[0] && colors[0].name) || '';
+  const key = String(product.id) + (chosen ? '::' + chosen : '');
   const cart = SK.getCart();
-  const existing = cart.find(x => String(x.id) === String(product.id));
+  const existing = cart.find(x => x.key === key);
   if (existing) existing.qty = SK.snapQty(product, Number(existing.qty || 0) + amount);
   else {
     cart.push({
       id: product.id,
+      key,
       name: product.name,
       price: SK.minPrice(product),
       image: SK.getProductImages(product)[0] || '',
       unit: product.unit || 'pc',
-      qty: amount
+      qty: amount,
+      color: chosen
     });
   }
   SK.saveCart(cart);
-  SK.toast(`${product.name} ×${amount} added`, 'success');
+  SK.toast(`${product.name}${chosen ? ' · ' + chosen : ''} ×${amount} added`, 'success');
 };
 
-SK.removeFromCart = function (id) {
-  SK.saveCart(SK.getCart().filter(x => String(x.id) !== String(id)));
+SK.removeFromCart = function (key) {
+  SK.saveCart(SK.getCart().filter(x => x.key !== String(key) && String(x.id) !== String(key)));
 };
 
-SK.changeQty = function (id, direction) {
+SK.changeQty = function (key, direction) {
   const cart = SK.getCart();
-  const item = cart.find(x => String(x.id) === String(id));
+  const item = cart.find(x => x.key === String(key) || String(x.id) === String(key));
   if (!item) return;
   const product = SK.getProductById(item.id);
   const step = product ? SK.getStep(product) : 1;
@@ -516,6 +598,8 @@ SK.cartLines = function () {
     const unit = product ? SK.unitPrice(product, qty) : Number(item.price) || 0;
     return {
       item, product, qty, unit,
+      key: SK.lineKey(item),
+      color: item.color || '',
       name: (product && product.name) || item.name || 'Item',
       image: (product && SK.getProductImages(product)[0]) || item.image || '',
       unitName: (product && product.unit) || item.unit || 'pc',
@@ -542,6 +626,8 @@ SK.sanitizeCart = function () {
     const product = SK.getProductById(item.id);
     after.push({
       ...item,
+      key: SK.lineKey(item),
+      color: item.color || '',
       name: product.name,
       price: SK.minPrice(product),
       image: SK.getProductImages(product)[0] || item.image || '',
@@ -555,7 +641,147 @@ SK.sanitizeCart = function () {
 
 SK._updateCartBadge = function () {
   const count = SK.cartCount();
-  document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = count; });
+  document.querySelectorAll('[data-cart-count]').forEach(el => {
+    el.textContent = count;
+    if (el.classList.contains('bag-count')) el.hidden = count === 0;
+  });
+};
+
+/* ── Wishlist ─────────────────────────────────────────────── */
+SK.WISH_KEY = 'sk_wishlist';
+
+SK.getWishlist = function () {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SK.WISH_KEY) || '[]');
+    return Array.isArray(raw) ? raw.map(String) : [];
+  } catch { return []; }
+};
+
+SK.isWishlisted = function (id) {
+  return SK.getWishlist().includes(String(id));
+};
+
+SK.toggleWishlist = function (id) {
+  const key = String(id);
+  const list = SK.getWishlist();
+  const exists = list.includes(key);
+  const next = exists ? list.filter(x => x !== key) : [key, ...list];
+  try { localStorage.setItem(SK.WISH_KEY, JSON.stringify(next)); } catch (e) { /* ignore */ }
+  SK.updateWishlistBadge();
+  document.dispatchEvent(new CustomEvent('sk:wishlist'));
+  return !exists;
+};
+
+SK.updateWishlistBadge = function () {
+  const count = SK.getWishlist().length;
+  document.querySelectorAll('[data-wish-count]').forEach(el => {
+    el.textContent = count;
+    el.hidden = count === 0;
+  });
+  document.querySelectorAll('[data-wish]').forEach(btn => {
+    const on = SK.isWishlisted(btn.dataset.wish);
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Remove from wishlist' : 'Save to wishlist');
+  });
+};
+
+/* ── Coupons & order totals ───────────────────────────────── */
+SK.COUPON_KEY = 'sk_coupon';
+
+SK.getCouponCode = function () {
+  try { return String(localStorage.getItem(SK.COUPON_KEY) || '').toUpperCase(); } catch { return ''; }
+};
+
+SK.couponInfo = function () {
+  const code = SK.getCouponCode();
+  if (!code) return null;
+  const list = SK.config.coupons || {};
+  const c = list[code];
+  if (!c) return null;
+  return { code, type: c.type, value: Number(c.value) || 0, label: c.label || code, min: Number(c.min) || 0 };
+};
+
+SK.applyCoupon = function (code) {
+  const normalized = String(code || '').trim().toUpperCase();
+  const list = SK.config.coupons || {};
+  if (!normalized || !list[normalized]) {
+    return { ok: false, message: SK.text('content.cart.couponInvalid', 'That code isn’t valid.') };
+  }
+  const c = list[normalized];
+  const min = Number(c.min) || 0;
+  const subtotal = SK.cartTotal();
+  if (min && subtotal < min) {
+    return { ok: false, message: 'Add ' + SK.price(min - subtotal) + ' more to use this code.' };
+  }
+  try { localStorage.setItem(SK.COUPON_KEY, normalized); } catch (e) { /* ignore */ }
+  document.dispatchEvent(new CustomEvent('sk:coupon'));
+  return { ok: true, code: normalized, label: c.label || normalized, message: SK.text('content.cart.couponApplied', 'Promo applied.') };
+};
+
+SK.clearCoupon = function () {
+  try { localStorage.removeItem(SK.COUPON_KEY); } catch (e) { /* ignore */ }
+  document.dispatchEvent(new CustomEvent('sk:coupon'));
+};
+
+SK.cartTotals = function () {
+  const subtotal = SK.cartTotal();
+  const commerce = SK.config.commerce || {};
+  const threshold = Number(commerce.freeShippingThreshold) || 0;
+  const fee = Number(commerce.shippingFee) || 0;
+  const info = SK.couponInfo();
+  let discount = 0;
+  let couponFreeShip = false;
+
+  if (info && (!info.min || subtotal >= info.min)) {
+    if (info.type === 'percent') discount = Math.round(subtotal * info.value / 100);
+    else if (info.type === 'fixed') discount = Math.min(subtotal, info.value);
+    else if (info.type === 'shipping') couponFreeShip = true;
+  }
+
+  const afterDiscount = Math.max(0, subtotal - discount);
+  const reachedFreeShip = threshold <= 0 || afterDiscount >= threshold;
+  const shipping = subtotal > 0 && !reachedFreeShip && !couponFreeShip ? fee : 0;
+
+  return {
+    subtotal,
+    discount,
+    shipping,
+    total: afterDiscount + shipping,
+    coupon: info,
+    threshold,
+    fee,
+    freeShip: reachedFreeShip || couponFreeShip,
+    remaining: threshold > 0 ? Math.max(0, threshold - afterDiscount) : 0,
+    progress: threshold > 0 ? Math.min(100, Math.round((afterDiscount / threshold) * 100)) : 100
+  };
+};
+
+SK.renderFreeShip = function (totals) {
+  const t = totals || SK.cartTotals();
+  if (!t.threshold) return '';
+  const msg = t.freeShip
+    ? SK.text('content.cart.freeShipDone', 'Free shipping unlocked.')
+    : String(SK.text('content.cart.freeShipLeft', 'You’re {amount} away from free shipping.')).replace('{amount}', SK.price(t.remaining));
+  return `
+    <div class="ship-progress${t.freeShip ? ' is-done' : ''}">
+      <p>${t.freeShip ? SK.ICONS.check : SK.ICONS.truck}${SK.esc(msg)}</p>
+      <span class="ship-bar"><i style="width:${t.progress}%"></i></span>
+    </div>`;
+};
+
+/* ── Saved orders (local fallback / tracking) ─────────────── */
+SK.getSavedOrders = function () {
+  try {
+    const raw = JSON.parse(localStorage.getItem('sk_pending_orders') || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch { return []; }
+};
+
+SK.getOrderById = function (id) {
+  if (!id) return null;
+  const orders = SK.getSavedOrders();
+  return orders.find(o => String(o.id) === String(id)) || null;
 };
 
 /* ── Contact & order message ──────────────────────────────── */
@@ -640,10 +866,15 @@ SK.buildOrderMessage = function (method) {
     paypal: 'PayPal', razorpay: 'Razorpay'
   };
   const lines = SK.cartLines().map(line =>
-    `• ${line.name} ×${line.qty} — ${SK.price(line.unit)} each = ${SK.price(line.total)}`
+    `• ${line.name}${line.color ? ' (' + line.color + ')' : ''} ×${line.qty} — ${SK.price(line.unit)} each = ${SK.price(line.total)}`
   ).join('\n');
+  const t = SK.cartTotals();
+  const summary = [`Subtotal: ${SK.price(t.subtotal)}`];
+  if (t.discount) summary.push(`Discount (${t.coupon ? t.coupon.code : 'promo'}): −${SK.price(t.discount)}`);
+  summary.push(`Shipping: ${t.shipping ? SK.price(t.shipping) : 'Free'}`);
+  summary.push(`Total: ${SK.price(t.total)}`);
   const payment = method ? `\n*Payment: ${labels[method] || method}*` : '';
-  return `${base}\n\n*Order #${SK._getOrderId()}*\n${lines}\n\n*Total: ${SK.price(SK.cartTotal())}*${payment}`;
+  return `${base}\n\n*Order #${SK._getOrderId()}*\n${lines}\n\n${summary.join('\n')}${payment}`;
 };
 
 SK._getOrderId = function () {
@@ -729,12 +960,17 @@ SK.heroImages = async function () {
   return out;
 };
 
-SK.categoryImage = function (name) {
-  return SK.firstExisting(`assets/categories/${SK.slug(name)}`);
+SK.categoryImage = async function (name) {
+  const map = SK.config.categoryImages || {};
+  const key = SK.slug(name);
+  if (map[key]) return map[key];
+  if (map[name]) return map[name];
+  return SK.firstExisting(`assets/categories/${key}`);
 };
 
-SK.editorialImage = function () {
-  return SK.firstExisting('assets/editorial/main');
+SK.editorialImage = async function () {
+  const map = SK.config.categoryImages || {};
+  return SK.firstExisting('assets/editorial/main') || map.computing || map.audio || null;
 };
 
 /* ── Renderers ────────────────────────────────────────────── */
@@ -749,34 +985,56 @@ SK.renderProductCard = function (p, opts) {
   const href = SK.productUrl(p);
   const stock = p.stock || 'in_stock';
   const soldOut = stock === 'out_of_stock';
+  const low = stock === 'limited';
   const moq = SK.getMoq(p);
   const step = SK.getStep(p);
   const unit = p.unit || 'pc';
-  const from = SK.minPrice(p);
+  const price = SK.minPrice(p);
   const oldPrice = Number(p.oldPrice);
   const showFrom = !(SK.config.bulk && SK.config.bulk.showFromPrice === false);
   const showMoq = !(SK.config.bulk && SK.config.bulk.showMoqTag === false);
   const addLabel = SK.text('content.product.addToCart', 'Add to cart');
+  const rating = Number(p.rating) || 0;
+  const reviews = Number(p.reviewCount) || 0;
+  const colors = Array.isArray(p.colors) ? p.colors.filter(c => c && c.hex) : [];
+  const saved = SK.isWishlisted(p.id);
+  const onSale = Number.isFinite(oldPrice) && oldPrice > price;
 
   const media = images.length
-    ? `<img src="${SK.attr(images[0])}" alt="${SK.attr(p.name || 'Product')}" loading="lazy" decoding="async">`
+    ? `<img src="${SK.attr(images[0])}" alt="${SK.attr(p.name || 'Product')}" loading="lazy" decoding="async" onerror="this.style.display='none'">`
     : SK.productPlaceholder();
+
+  const swatches = colors.length
+    ? `<span class="product-swatches" aria-label="Available colours">${colors.slice(0, 4).map(c =>
+        `<span class="swatch" style="--swatch:${SK.attr(c.hex)}" title="${SK.attr(c.name)}"></span>`).join('')}</span>`
+    : '';
+
+  const ratingLine = rating
+    ? `<p class="product-rating">${SK.renderStars(rating, 12)}<span>${rating.toFixed(1)}${reviews ? ` (${reviews})` : ''}</span></p>`
+    : '';
 
   return `
     <article class="product" data-reveal${o.delay ? ` style="--reveal-delay:${o.delay}ms"` : ''}>
       <div class="product-media">
         <a href="${SK.attr(href)}" aria-label="${SK.attr(p.name || 'Product')}">${media}</a>
         ${p.badge ? `<span class="badge">${SK.esc(p.badge)}</span>` : ''}
+        ${onSale ? `<span class="save-tag">−${Math.round((1 - price / oldPrice) * 100)}%</span>` : ''}
+        <button class="product-wish${saved ? ' is-active' : ''}" type="button" data-wish="${SK.attr(p.id)}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${saved ? 'Remove from wishlist' : 'Save to wishlist'}">${SK.ICONS.heart}</button>
         ${soldOut ? `<span class="oos">Out of stock</span>` : ''}
+        ${low ? `<span class="stock-tag">Low stock</span>` : ''}
       </div>
       <div class="product-info">
         <div class="product-top">
           <h3><a href="${SK.attr(href)}">${SK.esc(p.name || 'Product')}</a></h3>
-          <span class="price${Number.isFinite(oldPrice) && oldPrice > from ? ' sale' : ''}">
-            ${showFrom ? '<span class="visually-hidden">From </span>' : ''}${SK.price(from)}${Number.isFinite(oldPrice) && oldPrice > from ? ` <s>${SK.price(oldPrice)}</s>` : ''}
+          <span class="price${onSale ? ' sale' : ''}">
+            ${showFrom ? '<span class="visually-hidden">From </span>' : ''}${SK.price(price)}${onSale ? ` <s>${SK.price(oldPrice)}</s>` : ''}
           </span>
         </div>
-        ${p.category ? `<p class="product-meta">${SK.esc(p.category)}</p>` : ''}
+        <div class="product-sub">
+          ${p.category ? `<span class="product-meta">${SK.esc(p.category)}</span>` : '<span></span>'}
+          ${swatches}
+        </div>
+        ${ratingLine}
         ${showMoq && moq > 1 ? `<p class="product-moq">MOQ ${moq} ${SK.esc(unit)}${step > 1 ? ` · step ${step}` : ''}</p>` : ''}
         <button class="quick-add" type="button" data-quick-add="${SK.attr(p.id)}"${soldOut ? ' disabled' : ''} aria-label="${SK.attr(addLabel + ': ' + (p.name || ''))}">
           ${soldOut ? 'Sold out' : SK.esc(addLabel)}<span aria-hidden="true">+</span>
@@ -813,8 +1071,11 @@ SK.navItems = function () {
   return [
     { key: 'home', label: labels.home || 'Home', href: 'index.html' },
     { key: 'shop', label: labels.shop || 'Shop', href: 'shop.html' },
-    { key: 'about', label: labels.about || 'About', href: 'about.html' },
-    { key: 'contact', label: labels.contact || 'Contact', href: 'contact.html' }
+    { key: 'audio', label: labels.audio || 'Audio', href: 'shop.html?category=audio' },
+    { key: 'power', label: labels.power || 'Power', href: 'shop.html?category=power' },
+    { key: 'smart-home', label: labels.smartHome || 'Smart Home', href: 'shop.html?category=smart-home' },
+    { key: 'deals', label: labels.deals || 'Deals', href: 'shop.html?deals=1' },
+    { key: 'about', label: labels.about || 'About', href: 'about.html' }
   ];
 };
 
@@ -859,8 +1120,11 @@ SK.renderHeader = function (activePage) {
     ? `<form class="search-pill" action="shop.html" method="get" role="search">
          ${SK.ICONS.search}
          <label class="visually-hidden" for="navSearch">Search products</label>
-         <input id="navSearch" name="q" type="search" placeholder="Search" autocomplete="off">
+         <input id="navSearch" name="q" type="search" placeholder="Search products" autocomplete="off">
        </form>` : '';
+  const wishlist = SK.config.features && SK.config.features.wishlist !== false
+    ? `<a class="icon-btn wish-btn" href="wishlist.html" aria-label="Wishlist">${SK.ICONS.heart}<span class="wish-count" data-wish-count>0</span></a>`
+    : '';
 
   el.className = 'site-header';
   el.innerHTML = `
@@ -875,12 +1139,14 @@ SK.renderHeader = function (activePage) {
       </nav>
       <div class="header-actions">
         ${search}
+        ${wishlist}
         <button class="bag-btn" type="button" data-cart-open aria-label="Open cart">
           ${SK.ICONS.bag}<span class="bag-count" data-cart-count>0</span>
         </button>
       </div>
     </div>`;
   SK._updateCartBadge();
+  SK.updateWishlistBadge();
 };
 
 SK.renderFooter = function () {
@@ -916,18 +1182,21 @@ SK.renderFooter = function () {
         <div class="footer-col">
           <h4>Shop</h4>
           ${cats}
+          <a href="shop.html?deals=1">Deals</a>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="track.html">Track order</a>
+          <a href="faq.html">FAQ</a>
+          <a href="shipping-returns.html">Shipping &amp; returns</a>
+          <a href="wishlist.html">Wishlist</a>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
           <a href="about.html">${SK.esc(SK.text('content.nav.about', 'About'))}</a>
           <a href="contact.html">${SK.esc(SK.text('content.nav.contact', 'Contact'))}</a>
-          <a href="shop.html">${SK.esc(SK.text('content.nav.shop', 'Shop'))}</a>
-        </div>
-        <div class="footer-col">
-          <h4>Help</h4>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
-          <a href="cart.html">${SK.esc(SK.text('content.cart.title', 'Your cart'))}</a>
         </div>
         <div class="footer-col">
           <h4>Contact</h4>
@@ -936,6 +1205,7 @@ SK.renderFooter = function () {
       </div>
       <div class="footer-bottom">
         <span>© ${new Date().getFullYear()} ${SK.esc(store.name || 'Store')}</span>
+        <span class="footer-pay">COD · UPI · Cards</span>
         <div class="footer-legal">
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
@@ -965,25 +1235,26 @@ SK.renderCartDrawer = function () {
   }
 
   const lines = SK.cartLines();
+  const totals = SK.cartTotals();
   const items = lines.map(line => {
     const image = line.image
-      ? `<img src="${SK.attr(line.image)}" alt="${SK.attr(line.name)}" loading="lazy">`
+      ? `<img src="${SK.attr(line.image)}" alt="${SK.attr(line.name)}" loading="lazy" onerror="this.style.display='none'">`
       : SK.productPlaceholder(line.name);
     return `
       <div class="cart-line">
         <a class="cart-line-img" href="product.html?id=${encodeURIComponent(line.item.id)}">${image}</a>
         <div class="cart-line-info">
           <a class="cart-line-name" href="product.html?id=${encodeURIComponent(line.item.id)}">${SK.esc(line.name)}</a>
-          <span class="cart-line-meta">${SK.price(line.unit)} / ${SK.esc(line.unitName)}${line.product && SK.getMoq(line.product) > 1 ? ` · MOQ ${SK.getMoq(line.product)}` : ''}</span>
+          <span class="cart-line-meta">${SK.price(line.unit)} / ${SK.esc(line.unitName)}${line.color ? ` · ${SK.esc(line.color)}` : ''}${line.product && SK.getMoq(line.product) > 1 ? ` · MOQ ${SK.getMoq(line.product)}` : ''}</span>
           <div class="cart-line-bottom">
             <div class="qty">
-              <button type="button" data-dec="${SK.attr(line.item.id)}" aria-label="Decrease quantity">−</button>
+              <button type="button" data-dec="${SK.attr(line.key)}" aria-label="Decrease quantity">−</button>
               <span>${line.qty}</span>
-              <button type="button" data-inc="${SK.attr(line.item.id)}" aria-label="Increase quantity">+</button>
+              <button type="button" data-inc="${SK.attr(line.key)}" aria-label="Increase quantity">+</button>
             </div>
             <span class="cart-line-price">${SK.price(line.total)}</span>
           </div>
-          <button class="cart-remove" type="button" data-remove="${SK.attr(line.item.id)}">${SK.esc(SK.text('content.cart.remove', 'Remove'))}</button>
+          <button class="cart-remove" type="button" data-remove="${SK.attr(line.key)}">${SK.esc(SK.text('content.cart.remove', 'Remove'))}</button>
         </div>
       </div>`;
   }).join('');
@@ -1002,10 +1273,16 @@ SK.renderCartDrawer = function () {
       </div>
     </div>
     <div class="cart-footer">
-      <div class="cart-subtotal"><span>${SK.esc(SK.text('content.cart.subtotal', 'Subtotal'))}</span><strong>${SK.price(SK.cartTotal())}</strong></div>
-      <p class="cart-note">${SK.esc(SK.text('content.cart.note', 'Tier prices are recalculated from the quantity in your cart.'))}</p>
+      ${SK.renderFreeShip(totals)}
+      <div class="cart-totals">
+        <div class="cart-subtotal"><span>${SK.esc(SK.text('content.cart.subtotal', 'Subtotal'))}</span><strong>${SK.price(totals.subtotal)}</strong></div>
+        ${totals.discount ? `<div class="cart-subtotal is-discount"><span>${SK.esc(SK.text('content.cart.discount', 'Discount'))}${totals.coupon ? ` · ${SK.esc(totals.coupon.code)}` : ''}</span><strong>−${SK.price(totals.discount)}</strong></div>` : ''}
+        <div class="cart-subtotal"><span>${SK.esc(SK.text('content.cart.shipping', 'Shipping'))}</span><strong>${totals.shipping ? SK.price(totals.shipping) : SK.esc(SK.text('content.cart.free', 'Free'))}</strong></div>
+        <div class="cart-subtotal cart-grand"><span>${SK.esc(SK.text('content.cart.total', 'Total'))}</span><strong>${SK.price(totals.total)}</strong></div>
+      </div>
+      <p class="cart-note">${SK.esc(SK.text('content.cart.note', 'Taxes included. Shipping calculated at checkout.'))}</p>
       <a class="cart-checkout" href="checkout.html" data-cart-checkout${lines.length ? '' : ' aria-disabled="true" tabindex="-1"'}>${SK.esc(SK.text('content.cart.checkout', 'Checkout'))}</a>
-      <a class="cart-view" href="cart.html">${SK.esc(SK.text('content.cart.title', 'Your cart'))}</a>
+      <a class="cart-view" href="cart.html">${SK.esc(SK.text('content.cart.title', 'Your bag'))}</a>
     </div>`;
   SK._updateCartBadge();
 };
@@ -1078,7 +1355,7 @@ SK.renderHeroSlider = async function (target) {
   const pad = n => String(n).padStart(2, '0');
   const slideHTML = data.map((s, i) => {
     const media = s.image
-      ? `<img class="hero-img" src="${SK.attr(s.image)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+      ? `<img class="hero-img" src="${SK.attr(s.image)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.style.display='none'">`
       : '';
     return `
       <article class="hero-slide${s.image ? '' : ' no-photo'}${i === 0 ? ' is-active' : ''}" data-hero-slide aria-roledescription="slide" aria-label="${i + 1} of ${total}"${i === 0 ? '' : ' aria-hidden="true"'}>
@@ -1304,6 +1581,13 @@ SK._bindShell = function () {
       SK.closeCart();
       return;
     }
+    const wish = target.closest('[data-wish]');
+    if (wish) {
+      event.preventDefault();
+      const added = SK.toggleWishlist(wish.dataset.wish);
+      SK.toast(added ? 'Saved to wishlist' : 'Removed from wishlist', 'success');
+      return;
+    }
     const quick = target.closest('[data-quick-add]');
     if (quick) {
       event.preventDefault();
@@ -1350,6 +1634,7 @@ SK.renderShell = function (activePage) {
   SK.renderFloatingContact();
   SK._bindShell();
   SK._syncNavState();
+  SK.updateWishlistBadge();
   SK.observeReveal();
 };
 

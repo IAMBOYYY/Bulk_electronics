@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Bulk Electronics mark">
-  <rect width="64" height="64" rx="14" fill="#17181A"/>
-  <rect x="14" y="37" width="8" height="13" rx="2" fill="#E4572E"/>
-  <rect x="28" y="28" width="8" height="22" rx="2" fill="#E4572E"/>
-  <rect x="42" y="18" width="8" height="32" rx="2" fill="#E4572E"/>
+  <rect width="64" height="64" rx="14" fill="#111111"/>
+  <rect x="14" y="37" width="8" height="13" rx="2" fill="#FF4D1C"/>
+  <rect x="28" y="28" width="8" height="22" rx="2" fill="#FF4D1C"/>
+  <rect x="42" y="18" width="8" height="32" rx="2" fill="#FF4D1C"/>
   <path d="M34 12 25 27h6l-2 9 10-16h-6z" fill="#FFFFFF"/>
 </svg>

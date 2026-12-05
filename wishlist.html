@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="sk-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist — Bulk Electronics</title>
+  <meta name="description" content="Your saved Bulk Electronics products, ready when you are.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="assets/brand/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/store.css">
+  <style>html.sk-loading body { opacity: 0; }</style>
+  <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
+</head>
+<body class="store-stride">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="utilityBar"></div>
+  <header id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <p class="eyebrow">Wishlist</p>
+        <h1 class="page-title">Saved for later.</h1>
+        <p class="page-intro">Keep an eye on the things you love. Prices and stock update automatically.</p>
+      </div>
+    </section>
+
+    <div class="shell">
+      <div class="wishlist-toolbar">
+        <p id="wishCount">0 saved products</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="pill pill-outline-dark" type="button" id="wishClear" hidden>Clear all</button>
+          <a class="pill pill-dark" href="shop.html">Shop all</a>
+        </div>
+      </div>
+      <div class="product-grid" id="wishGrid"></div>
+      <div id="wishEmpty"></div>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      await SK.init();
+      await SK.loadProducts();
+      SK.renderShell('wishlist');
+
+      const grid = document.getElementById('wishGrid');
+      const empty = document.getElementById('wishEmpty');
+      const count = document.getElementById('wishCount');
+      const clear = document.getElementById('wishClear');
+
+      function render() {
+        const products = SK.getWishlist().map(SK.getProductById).filter(Boolean);
+        grid.innerHTML = products.map(p => SK.renderProductCard(p)).join('');
+        empty.innerHTML = products.length ? '' : SK.emptyState(
+          'Nothing saved yet',
+          'Tap the heart on any product to keep it here for later.',
+          'Browse products',
+          'shop.html'
+        );
+        count.textContent = products.length + (products.length === 1 ? ' saved product' : ' saved products');
+        clear.hidden = products.length === 0;
+        SK.updateWishlistBadge();
+        SK.observeReveal();
+        SK.reveal();
+      }
+
+      clear.addEventListener('click', () => {
+        try { localStorage.removeItem(SK.WISH_KEY); } catch (e) {}
+        SK.updateWishlistBadge();
+        document.dispatchEvent(new CustomEvent('sk:wishlist'));
+        render();
+      });
+
+      document.addEventListener('sk:wishlist', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

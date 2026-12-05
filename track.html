@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" class="sk-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track order — Bulk Electronics</title>
+  <meta name="description" content="Track your Bulk Electronics order status and view the items in your order.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="assets/brand/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/store.css">
+  <style>html.sk-loading body { opacity: 0; }</style>
+  <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
+</head>
+<body class="store-stride">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="utilityBar"></div>
+  <header id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <p class="eyebrow">Order tracker</p>
+        <h1 class="page-title">Where is it?</h1>
+        <p class="page-intro">Enter the order number from your confirmation to see the latest status.</p>
+      </div>
+    </section>
+
+    <div class="shell">
+      <div class="track-wrap">
+        <div class="track-card">
+          <h2>Track your order</h2>
+          <p class="page-intro">Your most recent order on this device is filled in automatically.</p>
+          <form class="track-form" id="trackForm">
+            <input id="trackInput" type="text" placeholder="Order number" autocomplete="off" aria-label="Order number">
+            <button class="pill pill-dark" type="submit">Track</button>
+          </form>
+          <div class="track-result" id="trackResult" role="status" aria-live="polite" hidden></div>
+        </div>
+        <p class="track-note">Tracking uses the order saved in this browser. For live courier updates, contact us with your order number.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    (async function () {
+      await SK.init();
+      await SK.loadProducts();
+      SK.renderShell('track');
+
+      const form = document.getElementById('trackForm');
+      const input = document.getElementById('trackInput');
+      const result = document.getElementById('trackResult');
+      const statusKeys = ['new', 'confirmed', 'packed', 'shipped', 'delivered'];
+      const statusLabels = ['Placed', 'Confirmed', 'Packed', 'Shipped', 'Delivered'];
+      const paymentLabels = { cod: 'Cash on Delivery', razorpay: 'UPI / Card', social: 'Message order', stripe: 'Card', paypal: 'PayPal' };
+
+      function formatDate(value) {
+        if (!value) return '';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return '';
+        return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+
+      function renderOrder(order) {
+        const index = Math.max(0, statusKeys.indexOf(order.status));
+        const steps = statusLabels.map((label, i) =>
+          `<div class="track-step${i < index ? ' is-done' : ''}${i === index ? ' is-active' : ''}"><span>${label}</span></div>`
+        ).join('');
+        const items = (order.items || []).map(item => `
+          <div class="order-line">
+            <div class="order-line-info">
+              <p class="order-line-name">${SK.esc(item.name)}${item.color ? ` · ${SK.esc(item.color)}` : ''}</p>
+              <p class="order-line-qty">${item.qty} × ${SK.price(item.price)}</p>
+            </div>
+            <span class="order-line-price">${SK.price(item.lineTotal)}</span>
+          </div>`).join('');
+        const city = order.customer && order.customer.city ? order.customer.city : '';
+        result.hidden = false;
+        result.innerHTML = `
+          <div class="track-meta">
+            <span>Order <strong>${SK.esc(order.id)}</strong></span>
+            <span>Placed <strong>${SK.esc(formatDate(order.createdAt))}</strong></span>
+            <span>Total <strong>${SK.price(order.total)}</strong></span>
+            <span>Payment <strong>${SK.esc(paymentLabels[order.paymentMethod] || order.paymentMethod || '—')}</strong></span>
+            ${city ? `<span>Ship to <strong>${SK.esc(city)}</strong></span>` : ''}
+          </div>
+          <div class="track-timeline">${steps}</div>
+          <div class="track-summary">
+            <h3>Items in this order</h3>
+            ${items || '<p class="track-note">No item details saved for this order.</p>'}
+            <div class="totals-list">
+              ${order.discount ? `<div class="totals-row is-discount"><span>Discount${order.couponCode ? ` · ${SK.esc(order.couponCode)}` : ''}</span><strong>−${SK.price(order.discount)}</strong></div>` : ''}
+              <div class="totals-row is-total"><span>Total</span><strong>${SK.price(order.total)}</strong></div>
+            </div>
+          </div>
+          <p class="track-note">Need help with this order? <a class="underline-link" href="contact.html">Contact us</a> and include your order number.</p>`;
+      }
+
+      function lookup(value) {
+        const id = String(value || '').trim();
+        if (!id) return;
+        let order = SK.getOrderById(id);
+        if (!order) {
+          try {
+            const last = JSON.parse(localStorage.getItem('sk_last_order') || 'null');
+            if (last && String(last.id) === String(id)) order = last;
+          } catch (e) {}
+        }
+        if (!order) {
+          result.hidden = false;
+          result.innerHTML = `<div class="track-empty">We couldn't find that order on this device. Check the order number, or <a href="contact.html">contact us</a> and we'll help.</div>`;
+          return;
+        }
+        renderOrder(order);
+      }
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        lookup(input.value);
+      });
+
+      const fromUrl = SK.param('order');
+      if (fromUrl) {
+        input.value = fromUrl;
+        lookup(fromUrl);
+      } else {
+        try {
+          const last = JSON.parse(localStorage.getItem('sk_last_order') || 'null');
+          if (last && last.id) {
+            input.value = last.id;
+            lookup(last.id);
+          }
+        } catch (e) {}
+      }
+
+      SK.observeReveal();
+      SK.reveal();
+    })();
+  </script>
+</body>
+</html>
