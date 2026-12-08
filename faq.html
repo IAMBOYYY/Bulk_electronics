@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FAQ — Bulk Electronics</title>
-  <meta name="description" content="Answers about shipping, returns, warranty, payments, promo codes and bundle pricing at Bulk Electronics.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Wholesale pricing, minimums, delivery and returns.">
+  <meta name="theme-color" content="#F1EEE7">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/store.css">
+  <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='dark'||((!t||t==='auto')&&d)?'dark':'light');}catch(e){}})();</script>
   <style>html.sk-loading body { opacity: 0; }</style>
   <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
 </head>
@@ -19,81 +20,27 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="utilityBar"></div>
   <header id="siteHeader"></header>
-
   <main id="main">
-    <section class="content-hero">
-      <div class="shell">
-        <p class="eyebrow">Help centre</p>
-        <h1>Good questions.<br>Straight answers.</h1>
-        <p>Everything about delivery, returns, warranty, payments and getting the best bundle price.</p>
-      </div>
-    </section>
-
-    <section class="content-body">
-      <div class="shell">
-        <div class="content-narrow">
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>How long does delivery take?</summary>
-              <p>Standard delivery takes 3–5 working days across India. Express delivery takes 1–2 working days where available. You will see the delivery estimate at checkout before you pay.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Is shipping free?</summary>
-              <p>Shipping is free on orders over ₹2,999 after discounts. Below that, a flat ₹99 shipping fee applies. The bag and checkout show the exact amount before you place the order.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Do you offer bundle or quantity discounts?</summary>
-              <p>Yes. Many products have quantity tiers, and the per-unit price drops as you add more. The product page shows the tier table; the bag and checkout recalculate it automatically.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Which payment methods can I use?</summary>
-              <p>Cash on Delivery, UPI and card payments through Razorpay, and chat-based orders where enabled. Available methods are shown at checkout. Demo mode may be active on this store; if so, no live payment is captured.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How do promo codes work?</summary>
-              <p>Enter a code in the bag or checkout. Try <strong>WELCOME10</strong> for 10% off or <strong>FREESHIP</strong> for free shipping. Some codes have a minimum order value, shown when the code is rejected.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Can I change or cancel an order?</summary>
-              <p>Contact us as soon as possible with your order number. If the order has not been packed, we can usually change or cancel it. Once dispatched, the return process applies.</p>
-            </details>
-            <details class="faq-item">
-              <summary>What is your return policy?</summary>
-              <p>Unused items in their original packaging can be returned within 30 days of delivery. See <a href="shipping-returns.html">shipping &amp; returns</a> for the full steps and exclusions.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Is there a warranty?</summary>
-              <p>Every device includes a one-year warranty against manufacturing defects. Wear-and-tear, accidental damage and water damage are not covered. Keep your order number handy for claims.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How do I track my order?</summary>
-              <p>Open the <a href="track.html">order tracker</a> and enter the order number from your confirmation. On this device, your most recent order is also available automatically.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How do I contact a real person?</summary>
-              <p>Use the <a href="contact.html">contact page</a> or email <a href="mailto:hello@bulkelectronics.in">hello@bulkelectronics.in</a>. Include your order number and a short description so we can help faster.</p>
-            </details>
-          </div>
-
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:34px">
-            <a class="pill pill-dark" href="shop.html">Shop the range</a>
-            <a class="pill pill-outline-dark" href="contact.html">Ask a question</a>
-            <a class="pill pill-outline-dark" href="shipping-returns.html">Shipping &amp; returns</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="content-hero"><div class="shell"><p class="eyebrow" id="faqEyebrow">Help centre</p><h1 id="faqTitle">Good questions. Straight answers.</h1><p id="faqIntro"></p></div></section>
+    <section class="shell content-body"><div class="content-narrow" id="faqBody"></div><div id="faqContact"></div></section>
   </main>
-
   <footer id="siteFooter"></footer>
-
   <script src="js/app.js"></script>
   <script>
     (async function () {
       await SK.init();
       await SK.loadProducts();
       SK.renderShell('faq');
-      SK.observeReveal();
+      const content = SK.config.content?.faq || {};
+      document.getElementById('faqEyebrow').textContent = content.eyebrow || 'Help centre';
+      document.getElementById('faqTitle').textContent = content.title || 'Good questions. Straight answers.';
+      document.getElementById('faqIntro').textContent = content.intro || '';
+      const items = Array.isArray(content.items) ? content.items.filter(item => item && item.q) : [];
+      document.getElementById('faqBody').innerHTML = items.length
+        ? `<div class="faq-list">${items.map(item => `<details class="faq-item"><summary>${SK.esc(item.q)}</summary><p>${SK.esc(item.a || '')}</p></details>`).join('')}</div>`
+        : `<div class="empty-state" style="margin-top:30px"><h2>Questions are being added.</h2><p>Message us and we will help directly.</p></div>`;
+      const url = SK.primaryContactUrl() || 'contact.html';
+      document.getElementById('faqContact').innerHTML = `<div class="empty-contact" style="margin-top:30px"><p>Still need an answer? Send us the product and quantity.</p><a class="pill pill-dark" href="${SK.attr(url)}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ''}>Message us</a></div>`;
       SK.reveal();
     })();
   </script>

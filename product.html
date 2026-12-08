@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product — Bulk Electronics</title>
-  <meta name="description" content="Product details, colours, specifications and reviews from Bulk Electronics.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Wholesale product details, quantity tiers and minimum order quantity.">
+  <meta name="theme-color" content="#F1EEE7">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/store.css">
+  <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='dark'||((!t||t==='auto')&&d)?'dark':'light');}catch(e){}})();</script>
   <style>html.sk-loading body { opacity: 0; }</style>
   <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
 </head>
@@ -21,143 +22,10 @@
   <header id="siteHeader"></header>
 
   <main id="main">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <div class="shell">
-        <a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span id="crumb">Product</span>
-      </div>
-    </nav>
-
-    <div class="shell">
-      <div class="product-notfound" id="productNotFound" hidden>
-        <h1 class="page-title">Product not found</h1>
-        <p class="page-intro">This product may have been removed, or the link is incomplete.</p>
-        <a class="pill pill-dark" href="shop.html" style="margin-top:20px">Browse the range</a>
-      </div>
-
-      <div id="productView" hidden>
-        <div class="product-layout">
-          <div class="gallery">
-            <div class="gallery-main" id="galleryMain"></div>
-            <div class="gallery-thumbs" id="galleryThumbs"></div>
-          </div>
-
-          <div class="product-detail">
-            <p class="pi-cat" id="piCat"></p>
-            <h1 class="pi-name" id="piName"></h1>
-            <div class="pi-rating" id="piRating" hidden></div>
-            <span class="pi-stock stock-in" id="piStock"></span>
-            <p class="pi-desc" id="piDesc"></p>
-
-            <div class="pi-colors" id="piColors" hidden>
-              <div class="color-label"><span id="colorLabel">Colour</span><strong id="colorName"></strong></div>
-              <div class="color-swatches" id="colorSwatches"></div>
-            </div>
-
-            <div class="price-block">
-              <div class="price-line">
-                <span class="pi-price" id="piPrice"></span>
-                <span class="pi-unit" id="piUnit"></span>
-                <span class="pi-old" id="piOld" hidden></span>
-                <span class="pi-save" id="piSave" hidden></span>
-              </div>
-              <p class="pi-moq" id="piMoq"></p>
-            </div>
-
-            <div class="tier-wrap" id="tierWrap" hidden>
-              <p class="tier-title" id="tierTitle">Bulk pricing</p>
-              <table class="tier-table">
-                <thead><tr><th> Quantity </th><th> Unit price </th><th> You save </th></tr></thead>
-                <tbody id="tierBody"></tbody>
-              </table>
-            </div>
-
-            <div class="buy-row">
-              <div class="buy-qty">
-                <label for="qtyInput" id="qtyLabel">Quantity</label>
-                <div class="qty-ctrl">
-                  <button type="button" id="qtyDec" aria-label="Decrease quantity">−</button>
-                  <input id="qtyInput" type="number" inputmode="numeric" value="1" min="1" step="1">
-                  <button type="button" id="qtyInc" aria-label="Increase quantity">+</button>
-                </div>
-              </div>
-              <div class="buy-total">
-                <span id="totalLabel">Total</span>
-                <strong id="lineTotal"></strong>
-              </div>
-            </div>
-
-            <div class="pi-actions">
-              <button class="pill pill-dark" type="button" id="addBtn">Add to cart</button>
-              <button class="pill pill-outline-dark" type="button" id="buyNow">Buy it now</button>
-              <button class="pill pill-outline-dark wish-toggle" type="button" id="wishBtn" aria-pressed="false" aria-label="Save to wishlist">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-              </button>
-            </div>
-            <a class="pill pill-outline-dark pi-wa" id="waBtn" hidden target="_blank" rel="noopener">Ask about this product</a>
-
-            <div class="trust-strip" aria-label="Purchase benefits">
-              <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h11v11H3z"/><path d="M14 9h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-                <div><strong>Free shipping</strong><span>Orders over ₹2,999</span></div>
-              </div>
-              <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3.5v5.5c0 5-3.4 8-8 9.5-4.6-1.5-8-4.5-8-9.5V6.5z"/><path d="m9 12 2 2 4-4"/></svg>
-                <div><strong>1-year warranty</strong><span>Covered on every device</span></div>
-              </div>
-              <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg>
-                <div><strong>30-day returns</strong><span>Unused, in original packaging</span></div>
-              </div>
-              <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                <div><strong>Secure checkout</strong><span>COD, UPI and cards</span></div>
-              </div>
-            </div>
-
-            <div class="tabs">
-              <div class="tab-list" role="tablist">
-                <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="description" id="tabDescription">Description</button>
-                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="specs" id="tabSpecs">Specifications</button>
-                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="shipping" id="tabShipping">Shipping</button>
-                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="reviews" id="tabReviews" hidden>Reviews</button>
-              </div>
-              <div class="tab-panel is-active" role="tabpanel" data-panel="description" id="panelDescription"></div>
-              <div class="tab-panel" role="tabpanel" data-panel="specs" id="panelSpecs" hidden></div>
-              <div class="tab-panel" role="tabpanel" data-panel="shipping" id="panelShipping" hidden></div>
-              <div class="tab-panel" role="tabpanel" data-panel="reviews" id="panelReviews" hidden></div>
-            </div>
-          </div>
-        </div>
-
-        <section class="related-section" id="relatedSection" hidden>
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">More in this range</p>
-              <h2 class="display-title">Related products</h2>
-            </div>
-            <a class="underline-link" href="shop.html">Shop all <span>→</span></a>
-          </div>
-          <div class="related-grid" id="relatedGrid"></div>
-        </section>
-
-        <section class="related-section" id="recentSection" hidden>
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Pick up where you left off</p>
-              <h2 class="display-title">Recently viewed</h2>
-            </div>
-          </div>
-          <div class="related-grid" id="recentGrid"></div>
-        </section>
-      </div>
-    </div>
+    <div class="breadcrumb"><div class="shell" id="breadcrumb"></div></div>
+    <div class="shell" id="productMount"></div>
   </main>
-
-  <div class="sticky-buy" id="stickyBuy" hidden>
-    <div class="sticky-buy-total"><span>Total</span><strong id="stickyTotal"></strong></div>
-    <button class="pill pill-dark" type="button" id="stickyAdd">Add to cart</button>
-  </div>
-
+  <div class="sticky-buy" id="stickyBuy"></div>
   <footer id="siteFooter"></footer>
 
   <script src="js/app.js"></script>
@@ -166,308 +34,206 @@
       await SK.init();
       await SK.loadProducts();
       SK.renderShell('shop');
-
-      const c = SK.config.content || {};
-      const pc = c.product || {};
+      const content = SK.config.content?.product || {};
+      const mount = document.getElementById('productMount');
       const product = SK.getProductById(SK.param('id'));
-      const notFound = document.getElementById('productNotFound');
-      const view = document.getElementById('productView');
-
-      const setText = (id, value) => { const el = document.getElementById(id); if (el && value != null) el.textContent = value; };
-      setText('tabDescription', pc.description || 'Description');
-      setText('tabSpecs', pc.specs || 'Specifications');
-      setText('tabShipping', pc.shipping || 'Shipping');
-      setText('tabReviews', pc.reviews || 'Reviews');
-      setText('tierTitle', pc.tierTitle || 'Buy more, save more');
-      setText('qtyLabel', pc.qty || 'Quantity');
-      setText('totalLabel', pc.total || 'Total');
-      setText('addBtn', pc.addToCart || 'Add to cart');
-      setText('buyNow', pc.buyNow || 'Buy it now');
-      setText('stickyAdd', pc.addToCart || 'Add to cart');
-      setText('colorLabel', pc.color || 'Colour');
+      const crumb = document.getElementById('breadcrumb');
+      const empty = SK.config.content?.empty || {};
+      const contactUrl = SK.primaryContactUrl() || 'contact.html';
+      const useCart = SK.config.features?.cart !== false;
+      const useQuote = SK.config.bulk?.quoteButton !== false;
 
       if (!product) {
-        notFound.hidden = false;
-        document.getElementById('stickyBuy').hidden = true;
-        SK.observeReveal();
+        crumb.innerHTML = `<a href="index.html">Home</a><span>/</span><span>Product</span>`;
+        mount.innerHTML = `<div class="product-notfound">
+          <p class="eyebrow">Not found</p>
+          <h1 class="page-title">This product is not available.</h1>
+          <p class="page-intro">It may have been removed or the link may be old. Message us and we will check the current stock list.</p>
+          <div class="row" style="justify-content:center;margin-top:24px">
+            <a class="pill pill-dark" href="shop.html">Back to shop</a>
+            ${SK.primaryContactUrl() ? `<a class="pill" href="${SK.attr(contactUrl)}" target="_blank" rel="noopener">Message us</a>` : `<a class="pill" href="contact.html">Contact us</a>`}
+          </div>
+        </div>`;
         SK.reveal();
         return;
       }
 
-      view.hidden = false;
-      document.getElementById('stickyBuy').hidden = false;
-      document.title = product.name + ' — ' + (SK.config.store && SK.config.store.name || 'Bulk Electronics');
-      document.getElementById('crumb').textContent = product.name || 'Product';
-
+      SK.addRecentlyViewed(product.id);
+      document.title = `${product.name} — ${SK.config.store?.name || 'Bulk Electronics'}`;
       const images = SK.getProductImages(product);
-      const imgMain = document.getElementById('galleryMain');
-      const thumbs = document.getElementById('galleryThumbs');
-      let current = 0;
-
-      function renderMain() {
-        const image = images[current];
-        imgMain.innerHTML = image
-          ? `<img src="${SK.attr(image)}" alt="${SK.attr(product.name)}"${current === 0 ? ' fetchpriority="high"' : ''} onerror="this.style.display='none'">`
-          : SK.productPlaceholder(product.name);
-        if (images.length > 1) {
-          imgMain.insertAdjacentHTML('beforeend', `
-            <button class="gallery-arrow gallery-arrow-l" type="button" data-gal="-1" aria-label="Previous image">${SK.ICONS.arrowLeft}</button>
-            <button class="gallery-arrow gallery-arrow-r" type="button" data-gal="1" aria-label="Next image">${SK.ICONS.arrow}</button>
-            <span class="gallery-counter">${current + 1} / ${images.length}</span>`);
-        }
-        thumbs.querySelectorAll('.thumb').forEach((thumb, i) => thumb.classList.toggle('active', i === current));
-      }
-
-      function showImage(index) {
-        if (!images.length) return;
-        current = (index + images.length) % images.length;
-        renderMain();
-      }
-
-      imgMain.className = 'gallery-main' + (images.length ? ' zoom' : '');
-      if (images.length) {
-        thumbs.innerHTML = images.length > 1
-          ? images.map((image, i) => `<button class="thumb${i === 0 ? ' active' : ''}" type="button" data-thumb="${i}" aria-label="View image ${i + 1}"><img src="${SK.attr(image)}" alt="" loading="lazy" onerror="this.style.display='none'"></button>`).join('')
-          : '';
-        renderMain();
-        imgMain.addEventListener('click', event => {
-          const arrow = event.target.closest('[data-gal]');
-          if (arrow) showImage(current + Number(arrow.dataset.gal));
-        });
-        thumbs.addEventListener('click', event => {
-          const thumb = event.target.closest('[data-thumb]');
-          if (thumb) showImage(Number(thumb.dataset.thumb));
-        });
-      } else {
-        imgMain.innerHTML = SK.productPlaceholder(product.name);
-      }
-
-      setText('piCat', product.category || '');
-      setText('piName', product.name || 'Product');
-      setText('piDesc', product.description || '');
-
-      const stock = SK.stockLabel(product.stock);
-      const stockEl = document.getElementById('piStock');
-      stockEl.textContent = stock.label;
-      stockEl.className = 'pi-stock ' + stock.cls;
-
-      const rating = Number(product.rating) || 0;
-      const reviewCount = Number(product.reviewCount) || 0;
-      if (rating) {
-        const ratingEl = document.getElementById('piRating');
-        ratingEl.hidden = false;
-        ratingEl.innerHTML = `${SK.renderStars(rating, 14)}<span><strong>${rating.toFixed(1)}</strong>${reviewCount ? ` · ${reviewCount} reviews` : ''}</span>`;
-      }
-
-      const colors = Array.isArray(product.colors) ? product.colors.filter(c => c && c.hex) : [];
-      let selectedColor = colors[0] ? colors[0].name : '';
-      if (colors.length) {
-        document.getElementById('piColors').hidden = false;
-        const swatches = document.getElementById('colorSwatches');
-        const colorName = document.getElementById('colorName');
-        const renderColors = () => {
-          colorName.textContent = selectedColor;
-          swatches.innerHTML = colors.map(c =>
-            `<button class="color-swatch${c.name === selectedColor ? ' is-active' : ''}" type="button" data-color="${SK.attr(c.name)}" style="--swatch:${SK.attr(c.hex)}" aria-label="${SK.attr(c.name)}" aria-pressed="${c.name === selectedColor ? 'true' : 'false'}" title="${SK.attr(c.name)}"></button>`
-          ).join('');
-        };
-        renderColors();
-        swatches.addEventListener('click', event => {
-          const btn = event.target.closest('[data-color]');
-          if (!btn) return;
-          selectedColor = btn.dataset.color;
-          renderColors();
-        });
-      }
-
+      const tiers = SK.tiers(product);
       const moq = SK.getMoq(product);
       const step = SK.getStep(product);
       const unit = product.unit || 'pc';
-      const out = (product.stock || 'in_stock') === 'out_of_stock';
+      const stock = SK.stockLabel(product.stock);
+      const rawSpecs = product.specs;
+      const specList = Array.isArray(rawSpecs)
+        ? rawSpecs.filter(spec => spec && (spec.label || spec.name) && spec.value)
+        : rawSpecs && typeof rawSpecs === 'object'
+          ? Object.entries(rawSpecs).filter(([label, value]) => label && value != null && value !== '').map(([label, value]) => ({ label, value }))
+          : [];
+      const colors = Array.isArray(product.colors) ? product.colors.filter(color => color && (color.name || color.hex)) : [];
+      const saved = SK.isWishlisted(product.id);
+      const oldPrice = Number(product.mrp || product.oldPrice);
+      const onSale = Number.isFinite(oldPrice) && oldPrice > SK.minPrice(product);
       let qty = moq;
+      let selectedColor = colors[0]?.name || '';
 
-      const moqText = moq > 1
-        ? 'MOQ ' + moq + ' ' + unit + (step > 1 ? ' · order in steps of ' + step : '')
-        : (product.leadTime || 'Ships in 24 hours');
-      setText('piMoq', moqText);
-      setText('piUnit', '/ ' + unit);
+      const galleryMedia = index => {
+        const src = images[index];
+        return src
+          ? `<img src="${SK.attr(src)}" alt="${SK.attr(product.name)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+          : SK.productPlaceholder(product.category);
+      };
+      const thumbs = images.map((src, index) => `<button class="thumb${index === 0 ? ' active' : ''}" type="button" data-thumb="${index}" aria-label="View image ${index + 1}"><img src="${SK.attr(src)}" alt="" loading="lazy"></button>`).join('');
 
+      crumb.innerHTML = `<a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a>${product.category ? `<span>/</span><a href="shop.html?category=${encodeURIComponent(SK.slug(product.category))}">${SK.esc(product.category)}</a>` : ''}<span>/</span><span>${SK.esc(product.name)}</span>`;
+
+      mount.innerHTML = `<div class="product-layout">
+        <div class="gallery" id="gallery">
+          <div class="gallery-main${images.length ? ' zoom' : ''}" id="galleryMain">
+            ${galleryMedia(0)}
+            ${images.length > 1 ? `<button class="gallery-arrow gallery-arrow-l" type="button" data-gallery-prev aria-label="Previous image">${SK.ICONS.arrowLeft}</button><button class="gallery-arrow gallery-arrow-r" type="button" data-gallery-next aria-label="Next image">${SK.ICONS.arrow}</button><span class="gallery-counter" id="galleryCounter">1 / ${images.length}</span>` : ''}
+          </div>
+          ${images.length > 1 ? `<div class="gallery-thumbs">${thumbs}</div>` : ''}
+        </div>
+
+        <div class="product-detail">
+          <p class="pi-cat">${SK.esc(product.category || 'Wholesale')}${product.brand ? ` · ${SK.esc(product.brand)}` : ''}</p>
+          <h1 class="pi-name">${SK.esc(product.name)}</h1>
+          <div class="pi-stock ${stock.cls}">${SK.esc(stock.label)}</div>
+          ${product.shortDescription ? `<p class="pi-desc">${SK.esc(product.shortDescription)}</p>` : ''}
+
+          <div class="price-block">
+            <div class="price-line">
+              <span class="pi-price" id="unitPrice">${SK.price(SK.minPrice(product))}</span>
+              <span class="pi-unit">/ ${SK.esc(unit)}</span>
+              ${onSale ? `<span class="pi-old">${SK.price(oldPrice)}</span><span class="pi-save">Save ${SK.price(oldPrice - SK.minPrice(product))}</span>` : ''}
+            </div>
+            <p class="pi-moq">${SK.esc(content.moq || 'Minimum order')}: ${moq} ${SK.esc(unit)}${step > 1 ? ` · ${step} ${SK.esc(unit)} steps` : ''}</p>
+            <p class="pi-price-note" id="priceNote">${SK.esc(SK.priceNote(product))}</p>
+          </div>
+
+          ${SK.config.bulk?.showTierTable !== false && tiers.length ? `<div class="tier-wrap">
+            <p class="tier-title">${SK.esc(content.tierTitle || 'Bulk pricing')}</p>
+            <table class="tier-table" id="tierTable">
+              <thead><tr><th>Quantity</th><th>Unit price</th></tr></thead>
+              <tbody>${tiers.map(tier => `<tr data-tier-min="${tier.min}"><td>${tier.min}+ ${SK.esc(unit)}</td><td>${SK.price(tier.price)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>` : ''}
+
+          ${colors.length ? `<div class="pi-colors">
+            <div class="color-label"><span>${SK.esc(content.color || 'Colour')}</span><strong id="colorName">${SK.esc(selectedColor)}</strong></div>
+            <div class="color-swatches">${colors.map((color, index) => `<button class="color-swatch${index === 0 ? ' is-active' : ''}" type="button" data-color="${SK.attr(color.name || '')}" style="--swatch:${SK.attr(color.hex || '#D8D3C8')}" aria-label="${SK.attr(color.name || 'Colour')}"${index === 0 ? ' aria-pressed="true"' : ' aria-pressed="false"'}></button>`).join('')}</div>
+          </div>` : ''}
+
+          <div class="buy-row">
+            <div class="buy-qty">
+              <label for="qtyInput">${SK.esc(content.qty || 'Quantity')}</label>
+              <div class="qty-ctrl">
+                <button type="button" data-qty-minus aria-label="Decrease quantity">−</button>
+                <input id="qtyInput" type="number" min="${moq}" step="${step}" value="${moq}" inputmode="numeric">
+                <button type="button" data-qty-plus aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div class="buy-total"><span>${SK.esc(content.total || 'Total')}</span><strong id="lineTotal">${SK.price(SK.minPrice(product) * moq)}</strong></div>
+          </div>
+
+          <div class="pi-actions">
+            ${useCart ? `<button class="pill pill-dark" type="button" id="addToCart"${product.stock === 'out_of_stock' ? ' disabled' : ''}>${SK.esc(content.addToCart || 'Add to cart')}</button>
+            <button class="pill pill-accent" type="button" id="buyNow"${product.stock === 'out_of_stock' ? ' disabled' : ''}>${SK.esc(content.buyNow || 'Send order request')}</button>` : ''}
+            <button class="pill wish-toggle${saved ? ' is-active' : ''}" type="button" data-wish="${SK.attr(product.id)}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${saved ? 'Remove from wishlist' : 'Save to wishlist'}">${SK.ICONS.heart}</button>
+          </div>
+          ${useQuote ? `<div class="pi-wa">${SK.primaryContactUrl() ? `<a class="pill" href="${SK.attr(SK.primaryContactUrl(`Hi, I would like a quote for ${product.name} (${moq} ${unit}+).`))}" target="_blank" rel="noopener" style="width:100%">${SK.esc(content.quote || 'Request a quote')}</a>` : `<a class="pill" href="contact.html" style="width:100%">${SK.esc(content.quote || 'Request a quote')}</a>`}</div>` : ''}
+
+          <div class="trust-strip">
+            <div class="trust-item">${SK.ICONS.check}<div><strong>${SK.esc(content.warranty || 'Quality checked')}</strong><span>Before dispatch</span></div></div>
+            <div class="trust-item">${SK.ICONS.truck}<div><strong>${SK.esc(content.shipping || 'Shipping')}</strong><span>Confirmed with quote</span></div></div>
+            <div class="trust-item">${SK.ICONS.refresh}<div><strong>${SK.esc(content.returns || 'Returns as agreed')}</strong><span>Contact the team</span></div></div>
+          </div>
+
+          <div class="tabs">
+            <div class="tab-list" role="tablist">
+              <button class="tab-btn is-active" type="button" data-tab="description" role="tab" aria-selected="true">${SK.esc(content.description || 'Description')}</button>
+              ${specList.length ? `<button class="tab-btn" type="button" data-tab="specs" role="tab" aria-selected="false">${SK.esc(content.specs || 'Specifications')}</button>` : ''}
+              <button class="tab-btn" type="button" data-tab="shipping" role="tab" aria-selected="false">${SK.esc(content.shipping || 'Shipping')}</button>
+            </div>
+            <div class="tab-panel is-active" data-panel="description"><p>${SK.esc(product.description || product.shortDescription || 'Description coming soon. Message us for details.')}</p>${product.sku || product.brand || product.hsn ? `<table class="specs-table" style="margin-top:18px"><tbody>${product.brand ? `<tr><td>${SK.esc(content.brand || 'Brand')}</td><td>${SK.esc(product.brand)}</td></tr>` : ''}${product.sku ? `<tr><td>${SK.esc(content.sku || 'SKU')}</td><td>${SK.esc(product.sku)}</td></tr>` : ''}${product.hsn ? `<tr><td>${SK.esc(content.hsn || 'HSN')}</td><td>${SK.esc(product.hsn)}</td></tr>` : ''}${product.packSize ? `<tr><td>${SK.esc(content.packSize || 'Pack size')}</td><td>${SK.esc(product.packSize)}</td></tr>` : ''}${product.gstPercent ? `<tr><td>${SK.esc(content.gst || 'GST')}</td><td>${SK.esc(product.gstPercent)}%</td></tr>` : ''}</tbody></table>` : ''}</div>
+            ${specList.length ? `<div class="tab-panel" data-panel="specs"><table class="specs-table">${specList.map(spec => `<tr><td>${SK.esc(spec.label || spec.name)}</td><td>${SK.esc(spec.value)}</td></tr>`).join('')}</table></div>` : ''}
+            <div class="tab-panel" data-panel="shipping"><p>${SK.esc(SK.config.commerce?.shippingLabel || 'Shipping is confirmed with your quote.')} ${product.leadTime ? `Lead time: ${SK.esc(product.leadTime)}.` : ''} Delivery timing is agreed directly with you.</p><p style="margin-top:10px">${SK.esc(SK.config.business?.shippingNote || '')}</p></div>
+          </div>
+        </div>
+      </div>
+      <section class="related-section" id="relatedSection" hidden><div class="shell"><div class="section-head"><div><p class="eyebrow">${SK.esc(content.related || 'Related products')}</p><h2>More from ${SK.esc(product.category || 'the range')}.</h2></div><a class="underline-link" href="shop.html?category=${encodeURIComponent(SK.slug(product.category || ''))}">Shop all <span>→</span></a></div><div class="related-grid" id="relatedGrid"></div></div></section>
+      <section class="related-section" id="recentSection" hidden><div class="shell"><div class="section-head"><div><p class="eyebrow">${SK.esc(content.recently || 'Recently viewed')}</p><h2>Pick up where you left off.</h2></div></div><div class="related-grid" id="recentGrid"></div></div></section>`;
+
+      const unitPriceEl = document.getElementById('unitPrice');
+      const lineTotalEl = document.getElementById('lineTotal');
       const qtyInput = document.getElementById('qtyInput');
-      qtyInput.min = moq;
-      qtyInput.step = step;
-      qtyInput.value = qty;
-
-      const tiers = SK.tiers(product);
-      const tierWrap = document.getElementById('tierWrap');
-      const tierBody = document.getElementById('tierBody');
-      if (tiers.length && !(SK.config.bulk && SK.config.bulk.showTierTable === false)) {
-        tierWrap.hidden = false;
-        tierBody.innerHTML = tiers.map(t => {
-          const save = tiers[0].price > 0 ? Math.round((1 - t.price / tiers[0].price) * 100) : 0;
-          return `<tr data-tier-min="${t.min}"><td>${t.min}+ ${SK.esc(unit)}</td><td>${SK.price(t.price)}</td><td>${save > 0 ? save + '%' : '—'}</td></tr>`;
-        }).join('');
-      }
-
-      function activeTierMin() {
-        let min = null;
-        tiers.forEach(t => { if (qty >= t.min) min = t.min; });
-        return min;
-      }
-
-      function updatePrice() {
-        const unitPrice = SK.unitPrice(product, qty);
-        setText('piPrice', SK.price(unitPrice));
-        const oldPrice = Number(product.oldPrice);
-        const oldEl = document.getElementById('piOld');
-        const saveEl = document.getElementById('piSave');
-        if (Number.isFinite(oldPrice) && oldPrice > unitPrice) {
-          oldEl.hidden = false;
-          oldEl.textContent = SK.price(oldPrice);
-          saveEl.hidden = false;
-          saveEl.textContent = 'Save ' + Math.round((1 - unitPrice / oldPrice) * 100) + '%';
-        } else {
-          oldEl.hidden = true;
-          saveEl.hidden = true;
-        }
-        const total = unitPrice * qty;
-        setText('lineTotal', SK.price(total));
-        setText('stickyTotal', SK.price(total));
-        if (tiers.length) {
-          const min = activeTierMin();
-          tierBody.querySelectorAll('tr').forEach(row => row.classList.toggle('is-active', Number(row.dataset.tierMin) === min));
-        }
-      }
-
-      function setQty(value) {
-        qty = SK.snapQty(product, value);
+      const priceNote = document.getElementById('priceNote');
+      const updateQty = next => {
+        qty = SK.snapQty(product, next);
         qtyInput.value = qty;
-        updatePrice();
-      }
-
-      document.getElementById('qtyDec').addEventListener('click', () => setQty(Math.max(moq, qty - step)));
-      document.getElementById('qtyInc').addEventListener('click', () => setQty(qty + step));
-      qtyInput.addEventListener('change', () => setQty(qtyInput.value));
-
-      function add(goCheckout) {
-        if (out) return;
-        SK.addToCart(product, qty, selectedColor);
-        if (goCheckout) { window.location.href = 'checkout.html'; return; }
-        SK.openCart();
-      }
-      document.getElementById('addBtn').addEventListener('click', () => add(false));
-      document.getElementById('buyNow').addEventListener('click', () => add(true));
-      const stickyAdd = document.getElementById('stickyAdd');
-      stickyAdd.disabled = out;
-      if (out) { document.getElementById('addBtn').disabled = true; document.getElementById('buyNow').disabled = true; }
-      stickyAdd.addEventListener('click', () => add(false));
-
-      const wishBtn = document.getElementById('wishBtn');
-      const syncWish = () => {
-        const on = SK.isWishlisted(product.id);
-        wishBtn.classList.toggle('is-active', on);
-        wishBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        wishBtn.setAttribute('aria-label', on ? 'Remove from wishlist' : 'Save to wishlist');
+        const rate = SK.unitPrice(product, qty);
+        unitPriceEl.textContent = SK.price(rate);
+        lineTotalEl.textContent = SK.price(rate * qty);
+        priceNote.textContent = tiers.length ? `${SK.price(rate)} / ${unit} at ${qty} ${unit}` : `${SK.price(rate)} / ${unit}`;
+        document.querySelectorAll('#tierTable tr').forEach(row => row.classList.toggle('is-active', qty >= Number(row.dataset.tierMin)));
+        const soldOut = product.stock === 'out_of_stock';
+        document.getElementById('stickyBuy').innerHTML = `<div class="sticky-buy-total"><span>${qty} × ${SK.price(rate)}</span><strong>${SK.price(rate * qty)}</strong></div>${useCart ? `<button class="pill pill-dark" type="button" data-sticky-add${soldOut ? ' disabled' : ''}>${SK.esc(content.addToCart || 'Add to cart')}</button>` : ''}`;
       };
-      syncWish();
-      wishBtn.addEventListener('click', () => {
-        const on = SK.toggleWishlist(product.id);
-        syncWish();
-        SK.toast(on ? 'Saved to wishlist' : 'Removed from wishlist', 'success');
+      qtyInput.addEventListener('change', () => updateQty(qtyInput.value));
+      qtyInput.addEventListener('input', () => { if (Number(qtyInput.value) >= moq) updateQty(qtyInput.value); });
+      document.querySelector('[data-qty-minus]')?.addEventListener('click', () => updateQty(qty - step));
+      document.querySelector('[data-qty-plus]')?.addEventListener('click', () => updateQty(qty + step));
+      document.querySelectorAll('[data-color]').forEach(swatch => swatch.addEventListener('click', () => {
+        selectedColor = swatch.dataset.color;
+        document.querySelectorAll('[data-color]').forEach(item => { item.classList.remove('is-active'); item.setAttribute('aria-pressed', 'false'); });
+        swatch.classList.add('is-active');
+        swatch.setAttribute('aria-pressed', 'true');
+        document.getElementById('colorName').textContent = selectedColor;
+      }));
+      document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach(item => { item.classList.remove('is-active'); item.setAttribute('aria-selected', 'false'); });
+        document.querySelectorAll('[data-panel]').forEach(panel => panel.classList.remove('is-active'));
+        button.classList.add('is-active');
+        button.setAttribute('aria-selected', 'true');
+        document.querySelector(`[data-panel="${button.dataset.tab}"]`)?.classList.add('is-active');
+      }));
+      const add = () => SK.addToCart(product, qty, selectedColor);
+      document.getElementById('addToCart')?.addEventListener('click', add);
+      document.addEventListener('click', event => {
+        if (event.target.closest('[data-sticky-add]:not(:disabled)')) add();
+      });
+      document.getElementById('buyNow')?.addEventListener('click', () => { add(); location.href = 'cart.html'; });
+
+      let galleryIndex = 0;
+      const setGallery = next => {
+        if (!images.length) return;
+        galleryIndex = (next + images.length) % images.length;
+        document.getElementById('galleryMain').innerHTML = `${galleryMedia(galleryIndex)}${images.length > 1 ? `<button class="gallery-arrow gallery-arrow-l" type="button" data-gallery-prev aria-label="Previous image">${SK.ICONS.arrowLeft}</button><button class="gallery-arrow gallery-arrow-r" type="button" data-gallery-next aria-label="Next image">${SK.ICONS.arrow}</button><span class="gallery-counter">${galleryIndex + 1} / ${images.length}</span>` : ''}`;
+        document.querySelectorAll('[data-thumb]').forEach((thumb, index) => thumb.classList.toggle('active', index === galleryIndex));
+      };
+      document.addEventListener('click', event => {
+        if (event.target.closest('[data-gallery-next]')) setGallery(galleryIndex + 1);
+        if (event.target.closest('[data-gallery-prev]')) setGallery(galleryIndex - 1);
+        const thumb = event.target.closest('[data-thumb]');
+        if (thumb) setGallery(Number(thumb.dataset.thumb));
       });
 
-      const waBtn = document.getElementById('waBtn');
-      const waUrl = SK.primaryContactUrl('Hi! I would like to ask about ' + product.name + ' — ' + (selectedColor ? selectedColor + ', ' : '') + 'quantity ' + moq + ' ' + unit + '.');
-      if (waUrl) { waBtn.hidden = false; waBtn.href = waUrl; setText('waBtn', pc.whatsapp || 'Ask about this product'); }
+      updateQty(moq);
 
-      updatePrice();
-
-      document.getElementById('panelDescription').innerHTML = `<p>${SK.esc(product.description || 'Product details will be added soon.')}</p>`;
-      const specs = product.specs && typeof product.specs === 'object' ? Object.entries(product.specs).filter(([, v]) => v !== '' && v != null) : [];
-      if (specs.length) {
-        document.getElementById('panelSpecs').innerHTML = `<table class="specs-table">${specs.map(([k, v]) => `<tr><td>${SK.esc(k)}</td><td>${SK.esc(v)}</td></tr>`).join('')}</table>`;
-      } else {
-        document.getElementById('tabSpecs').hidden = true;
-        document.getElementById('panelSpecs').hidden = true;
-      }
-
-      const business = SK.config.business || {};
-      const shipLines = [];
-      if (product.leadTime) shipLines.push('Lead time: ' + product.leadTime + '.');
-      if (business.shippingNote) shipLines.push(business.shippingNote);
-      if (business.returnsWindowDays) shipLines.push('Returns are accepted within ' + business.returnsWindowDays + ' days of delivery.');
-      document.getElementById('panelShipping').innerHTML = shipLines.length
-        ? `<p>${SK.esc(shipLines.join(' '))}</p><p><a class="underline-link" href="shipping-returns.html">Read shipping &amp; returns <span>→</span></a></p>`
-        : '<p>Delivery timing is confirmed after your order. <a class="underline-link" href="shipping-returns.html">Read shipping &amp; returns <span>→</span></a></p>';
-
-      const reviews = Array.isArray(product.reviews) ? product.reviews.filter(r => r && (r.quote || r.text)) : [];
-      if (reviews.length) {
-        document.getElementById('tabReviews').hidden = false;
-        document.getElementById('panelReviews').innerHTML = reviews.map(r => `
-          <article class="review" style="margin-bottom:12px">
-            <div class="review-stars">${SK.renderStars(r.rating || 5, 13)}</div>
-            <p class="review-quote">“${SK.esc(r.quote || r.text)}”</p>
-            <p class="review-author">${SK.esc(r.author || r.name || '')}</p>
-          </article>`).join('');
-      }
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
-          document.querySelectorAll('.tab-panel').forEach(panel => { panel.classList.remove('is-active'); panel.hidden = true; });
-          btn.classList.add('is-active');
-          btn.setAttribute('aria-selected', 'true');
-          const panel = document.querySelector(`[data-panel="${btn.dataset.tab}"]`);
-          if (panel) { panel.classList.add('is-active'); panel.hidden = false; }
-        });
-      });
-
-      SK.addRecentlyViewed(product.id);
-
-      let related = SK.products.filter(p => String(p.id) !== String(product.id) && product.category && p.category === product.category);
-      if (related.length < 4) {
-        related = related.concat(SK.products.filter(p => String(p.id) !== String(product.id) && !related.some(r => String(r.id) === String(p.id))));
-      }
-      related = related.slice(0, 4);
-      if (related.length) {
+      const related = SK.products.filter(item => String(item.id) !== String(product.id) && item.category === product.category).slice(0, 4);
+      if (related.length && SK.config.features?.relatedProducts !== false) {
         document.getElementById('relatedSection').hidden = false;
-        document.getElementById('relatedGrid').innerHTML = related.map(p => SK.renderProductCard(p)).join('');
+        document.getElementById('relatedGrid').innerHTML = related.map(item => SK.renderProductCard(item)).join('');
       }
-
-      if (!(SK.config.features && SK.config.features.recentlyViewed === false)) {
-        const recent = SK.getRecentlyViewed().map(SK.getProductById).filter(p => p && String(p.id) !== String(product.id)).slice(0, 4);
-        if (recent.length) {
-          document.getElementById('recentSection').hidden = false;
-          document.getElementById('recentGrid').innerHTML = recent.map(p => SK.renderProductCard(p)).join('');
-        }
+      const recentIds = SK.getRecentlyViewed().filter(id => String(id) !== String(product.id)).slice(0, 4);
+      const recent = recentIds.map(id => SK.getProductById(id)).filter(Boolean);
+      if (recent.length && SK.config.features?.recentlyViewed !== false) {
+        document.getElementById('recentSection').hidden = false;
+        document.getElementById('recentGrid').innerHTML = recent.map(item => SK.renderProductCard(item)).join('');
       }
-
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) metaDesc.content = product.description || (product.name + ' at Bulk Electronics.');
-      const ld = {
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: product.name,
-        description: product.description,
-        sku: product.sku || product.id,
-        image: SK.getProductImages(product),
-        brand: { '@type': 'Brand', name: 'Bulk Electronics' },
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'INR',
-          price: SK.minPrice(product),
-          availability: (product.stock || 'in_stock') === 'out_of_stock'
-            ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
-          url: location.href
-        }
-      };
-      if (rating) {
-        ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: rating, reviewCount: reviewCount || 1 };
-      }
-      const ldScript = document.createElement('script');
-      ldScript.type = 'application/ld+json';
-      ldScript.textContent = JSON.stringify(ld).replace(/</g, '\\u003c');
-      document.head.appendChild(ldScript);
-
       SK.observeReveal();
       SK.reveal();
     })();

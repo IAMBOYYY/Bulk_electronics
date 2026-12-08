@@ -1,41 +1,29 @@
 {
   "store": {
     "name": "Bulk Electronics",
-    "tagline": "Big tech. Small prices.",
+    "tagline": "Wholesale electronics from Indian makers.",
     "logo": "assets/brand/logo/logo-primary.svg",
     "logoReversed": "assets/brand/logo/logo-reversed.svg",
     "favicon": "assets/brand/favicons/favicon.svg",
     "currency": "INR",
     "currencySymbol": "₹",
     "locale": "en-IN",
-    "priceDecimals": 0
+    "priceDecimals": 0,
+    "gstin": ""
+  },
+  "theme": {
+    "default": "auto",
+    "showToggle": true
   },
   "design": {
-    "theme": "light",
-    "primaryColor": "#111111",
-    "accentColor": "#FF4D1C",
-    "onAccentColor": "#111111",
-    "bgColor": "#FFFFFF",
-    "surfaceColor": "#F5F5F5",
-    "lineColor": "#E6E6E6",
-    "textColor": "#111111",
-    "mutedColor": "#6B6B6B",
-    "successColor": "#0A7B47",
-    "dangerColor": "#D30005",
-    "displayFont": "Bebas Neue",
-    "bodyFont": "Inter",
-    "buttonStyle": "pill",
-    "animations": true,
-    "cardColor": "#FFFFFF",
-    "headingFont": "Bebas Neue",
-    "borderRadius": "0",
-    "heroStyle": "image",
-    "cardHoverEffect": "zoom",
-    "productColumns": 4
+    "accentColor": "#E4572E",
+    "onAccentColor": "#17181A",
+    "displayFont": "Archivo Black",
+    "bodyFont": "Inter"
   },
   "utilityBar": {
     "enabled": true,
-    "message": "Free shipping over ₹2,999 · 30-day returns · 1-year warranty",
+    "message": "Wholesale pricing · Bulk quantities · Orders on WhatsApp or email",
     "links": [
       { "label": "Track order", "url": "track.html" },
       { "label": "Help", "url": "faq.html" },
@@ -43,174 +31,178 @@
     ]
   },
   "ticker": {
-    "enabled": true,
-    "items": [
-      "Free shipping over ₹2,999",
-      "30-day easy returns",
-      "1-year warranty on every device",
-      "New drops every Friday",
-      "Pay on delivery or UPI"
-    ]
-  },
-  "images": {
-    "autoDiscover": true,
-    "formats": ["jpg", "webp", "png", "jpeg"]
+    "enabled": false,
+    "items": []
   },
   "announcement": {
     "enabled": false,
     "text": "",
-    "bgColor": "#FF4D1C",
-    "textColor": "#111111"
+    "bgColor": "#E4572E",
+    "textColor": "#17181A"
   },
   "hero": {
     "enabled": true,
-    "autoplay": true,
-    "intervalMs": 6000,
+    "autoplay": false,
+    "intervalMs": 6500,
     "pauseOnHover": true,
     "showArrows": true,
     "showDots": true,
-    "zoom": true,
+    "zoom": false,
     "meta": [
-      "Free shipping over ₹2,999",
-      "1-year warranty",
-      "30-day returns"
+      "Bulk quantities",
+      "Tier pricing",
+      "Confirmed by the seller"
     ],
     "slides": [
       {
-        "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=88",
-        "eyebrow": "New season · Drop 01",
-        "headline": "Tech that\\nmoves.",
-        "copy": "Audio, power, smart home and desk gear — chosen for how it feels, built for how you live. Less markup, more tech.",
-        "cta1Text": "Shop the drop",
+        "image": "",
+        "mobileImage": "",
+        "focalPoint": "center",
+        "overlay": 55,
+        "textAlign": "left",
+        "eyebrow": "Wholesale electronics · India",
+        "headline": "Stock up.\nSell more.",
+        "copy": "Power banks, earbuds, speakers, chargers and lighting sourced from Indian wholesalers. Clear minimums, quantity tiers and a direct line to the team.",
+        "cta1Text": "Browse the catalogue",
         "cta1Url": "shop.html",
-        "cta2Text": "Explore deals",
-        "cta2Url": "shop.html?deals=1"
+        "cta2Text": "Request a bulk quote",
+        "cta2Url": "contact.html",
+        "show": true
       },
       {
-        "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=2200&q=88",
-        "eyebrow": "Audio · New arrivals",
-        "headline": "Hear\\neverything.",
-        "copy": "Deep bass, clean highs and noise cancellation that actually works. Meet the headphones and earbuds everyone is talking about.",
-        "cta1Text": "Shop audio",
-        "cta1Url": "shop.html?category=audio",
-        "cta2Text": "Best sellers",
-        "cta2Url": "#bestsellers"
-      },
-      {
-        "image": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=2200&q=88",
-        "eyebrow": "Power · Charging",
-        "headline": "Power up\\nyour day.",
-        "copy": "GaN chargers, magnetic pads and power banks that keep up. Fast, safe and small enough to forget in your bag.",
-        "cta1Text": "Shop power",
-        "cta1Url": "shop.html?category=power",
+        "image": "",
+        "mobileImage": "",
+        "focalPoint": "center",
+        "overlay": 55,
+        "textAlign": "left",
+        "eyebrow": "Tier pricing",
+        "headline": "Buy more.\nPay less.",
+        "copy": "Every product has a clear minimum order and quantity tiers. The unit price drops as the order grows.",
+        "cta1Text": "See the range",
+        "cta1Url": "shop.html",
         "cta2Text": "Talk to us",
-        "cta2Url": "contact.html"
-      },
-      {
-        "image": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=2200&q=88",
-        "eyebrow": "Computing · Desk",
-        "headline": "Built for\\nmore.",
-        "copy": "Keyboards, hubs and monitors that make your desk feel intentional. Tested daily, priced honestly.",
-        "cta1Text": "Shop computing",
-        "cta1Url": "shop.html?category=computing",
-        "cta2Text": "Our story",
-        "cta2Url": "about.html"
+        "cta2Url": "contact.html",
+        "show": true
       }
-    ],
-    "headline": "Tech that moves.",
-    "subheadline": "Audio, power, smart home and desk gear — chosen for how it feels, built for how you live.",
-    "ctaText": "Shop the drop",
-    "ctaUrl": "shop.html",
-    "backgroundImage": ""
+    ]
   },
   "home": {
     "featuredCount": 8,
+    "order": ["featured", "promo", "categories", "deals", "bestsellers", "brands", "reviews", "quoteStrip"],
     "sections": {
       "featured": true,
-      "editorial": true,
+      "promo": true,
       "categories": true,
       "deals": true,
-      "benefits": true,
       "bestsellers": true,
       "brands": true,
-      "reviews": true,
-      "priceList": true
+      "reviews": false,
+      "quoteStrip": true
+    },
+    "promo": {
+      "image": "",
+      "alt": "",
+      "eyebrow": "Bulk orders",
+      "title": "Need a bulk quote?",
+      "text": "Send the products and quantities you need. We will confirm stock, tier pricing and delivery directly with you.",
+      "buttonLabel": "Message us on WhatsApp",
+      "buttonUrl": "contact.html",
+      "imageSide": "right",
+      "show": true
+    },
+    "quoteStrip": {
+      "enabled": true,
+      "eyebrow": "Bulk orders",
+      "title": "Need a bulk quote?",
+      "text": "Send your product list and quantities. We will reply with availability, tier pricing and delivery.",
+      "buttonLabel": "Message us on WhatsApp",
+      "buttonUrl": "contact.html"
     }
   },
+  "nav": {
+    "items": [
+      { "label": "Home", "type": "page", "target": "index.html", "openInNewTab": false, "showInHeader": true, "showInFooter": false, "children": [] },
+      { "label": "Shop", "type": "page", "target": "shop.html", "openInNewTab": false, "showInHeader": true, "showInFooter": true, "children": [] },
+      { "label": "Categories", "type": "category", "target": "", "openInNewTab": false, "showInHeader": true, "showInFooter": false, "children": [] },
+      { "label": "About", "type": "page", "target": "about.html", "openInNewTab": false, "showInHeader": true, "showInFooter": true, "children": [] },
+      { "label": "Contact", "type": "page", "target": "contact.html", "openInNewTab": false, "showInHeader": true, "showInFooter": true, "children": [] }
+    ]
+  },
+  "categories": {
+    "items": []
+  },
+  "brands": [],
   "bulk": {
     "defaultStep": 1,
-    "showFromPrice": false,
+    "showFromPrice": true,
     "showTierTable": true,
-    "showMoqTag": false
+    "showMoqTag": true,
+    "quoteButton": true,
+    "minOrderValue": 0
   },
   "commerce": {
-    "freeShippingThreshold": 2999,
-    "shippingFee": 99,
-    "codFee": 0
+    "shippingMode": "quoted",
+    "shippingLabel": "Shipping: confirmed with your quote",
+    "flatShippingFee": 0,
+    "gstEnabled": false,
+    "gstPercent": 18,
+    "gstIncluded": true
   },
-  "coupons": {
-    "WELCOME10": { "type": "percent", "value": 10, "label": "10% off your first order" },
-    "BULK500": { "type": "fixed", "value": 500, "label": "₹500 off orders over ₹4,999", "min": 4999 },
-    "FREESHIP": { "type": "shipping", "value": 0, "label": "Free shipping on this order" }
-  },
-  "categoryImages": {
-    "audio": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=84",
-    "power": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1000&q=84",
-    "smart-home": "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=84",
-    "wearables": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=84",
-    "computing": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=84",
-    "accessories": "https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&fit=crop&w=1000&q=84"
-  },
-  "brands": ["ANKER", "boAt", "NOISE", "realme", "MI", "SAMSUNG", "SONY", "JBL"],
   "contact": {
     "channels": {
       "whatsapp": "",
       "telegram": "",
-      "instagram": "bulkelectronics",
+      "instagram": "",
       "facebook": "",
       "email": "hello@bulkelectronics.in",
       "phone": "",
       "twitter": ""
     },
-    "primaryChannel": "email",
-    "checkoutChannels": ["email"],
-    "orderMessage": "Hi! I'd like to place an order from Bulk Electronics.",
+    "primaryChannel": "whatsapp",
+    "checkoutChannels": ["whatsapp", "email"],
+    "orderMessage": "Hi! I would like a quote for a wholesale order from Bulk Electronics.",
     "floatingButton": true,
-    "floatingChannel": "email"
+    "floatingChannel": "whatsapp"
   },
   "checkout": {
-    "paymentMethod": "cod",
-    "deliveryNote": "Demo checkout — no live payment is captured. We will confirm stock, payment and delivery with you after you place the order.",
+    "orderChannel": "whatsapp",
+    "buttonLabel": "Send order request",
+    "deliveryNote": "Shipping: confirmed with your quote.",
+    "thankYouMessage": "We have your order request and will confirm stock, pricing and delivery with you shortly.",
     "showOrderId": true,
-    "thankYouMessage": "Your order is in. We will confirm stock and delivery with you shortly.",
     "requirePhone": true,
-    "requireEmail": true,
-    "defaultCountry": "India"
+    "requireEmail": false,
+    "requireCompany": true,
+    "requireGstin": false,
+    "defaultCountry": "India",
+    "fields": {
+      "name": true,
+      "company": true,
+      "gstin": false,
+      "phone": true,
+      "email": false,
+      "address": true,
+      "city": true,
+      "state": true,
+      "pin": true
+    }
   },
   "payments": {
     "methods": {
-      "cod": true,
-      "social": true,
+      "cod": false,
+      "social": false,
       "stripe": false,
       "paypal": false,
-      "razorpay": true
+      "razorpay": false
     },
     "order": ["cod", "razorpay", "social", "stripe", "paypal"],
-    "stripe": {
-      "publishableKey": "",
-      "note": "Requires Vercel hosting. Set STRIPE_SECRET_KEY as a Vercel Environment Variable — see VERCEL-SETUP.md."
-    },
-    "paypal": {
-      "clientId": "",
-      "currency": "INR"
-    },
-    "razorpay": {
-      "keyId": ""
-    }
+    "stripe": { "publishableKey": "", "note": "" },
+    "paypal": { "clientId": "", "currency": "INR" },
+    "razorpay": { "keyId": "" }
   },
   "congrats": {
-    "heading": "Order received!",
-    "message": "We have your order and will confirm stock, payment and delivery with you shortly.",
+    "heading": "Request received",
+    "message": "We have your order request and will confirm stock, pricing and delivery with you shortly.",
     "imageUrl": "",
     "videoUrl": "",
     "audioUrl": ""
@@ -220,7 +212,7 @@
     "categories": true,
     "cart": true,
     "wishlist": true,
-    "coupons": true,
+    "coupons": false,
     "relatedProducts": true,
     "productSpecs": true,
     "stockBadge": true,
@@ -237,20 +229,45 @@
     "password": "admin123"
   },
   "footer": {
-    "tagline": "Big tech. Small prices. Audio, power, smart home and desk gear for everyday life.",
-    "showPoweredBy": false
+    "tagline": "Wholesale electronics sourced from Indian makers for shops and resellers.",
+    "note": "Power banks, audio, chargers, lighting, cables and wearables for bulk buyers.",
+    "showPoweredBy": false,
+    "columns": [
+      {
+        "title": "Shop",
+        "links": [
+          { "label": "All products", "url": "shop.html" },
+          { "label": "Wishlist", "url": "wishlist.html" }
+        ]
+      },
+      {
+        "title": "Help",
+        "links": [
+          { "label": "Track order", "url": "track.html" },
+          { "label": "FAQ", "url": "faq.html" },
+          { "label": "Shipping & returns", "url": "shipping-returns.html" }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          { "label": "About", "url": "about.html" },
+          { "label": "Contact", "url": "contact.html" }
+        ]
+      }
+    ]
   },
   "about": {
-    "story": "Bulk Electronics is a direct-to-you tech store. We work with makers and skip the layers in between so better audio, power and smart-home gear costs less. Every product is checked before it ships and backed by a one-year warranty.",
-    "mission": "Honest pricing, fast dispatch and a real person to talk to when something goes wrong."
+    "story": "Bulk Electronics supplies power banks, audio, chargers, lighting, cables and wearables from Indian makers to shops and resellers.",
+    "mission": "Clear bulk pricing, honest stock updates and a real person to talk to."
   },
   "business": {
     "legalName": "Bulk Electronics",
-    "address": "Bengaluru, India",
+    "address": "",
     "supportEmail": "hello@bulkelectronics.in",
     "supportPhone": "",
     "returnsWindowDays": "30",
-    "shippingNote": "Free shipping over ₹2,999. Orders placed before 4pm ship the same day."
+    "shippingNote": "Shipping and delivery timing are confirmed with you after your order."
   },
   "legal": {
     "privacyNotes": "",
@@ -261,86 +278,58 @@
     "nav": {
       "home": "Home",
       "shop": "Shop",
-      "audio": "Audio",
-      "power": "Power",
-      "smartHome": "Smart Home",
-      "deals": "Deals",
       "about": "About",
       "contact": "Contact"
     },
     "home": {
       "featured": {
-        "eyebrow": "New & featured",
-        "title": "Built for everyday.",
-        "intro": "Audio, power, smart home and desk essentials — tested, stocked and ready to ship.",
+        "eyebrow": "Wholesale range",
+        "title": "Bulk-ready electronics.",
+        "intro": "Power banks, audio, lighting, charging and wearables sourced for shops that sell in volume.",
         "linkText": "Shop all"
-      },
-      "editorial": {
-        "eyebrow": "The Bulk standard",
-        "title": "Less markup.\\nMore tech.",
-        "lede": "We work directly with makers and skip the middlemen, so you get better gear for less. Every product is checked, warrantied and ready to go.",
-        "buttonText": "Our story",
-        "buttonUrl": "about.html",
-        "stats": [
-          { "value": "1 yr", "label": "Warranty" },
-          { "value": "30 day", "label": "Returns" },
-          { "value": "24 hr", "label": "Dispatch" }
-        ]
       },
       "categories": {
         "eyebrow": "Shop by category",
-        "title": "Find your gear.",
+        "title": "Find your range.",
         "linkText": "All products"
       },
       "deals": {
-        "eyebrow": "Deals of the week",
-        "title": "Price drops.",
+        "eyebrow": "Price drops",
+        "title": "Lower unit prices.",
         "linkText": "Shop deals",
-        "note": "Ends Sunday at midnight. While stock lasts."
+        "note": "While stock lasts."
       },
       "bestsellers": {
-        "eyebrow": "Most wanted",
+        "eyebrow": "Most ordered",
         "title": "Best sellers.",
         "linkText": "Shop bestsellers"
       },
       "brands": {
         "eyebrow": "Brands we carry",
-        "title": "Trusted names. Better prices."
+        "title": "Names your customers know."
       },
-      "priceList": {
-        "eyebrow": "The drop list",
-        "title": "Get first access.",
-        "copy": "New arrivals, price drops and member-only offers. One email a week, never more.",
-        "placeholder": "you@email.com",
-        "buttonText": "Join the list"
-      },
-      "reviews": [
-        {
-          "rating": 5,
-          "quote": "Ordered the Pulse Pro and it arrived in two days. The ANC is genuinely impressive for the price.",
-          "author": "Aarav S. · Bengaluru"
-        },
-        {
-          "rating": 5,
-          "quote": "The 20K power bank has become my daily carry. It charges my phone three times over without breaking a sweat.",
-          "author": "Meera K. · Pune"
-        },
-        {
-          "rating": 4.5,
-          "quote": "Clean site, quick checkout, and the keyboard feels way more premium than it costs. Will be back.",
-          "author": "Rohan D. · Mumbai"
-        }
-      ]
+      "reviews": {
+        "eyebrow": "From buyers",
+        "title": "What shops say."
+      }
+    },
+    "empty": {
+      "title": "Products are being added.",
+      "text": "The catalogue is being prepared. Message us for the current stock list and wholesale prices.",
+      "buttonLabel": "Message us on WhatsApp",
+      "buttonUrl": "contact.html",
+      "shopTitle": "The catalogue is on its way.",
+      "shopText": "No products have been added yet. Send us a message and we will share the current stock list."
     },
     "shop": {
       "eyebrow": "Catalogue",
-      "title": "All gear",
-      "intro": "Filter the full range by category, price and stock. Free shipping over ₹2,999 and 30-day returns on everything.",
+      "title": "All products",
+      "intro": "Filter the full range by category, price and stock. Every price is a wholesale from-price and tier pricing applies automatically.",
       "filters": "Filters",
       "result": "products",
-      "empty": "No products have been added yet. Check back soon.",
+      "empty": "No products have been added yet. Message us for the current stock list.",
       "noMatch": "No products match these filters.",
-      "loadMore": "Load more",
+      "loadMore": "Show more",
       "clear": "Clear filters",
       "category": "Category",
       "maxPrice": "Max price",
@@ -358,91 +347,163 @@
     "product": {
       "description": "Description",
       "specs": "Specifications",
-      "shipping": "Shipping & returns",
+      "shipping": "Shipping",
       "reviews": "Reviews",
       "addToCart": "Add to cart",
-      "buyNow": "Buy it now",
-      "whatsapp": "Ask about this product",
+      "buyNow": "Send order request",
+      "whatsapp": "Ask on WhatsApp about this product",
+      "quote": "Request a quote",
       "moq": "Minimum order",
       "from": "From",
       "unit": "/unit",
-      "tierTitle": "Buy more, save more",
+      "tierTitle": "Bulk pricing",
       "qty": "Quantity",
       "total": "Total",
       "related": "Related products",
       "recently": "Recently viewed",
       "noImage": "Photo coming soon",
       "color": "Colour",
-      "inStock": "In stock · ships in 24 hours",
-      "lowStock": "Low stock · order soon",
+      "inStock": "In stock",
+      "lowStock": "Low stock",
       "outStock": "Out of stock",
-      "freeShip": "Free shipping over ₹2,999",
-      "warranty": "1-year warranty",
-      "returns": "30-day returns",
-      "secure": "Secure checkout",
+      "madeToOrder": "Made to order",
+      "warranty": "Quality checked",
+      "returns": "Returns as agreed",
+      "secure": "Confirmed by the seller",
       "save": "Save",
       "wishlist": "Save to wishlist",
-      "saved": "Saved"
+      "saved": "Saved",
+      "sku": "SKU",
+      "brand": "Brand",
+      "leadTime": "Lead time",
+      "packSize": "Pack size",
+      "gst": "GST",
+      "hsn": "HSN",
+      "share": "Share"
     },
     "cart": {
-      "title": "Your bag",
-      "empty": "Your bag is empty.",
+      "title": "Your cart",
+      "empty": "Your cart is empty.",
       "emptyCta": "Browse products",
       "summary": "Order summary",
       "subtotal": "Subtotal",
       "discount": "Discount",
       "shipping": "Shipping",
-      "free": "Free",
       "total": "Total",
-      "checkout": "Checkout",
-      "note": "Taxes included. Shipping calculated at checkout.",
+      "checkout": "Send order request",
+      "note": "Tier prices are recalculated from the quantity in your cart. Shipping is confirmed with your quote.",
       "remove": "Remove",
-      "coupon": "Promo code",
-      "couponPlaceholder": "Enter code",
-      "couponApply": "Apply",
-      "couponRemove": "Remove",
-      "couponInvalid": "That code isn’t valid.",
-      "couponApplied": "Promo applied.",
-      "freeShipLeft": "You’re {amount} away from free shipping.",
-      "freeShipDone": "Free shipping unlocked.",
-      "recommended": "You might also like"
+      "items": "Items",
+      "gst": "GST (included)",
+      "pdf": "Download cart as PDF",
+      "print": "Print cart",
+      "notes": "Order notes",
+      "notesPlaceholder": "Delivery city, timeline, anything we should know…",
+      "clear": "Clear cart",
+      "continue": "Continue shopping",
+      "emptyNote": "Add products to build a wholesale order. Shipping is confirmed with your quote."
     },
     "checkout": {
-      "title": "Checkout",
-      "intro": "Add your details and choose how you’d like to pay.",
-      "details": "Delivery details",
-      "contact": "Contact",
-      "address": "Shipping address",
-      "payment": "Payment",
+      "title": "Send your order request",
+      "intro": "Add your details and send the order to us. We will confirm stock, tier pricing and delivery directly.",
+      "details": "Your details",
       "summary": "Order summary",
-      "place": "Place order",
-      "back": "Edit bag",
-      "steps": ["Bag", "Details", "Done"],
-      "delivery": "Delivery",
-      "standard": "Standard delivery",
-      "standardDesc": "3–5 working days",
-      "express": "Express delivery",
-      "expressDesc": "1–2 working days · ₹149",
+      "place": "Send order request",
+      "back": "Edit cart",
+      "steps": ["Cart", "Details", "Done"],
       "notes": "Order notes",
-      "notesPlaceholder": "Delivery instructions, GST details, anything we should know...",
-      "demoNote": "Demo checkout — no live payment is captured."
+      "notesPlaceholder": "Delivery instructions, GST details, anything we should know…",
+      "company": "Company",
+      "gstin": "GSTIN",
+      "address": "Delivery address",
+      "contact": "Contact",
+      "pin": "PIN",
+      "state": "State",
+      "city": "City",
+      "name": "Full name",
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "track": {
+      "eyebrow": "Order tracker",
+      "title": "Where is it?",
+      "intro": "Enter the order number from your confirmation to see the latest status.",
+      "empty": "Your most recent order on this device is filled in automatically."
+    },
+    "wishlist": {
+      "eyebrow": "Wishlist",
+      "title": "Saved for later.",
+      "intro": "Keep an eye on the products you need. Prices and stock update automatically.",
+      "emptyTitle": "Nothing saved yet",
+      "emptyText": "Tap the heart on any product to keep it here for later."
     },
     "about": {
       "eyebrow": "Our story",
-      "title": "Better tech.\nLess noise.",
-      "story": "Bulk Electronics is a direct-to-you tech store. We work with makers and skip the layers in between so better audio, power and smart-home gear costs less. Every product is checked before it ships and backed by a one-year warranty.",
-      "mission": "Honest pricing, fast dispatch and a real person to talk to when something goes wrong."
+      "title": "Built for bulk.",
+      "intro": "Wholesale electronics sourced from Indian makers for shops and resellers.",
+      "story": "Bulk Electronics supplies power banks, earbuds, speakers, chargers, LED lighting and wearables from Indian makers to shops and resellers. We keep the range focused and the quantities flexible.",
+      "mission": "Clear bulk pricing, honest stock updates and a real person to talk to when something needs sorting."
     },
     "contact": {
       "eyebrow": "Contact",
-      "title": "Let’s talk tech.",
-      "intro": "Questions about a product, an order or a bundle? Send a message and we’ll get back to you within one working day.",
+      "title": "Let's talk stock.",
+      "intro": "Send a message with the products and quantities you need and we will reply with availability and pricing.",
       "formTitle": "Send a message",
       "formNote": "This opens your preferred contact channel with the message ready to send."
     },
+    "faq": {
+      "eyebrow": "Help centre",
+      "title": "Good questions. Straight answers.",
+      "intro": "Delivery, returns, pricing and ordering in bulk.",
+      "items": [
+        { "q": "How does wholesale pricing work?", "a": "Each product has a minimum order quantity and may have quantity tiers. The unit price drops as the quantity grows. The product page shows the tier table and the cart applies it automatically." },
+        { "q": "How is shipping calculated?", "a": "Shipping is confirmed with your quote. The cart and checkout show that shipping will be confirmed by the seller. We agree the delivery method and cost with you directly." },
+        { "q": "How do I place a bulk order?", "a": "Add products to the cart, then send the order request. It goes to our WhatsApp or email with the product list, quantities and your details." },
+        { "q": "Can I request a quote instead?", "a": "Yes. Use the request-a-quote button on a product or the contact page and send the products and quantities you need." },
+        { "q": "What is the minimum order?", "a": "The minimum order is shown on each product. The quantity input and the cart enforce it, and orders must be placed in the stated step." },
+        { "q": "Do you deliver across India?", "a": "Yes. We arrange delivery across India. Timing and cost depend on the items, quantity and destination and are confirmed with your quote." },
+        { "q": "Can I return stock?", "a": "Returns are agreed case by case. Contact us with the order number and the issue as soon as possible. See the shipping and returns page for the details." },
+        { "q": "How do I contact a real person?", "a": "Use the contact page or message us on WhatsApp or email. Include your order number or product list so we can help quickly." }
+      ]
+    },
+    "shipping": {
+      "eyebrow": "Shipping & returns",
+      "title": "Delivery, agreed with you.",
+      "intro": "Wholesale orders are confirmed directly so stock, pricing and delivery are clear before dispatch.",
+      "sections": [
+        { "title": "Delivery", "text": "Delivery timing and cost depend on the products, quantity and destination. We confirm both with your quote before dispatch." },
+        { "title": "Shipping cost", "text": "Shipping is confirmed with your quote. The cart shows that shipping will be confirmed by the seller; it is not calculated automatically." },
+        { "title": "Tracking", "text": "We share tracking details when the order is dispatched. You can also use the order tracker with your order number." },
+        { "title": "Returns", "text": "Returns are agreed case by case. Contact us with the order number and reason as soon as possible. Items must be unused and in their original packaging." },
+        { "title": "Warranty", "text": "Warranty cover depends on the product and supplier. The product page lists any warranty or lead-time notes. Keep your order number for claims." }
+      ]
+    },
+    "terms": {
+      "eyebrow": "Terms",
+      "title": "Terms of sale",
+      "intro": "The basics that apply when you send an order request to Bulk Electronics.",
+      "sections": [
+        { "title": "Orders", "text": "An order request is not a confirmed sale until we confirm stock, tier pricing and delivery with you. Order requests may be sent over the configured WhatsApp or email channel." },
+        { "title": "Pricing", "text": "Prices are per unit and tier prices are calculated from the quantity in your cart. Prices are indicative until the seller confirms the order. GST and other taxes are shown where applicable." },
+        { "title": "Availability", "text": "Stock levels are an indication rather than a live guarantee. If an item is unavailable, we will contact you to arrange a substitute, a later delivery or a refund of that item." },
+        { "title": "Delivery", "text": "Shipping and delivery timing are confirmed with your quote. We will agree the delivery method and cost with you before dispatch." },
+        { "title": "Returns", "text": "Returns are agreed case by case. Contact us with your order number and reason as soon as possible." }
+      ]
+    },
+    "privacy": {
+      "eyebrow": "Privacy",
+      "title": "Privacy policy",
+      "intro": "How this store handles the information you share when you browse and order.",
+      "sections": [
+        { "title": "What we collect", "text": "Your cart and wishlist are stored in your own browser. When you send an order request you enter your name, company, contact details and delivery address. We use these details to confirm stock, price and delivery." },
+        { "title": "How we use it", "text": "We use your details to prepare a quote and arrange delivery. We may contact you using the phone number, email address or chat channel you provide." },
+        { "title": "Where it is stored", "text": "Cart and wishlist data stay in your browser's local storage on this device. Order requests are sent to the seller's configured channel. We do not store payment card details on this site." },
+        { "title": "Your choices", "text": "You can clear your cart at any time from the cart page or by clearing this site's data in your browser. To ask about an order or request removal, contact us." }
+      ]
+    },
     "footer": {
-      "tagline": "Big tech. Small prices. Audio, power, smart home and desk gear for everyday life.",
-      "note": "Audio, power, smart home, wearables, computing and accessories — shipped across India."
+      "tagline": "Wholesale electronics sourced from Indian makers for shops and resellers.",
+      "note": "Power banks, audio, chargers, lighting, cables and wearables for bulk buyers."
     },
     "congrats": {
       "continue": "Continue shopping"

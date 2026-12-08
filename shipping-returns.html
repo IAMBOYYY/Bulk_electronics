@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shipping & returns — Bulk Electronics</title>
-  <meta name="description" content="Delivery times, shipping costs, returns, refunds and warranty information for Bulk Electronics orders.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="How delivery, shipping cost and returns work for wholesale orders.">
+  <meta name="theme-color" content="#F1EEE7">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/store.css">
+  <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='dark'||((!t||t==='auto')&&d)?'dark':'light');}catch(e){}})();</script>
   <style>html.sk-loading body { opacity: 0; }</style>
   <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
 </head>
@@ -19,59 +20,25 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="utilityBar"></div>
   <header id="siteHeader"></header>
-
   <main id="main">
-    <section class="content-hero">
-      <div class="shell">
-        <p class="eyebrow">Shipping &amp; returns</p>
-        <h1>Out the door.<br>And back again.</h1>
-        <p>Clear timelines, simple returns and a one-year warranty on every device.</p>
-      </div>
-    </section>
-
-    <section class="content-body">
-      <div class="shell">
-        <div class="content-narrow">
-          <h2>Delivery</h2>
-          <p>Orders placed before 4pm IST on a working day are usually dispatched the same day. Standard delivery takes 3–5 working days across India. Express delivery takes 1–2 working days where available. Remote pin codes may take a little longer.</p>
-
-          <h2>Shipping costs</h2>
-          <p>Shipping is free on orders over ₹2,999 after discounts. Below that, a flat ₹99 shipping fee applies. The exact amount is shown in the bag and at checkout before you pay.</p>
-
-          <h2>Tracking</h2>
-          <p>You will receive a tracking link once your order is dispatched. You can also open the <a href="track.html">order tracker</a> and enter your order number to see the latest status saved on this device.</p>
-
-          <h2>Returns</h2>
-          <p>Unused items in their original packaging can be returned within 30 days of delivery. Contact us with your order number and reason for return, and we will confirm the next step. Return shipping is free for faulty or incorrect items.</p>
-
-          <h2>Refunds</h2>
-          <p>Once we receive and inspect the return, refunds are processed within 5–7 working days to the original payment method. Cash on Delivery orders are refunded by bank transfer. Shipping fees are refunded only when the item was faulty or incorrect.</p>
-
-          <h2>Warranty</h2>
-          <p>Every device includes a one-year warranty against manufacturing defects. Keep your order number handy. The warranty does not cover accidental damage, water damage, normal wear and tear, or products that have been modified.</p>
-
-          <h2>Not eligible for return</h2>
-          <p>For hygiene and safety reasons, opened ear tips, used personal-care items and clearance items marked “final sale” cannot be returned unless faulty. If you are unsure, ask us before ordering.</p>
-
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:34px">
-            <a class="pill pill-dark" href="contact.html">Start a return</a>
-            <a class="pill pill-outline-dark" href="track.html">Track an order</a>
-            <a class="pill pill-outline-dark" href="faq.html">Read the FAQ</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="content-hero"><div class="shell"><p class="eyebrow" id="pageEyebrow">Shipping &amp; returns</p><h1 id="pageTitle">Delivery, agreed with you.</h1><p id="pageIntro"></p></div></section>
+    <section class="shell content-body"><div class="content-narrow" id="pageBody"></div><div id="pageContact"></div></section>
   </main>
-
   <footer id="siteFooter"></footer>
-
   <script src="js/app.js"></script>
   <script>
     (async function () {
       await SK.init();
       await SK.loadProducts();
       SK.renderShell('shipping');
-      SK.observeReveal();
+      const content = SK.config.content?.shipping || {};
+      document.getElementById('pageEyebrow').textContent = content.eyebrow || 'Shipping & returns';
+      document.getElementById('pageTitle').textContent = content.title || 'Delivery, agreed with you.';
+      document.getElementById('pageIntro').textContent = content.intro || '';
+      const sections = Array.isArray(content.sections) ? content.sections.filter(section => section && section.title) : [];
+      document.getElementById('pageBody').innerHTML = sections.map(section => `<h2>${SK.esc(section.title)}</h2><p>${SK.esc(section.text || '')}</p>`).join('') || '<p>Shipping details are being prepared. Message us for the current terms.</p>';
+      const url = SK.primaryContactUrl() || 'contact.html';
+      document.getElementById('pageContact').innerHTML = `<div class="empty-contact" style="margin-top:30px"><p>Need delivery for a specific quantity or city? Ask us.</p><a class="pill pill-dark" href="${SK.attr(url)}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ''}>Message us</a></div>`;
       SK.reveal();
     })();
   </script>

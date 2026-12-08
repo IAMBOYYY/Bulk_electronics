@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy — Bulk Electronics</title>
-  <meta name="description" content="How Bulk Electronics handles cart, wishlist and order information.">
-  <meta name="theme-color" content="#FFFFFF">
+  <title>Privacy policy — Bulk Electronics</title>
+  <meta name="description" content="How this store handles the information you share.">
+  <meta name="theme-color" content="#F1EEE7">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/store.css">
+  <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='dark'||((!t||t==='auto')&&d)?'dark':'light');}catch(e){}})();</script>
   <style>html.sk-loading body { opacity: 0; }</style>
   <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
 </head>
@@ -19,72 +20,25 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="utilityBar"></div>
   <header id="siteHeader"></header>
-
   <main id="main">
-    <section class="content-hero">
-      <div class="shell">
-        <p class="eyebrow">Privacy</p>
-        <h1>Privacy policy</h1>
-        <p>How this store handles the information you share when you browse and order.</p>
-      </div>
-    </section>
-
-    <section class="content-body">
-      <div class="shell">
-        <div class="content-narrow">
-          <h2>What we collect</h2>
-          <p>Your bag, wishlist and promo code are stored in your own browser so they survive a page reload. When you check out, you enter your name, phone number, email, delivery address and any order notes. Payment providers may also collect the details needed to process your chosen payment method.</p>
-
-          <h2>How we use it</h2>
-          <p>We use your details to confirm stock, price your order and arrange delivery. We may contact you using the phone number, email address or chat channel you provide.</p>
-
-          <h2>Where it is stored</h2>
-          <p>Bag, wishlist, promo and order data stay in your browser's local storage on this device. Payment details are handled by the payment provider you choose and are not stored on this site.</p>
-
-          <h2>Your choices</h2>
-          <p>You can clear your bag at any time from the bag page or by clearing this site's data in your browser. To ask about an order, or to request that your order details be removed, contact us using one of the channels on the <a href="contact.html">contact page</a>.</p>
-
-          <div id="legalNotes" hidden>
-            <h2>Additional notes</h2>
-            <p id="legalNotesText"></p>
-          </div>
-
-          <div id="businessDetails" hidden>
-            <h2>Business details</h2>
-            <table class="specs-table" id="businessTable"></table>
-          </div>
-
-          <p style="margin-top:28px"><a href="terms.html">Read the terms of sale</a> · <a href="shipping-returns.html">Shipping &amp; returns</a> · <a href="faq.html">FAQ</a></p>
-        </div>
-      </div>
-    </section>
+    <section class="content-hero"><div class="shell"><p class="eyebrow" id="pageEyebrow">Privacy</p><h1 id="pageTitle">Privacy policy</h1><p id="pageIntro"></p></div></section>
+    <section class="shell content-body"><div class="content-narrow" id="pageBody"></div><div id="pageContact"></div></section>
   </main>
-
   <footer id="siteFooter"></footer>
-
   <script src="js/app.js"></script>
   <script>
     (async function () {
       await SK.init();
       await SK.loadProducts();
-      SK.renderShell('legal');
-
-      const legal = SK.config.legal || {};
-      const business = SK.config.business || {};
-      if (legal.privacyNotes) {
-        document.getElementById('legalNotes').hidden = false;
-        document.getElementById('legalNotesText').textContent = legal.privacyNotes;
-      }
-      const rows = [
-        ['Legal name', business.legalName],
-        ['Address', business.address],
-        ['Email', business.supportEmail],
-        ['Phone', business.supportPhone]
-      ].filter(([, value]) => value);
-      if (rows.length) {
-        document.getElementById('businessDetails').hidden = false;
-        document.getElementById('businessTable').innerHTML = rows.map(([key, value]) => `<tr><td>${SK.esc(key)}</td><td>${SK.esc(value)}</td></tr>`).join('');
-      }
+      SK.renderShell('privacy');
+      const content = SK.config.content?.privacy || {};
+      document.getElementById('pageEyebrow').textContent = content.eyebrow || 'Privacy';
+      document.getElementById('pageTitle').textContent = content.title || 'Privacy policy';
+      document.getElementById('pageIntro').textContent = content.intro || '';
+      const sections = Array.isArray(content.sections) ? content.sections.filter(section => section && section.title) : [];
+      document.getElementById('pageBody').innerHTML = sections.map(section => `<h2>${SK.esc(section.title)}</h2><p>${SK.esc(section.text || '')}</p>`).join('') || '<p>Privacy details are being prepared. Message us with any question.</p>';
+      const url = SK.primaryContactUrl() || 'contact.html';
+      document.getElementById('pageContact').innerHTML = `<div class="empty-contact" style="margin-top:30px"><p>Questions about your data? Ask us.</p><a class="pill pill-dark" href="${SK.attr(url)}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ''}>Message us</a></div>`;
       SK.reveal();
     })();
   </script>

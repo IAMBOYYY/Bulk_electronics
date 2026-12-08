@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout — Bulk Electronics</title>
-  <meta name="description" content="Complete your Bulk Electronics order with delivery details and secure payment.">
-  <meta name="theme-color" content="#FFFFFF">
+  <title>Send your order request — Bulk Electronics</title>
+  <meta name="description" content="Send your wholesale order request. We confirm stock, tier pricing and delivery directly.">
+  <meta name="theme-color" content="#F1EEE7">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/store.css">
+  <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='dark'||((!t||t==='auto')&&d)?'dark':'light');}catch(e){}})();</script>
   <style>html.sk-loading body { opacity: 0; }</style>
   <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
 </head>
@@ -21,115 +22,14 @@
   <header id="siteHeader"></header>
 
   <main id="main">
-    <div class="shell">
-      <div class="steps-bar" aria-label="Checkout progress">
-        <span class="step-item" id="stepCart">Cart</span>
-        <span class="step-sep">/</span>
-        <span class="step-item active" id="stepDetails">Details</span>
-        <span class="step-sep">/</span>
-        <span class="step-item" id="stepDone">Done</span>
+    <section class="page-hero">
+      <div class="shell">
+        <p class="eyebrow">Checkout</p>
+        <h1 class="page-title" id="checkoutTitle">Send your order request</h1>
+        <p class="page-intro" id="checkoutIntro"></p>
       </div>
-    </div>
-
-    <div class="shell" id="checkoutContent" hidden>
-      <div class="checkout-layout">
-        <div class="checkout-main">
-          <section class="checkout-card">
-            <h2 id="detailsHeading">Your details</h2>
-            <form id="checkoutForm" novalidate>
-              <div class="skx-form-grid">
-                <div class="skx-frow">
-                  <label for="ckName">Full name *</label>
-                  <input class="skx-input" id="ckName" name="name" autocomplete="name" required>
-                </div>
-                <div class="skx-frow">
-                  <label for="ckPhone" id="phoneLabel">Phone *</label>
-                  <input class="skx-input" id="ckPhone" name="phone" type="tel" autocomplete="tel" required>
-                </div>
-                <div class="skx-frow full">
-                  <label for="ckEmail" id="emailLabel">Email</label>
-                  <input class="skx-input" id="ckEmail" name="email" type="email" autocomplete="email">
-                </div>
-                <div class="skx-frow full">
-                  <label for="ckAddr1">Address line 1 *</label>
-                  <input class="skx-input" id="ckAddr1" name="address1" autocomplete="address-line1" required>
-                </div>
-                <div class="skx-frow full">
-                  <label for="ckAddr2">Address line 2</label>
-                  <input class="skx-input" id="ckAddr2" name="address2" autocomplete="address-line2">
-                </div>
-                <div class="skx-frow">
-                  <label for="ckCity">City *</label>
-                  <input class="skx-input" id="ckCity" name="city" autocomplete="address-level2" required>
-                </div>
-                <div class="skx-frow">
-                  <label for="ckState">State</label>
-                  <input class="skx-input" id="ckState" name="state" autocomplete="address-level1">
-                </div>
-                <div class="skx-frow">
-                  <label for="ckZip">PIN / ZIP</label>
-                  <input class="skx-input" id="ckZip" name="zip" autocomplete="postal-code">
-                </div>
-                <div class="skx-frow">
-                  <label for="ckCountry">Country *</label>
-                  <input class="skx-input" id="ckCountry" name="country" autocomplete="country-name" required>
-                </div>
-                <div class="skx-frow full">
-                  <label for="ckNotes">Order notes</label>
-                  <textarea class="skx-textarea" id="ckNotes" name="notes" placeholder="Delivery instructions, GST details, anything we should know..."></textarea>
-                </div>
-              </div>
-            </form>
-          </section>
-
-          <section class="checkout-card payment-card">
-            <h2>Payment</h2>
-            <div id="skPaymentMethods"></div>
-            <p class="delivery-note" id="deliveryNote"></p>
-          </section>
-
-          <section>
-            <div id="skPlaceOrder"></div>
-            <p class="checkout-note"><a href="cart.html" id="editCart">Edit bag</a></p>
-            <div class="trust-strip checkout-trust" aria-label="Purchase benefits">
-              <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h11v11H3z"/><path d="M14 9h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-                <div><strong>Free shipping</strong><span>Over ₹2,999</span></div>
-              </div>
-              <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3.5v5.5c0 5-3.4 8-8 9.5-4.6-1.5-8-4.5-8-9.5V6.5z"/><path d="m9 12 2 2 4-4"/></svg>
-                <div><strong>1-year warranty</strong><span>Every device</span></div>
-              </div>
-              <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg>
-                <div><strong>30-day returns</strong><span>Easy and free</span></div>
-              </div>
-              <div class="trust-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                <div><strong>Secure checkout</strong><span>Your data is safe</span></div>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <aside class="order-summary-card">
-          <h2 id="summaryHeading">Order summary</h2>
-          <div id="orderLines"></div>
-          <div id="orderTotals"></div>
-          <div id="orderCoupon"></div>
-          <p class="summary-note" id="orderNote"></p>
-          <a class="link-line" href="shop.html">Continue shopping</a>
-        </aside>
-      </div>
-    </div>
-
-    <div class="shell">
-      <div class="empty-page" id="checkoutEmpty" hidden>
-        <h2>Your cart is empty</h2>
-        <p>Add products to your cart before checking out.</p>
-        <a class="pill pill-dark" href="shop.html">Browse products</a>
-      </div>
-    </div>
+    </section>
+    <section class="shell" id="checkoutMount"></section>
   </main>
 
   <footer id="siteFooter"></footer>
@@ -140,109 +40,95 @@
     (async function () {
       await SK.init();
       await SK.loadProducts();
-      SK.renderShell('checkout');
-
-      const c = (SK.config.content && SK.config.content.checkout) || {};
-      const cartText = (SK.config.content && SK.config.content.cart) || {};
-      const checkoutConfig = SK.config.checkout || {};
-      const setText = (id, value) => { const el = document.getElementById(id); if (el && value != null) el.textContent = value; };
-
-      setText('detailsHeading', c.details || 'Delivery details');
-      setText('summaryHeading', c.summary || 'Order summary');
-      setText('editCart', c.back || 'Edit bag');
-      setText('deliveryNote', checkoutConfig.deliveryNote || '');
-      setText('orderNote', cartText.note || '');
-      setText('stepCart', (c.steps && c.steps[0]) || 'Bag');
-      setText('stepDetails', (c.steps && c.steps[1]) || 'Details');
-      setText('stepDone', (c.steps && c.steps[2]) || 'Done');
-      if (checkoutConfig.requirePhone === false) setText('phoneLabel', 'Phone');
-      if (checkoutConfig.requireEmail === true) setText('emailLabel', 'Email *');
-      if (checkoutConfig.defaultCountry) document.getElementById('ckCountry').value = checkoutConfig.defaultCountry;
+      SK.renderShell('cart');
+      const content = SK.config.content?.checkout || {};
+      const checkout = SK.config.checkout || {};
+      const fields = checkout.fields || {};
+      const mount = document.getElementById('checkoutMount');
+      document.getElementById('checkoutTitle').textContent = content.title || 'Send your order request';
+      document.getElementById('checkoutIntro').textContent = content.intro || '';
+      document.title = (content.title || 'Checkout') + ' — ' + (SK.config.store?.name || 'Bulk Electronics');
 
       const lines = SK.cartLines();
-      const content = document.getElementById('checkoutContent');
-      const empty = document.getElementById('checkoutEmpty');
-      content.hidden = lines.length === 0;
-      empty.hidden = lines.length > 0;
-
       if (!lines.length) {
+        mount.innerHTML = `<div class="empty-page"><h2>Your cart is empty.</h2><p>Add products before sending an order request.</p><a class="pill pill-dark" href="shop.html" style="margin-top:20px">Browse products</a></div>`;
         SK.reveal();
         return;
       }
 
-      document.getElementById('orderLines').innerHTML = lines.map(line => {
-        const image = line.image
-          ? `<img src="${SK.attr(line.image)}" alt="${SK.attr(line.name)}" loading="lazy" onerror="this.style.display='none'">`
-          : SK.productPlaceholder(line.name);
-        return `
-          <div class="order-line">
-            <div class="order-line-img">${image}</div>
-            <div class="order-line-info">
-              <p class="order-line-name">${SK.esc(line.name)}${line.color ? ` · ${SK.esc(line.color)}` : ''}</p>
-              <p class="order-line-qty">${line.qty} × ${SK.price(line.unit)}</p>
-            </div>
-            <span class="order-line-price">${SK.price(line.total)}</span>
-          </div>`;
-      }).join('');
+      const totals = SK.cartTotals();
+      const notes = (() => { try { return localStorage.getItem('sk_order_notes') || ''; } catch (e) { return ''; } })();
+      const contact = SK.config.contact || {};
+      const channels = contact.channels || {};
+      const channel = [checkout.orderChannel, contact.primaryChannel, ...(contact.checkoutChannels || [])]
+        .filter(Boolean)
+        .find(key => String(channels[key] || '').trim()) || Object.keys(channels).find(key => String(channels[key] || '').trim());
+      const channelLabel = SK.CHANNEL_META[channel]?.label || 'the team';
+      const hasChannel = !!SK.orderUrl('test');
+      const field = (id, label, type, opts) => {
+        const options = opts || {};
+        if (options.hidden) return '';
+        return `<div class="skx-frow${options.full ? ' full' : ''}">
+          <label for="${id}">${SK.esc(label)}${options.required ? '' : ' <span class="muted">(optional)</span>'}</label>
+          <input class="skx-input" id="${id}" name="${id}" type="${type || 'text'}" ${options.required ? 'required' : ''} autocomplete="${options.autocomplete || 'off'}" placeholder="${SK.attr(options.placeholder || '')}">
+        </div>`;
+      };
+      const steps = (content.steps || ['Cart', 'Details', 'Done']).map((label, index) => `<span class="step-item${index < 2 ? ' done' : ''}${index === 1 ? ' active' : ''}">${SK.esc(label)}</span>`).join('<span class="step-sep">→</span>');
 
-      const orderCoupon = document.getElementById('orderCoupon');
-      let couponMessage = null;
-
-      function renderTotals() {
-        const t = SK.cartTotals();
-        document.getElementById('orderTotals').innerHTML = `
-          <div class="totals-list">
-            <div class="totals-row"><span>${SK.esc(cartText.subtotal || 'Subtotal')}</span><strong>${SK.price(t.subtotal)}</strong></div>
-            ${t.discount ? `<div class="totals-row is-discount"><span>${SK.esc(cartText.discount || 'Discount')}${t.coupon ? ` · ${SK.esc(t.coupon.code)}` : ''}</span><strong>−${SK.price(t.discount)}</strong></div>` : ''}
-            <div class="totals-row${t.shipping ? '' : ' is-free'}"><span>${SK.esc(cartText.shipping || 'Shipping')}</span><strong>${t.shipping ? SK.price(t.shipping) : SK.esc(cartText.free || 'Free')}</strong></div>
-            <div class="totals-row is-total"><span>${SK.esc(cartText.total || 'Total')}</span><strong>${SK.price(t.total)}</strong></div>
-          </div>`;
-
-        const info = t.coupon;
-        if (info && (!info.min || t.subtotal >= info.min)) {
-          orderCoupon.innerHTML = `
-            <div class="coupon-box">
-              <span class="coupon-label">${SK.esc(cartText.coupon || 'Promo code')}</span>
-              <div class="coupon-applied">
-                <strong>${SK.ICONS.check}${SK.esc(info.code)} · ${SK.esc(info.label)}</strong>
-                <button type="button" data-coupon-remove>${SK.esc(cartText.couponRemove || 'Remove')}</button>
+      mount.innerHTML = `<div class="steps-bar">${steps}</div>
+        <div class="checkout-layout">
+          <form class="checkout-main" id="checkoutForm" novalidate>
+            <section class="checkout-card">
+              <h2><span class="num">1</span>${SK.esc(content.details || 'Your details')}</h2>
+              <div class="skx-form-grid">
+                ${field('ckName', content.name || 'Full name', 'text', { required: fields.name !== false, autocomplete: 'name' })}
+                ${field('ckCompany', content.company || 'Company', 'text', { required: checkout.requireCompany || fields.company === true, hidden: fields.company === false, autocomplete: 'organization' })}
+                ${field('ckGstin', content.gstin || 'GSTIN', 'text', { required: checkout.requireGstin || fields.gstin === true, hidden: fields.gstin !== true && !checkout.requireGstin })}
+                ${field('ckPhone', content.phone || 'Phone', 'tel', { required: fields.phone !== false, autocomplete: 'tel' })}
+                ${field('ckEmail', content.email || 'Email', 'email', { required: checkout.requireEmail || fields.email === true, autocomplete: 'email' })}
+                ${field('ckAddr1', content.address || 'Delivery address', 'text', { required: fields.address !== false, full: true, autocomplete: 'street-address' })}
+                ${field('ckAddr2', 'Address line 2', 'text', { hidden: fields.address === false })}
+                ${field('ckCity', content.city || 'City', 'text', { required: fields.city !== false, autocomplete: 'address-level2' })}
+                ${field('ckState', content.state || 'State', 'text', { required: fields.state !== false, autocomplete: 'address-level1' })}
+                ${field('ckZip', content.pin || 'PIN code', 'text', { required: fields.pin !== false, autocomplete: 'postal-code' })}
+                <input type="hidden" id="ckCountry" value="${SK.attr(checkout.defaultCountry || 'India')}">
               </div>
-              ${couponMessage ? `<p class="coupon-msg ${couponMessage.cls}">${SK.esc(couponMessage.text)}</p>` : ''}
-            </div>`;
-        } else {
-          orderCoupon.innerHTML = `
-            <div class="coupon-box">
-              <label class="coupon-label" for="orderCouponInput">${SK.esc(cartText.coupon || 'Promo code')}</label>
-              <form class="coupon-form" id="orderCouponForm">
-                <input id="orderCouponInput" type="text" placeholder="${SK.attr(cartText.couponPlaceholder || 'Enter code')}" autocomplete="off" aria-label="Promo code">
-                <button type="submit">${SK.esc(cartText.couponApply || 'Apply')}</button>
-              </form>
-              ${couponMessage ? `<p class="coupon-msg ${couponMessage.cls}">${SK.esc(couponMessage.text)}</p>` : `<p class="coupon-msg">Try WELCOME10 or FREESHIP.</p>`}
-            </div>`;
-        }
-      }
+            </section>
+            <section class="checkout-card">
+              <h2><span class="num">2</span>${SK.esc(content.notes || 'Order notes')}</h2>
+              <div class="skx-frow"><label for="ckNotes">Anything we should know?</label><textarea class="skx-textarea" id="ckNotes" name="ckNotes" rows="4" placeholder="Delivery city, timeline, GST details…">${SK.esc(notes)}</textarea></div>
+              <p class="delivery-note">${SK.esc(checkout.deliveryNote || SK.shippingText(totals))}</p>
+              ${hasChannel ? `<p class="checkout-note">Your request opens in ${SK.esc(channelLabel)} with the product list filled in.</p>` : `<p class="checkout-note" style="color:#B3261E">No contact channel is configured yet. The request will be saved on this device, but the seller needs to add a WhatsApp number or email in Setup.</p>`}
+            </section>
+            <div>
+              <button class="skx-place-btn" type="submit" id="placeOrder">${SK.esc(checkout.buttonLabel || content.place || 'Send order request')}</button>
+              <p class="checkout-note"><a href="cart.html">← ${SK.esc(content.back || 'Edit cart')}</a></p>
+            </div>
+          </form>
+          <aside class="order-summary-card">
+            <h2>${SK.esc(content.summary || 'Order summary')}</h2>
+            <div>${lines.map(line => `<div class="order-line">
+              <div class="order-line-img">${line.image ? `<img src="${SK.attr(line.image)}" alt="${SK.attr(line.name)}" loading="lazy">` : SK.productPlaceholder(line.product?.category)}</div>
+              <div class="order-line-info"><p class="order-line-name">${SK.esc(line.name)}</p><p class="order-line-qty">${line.qty} × ${SK.price(line.unit)} / ${SK.esc(line.unitName)}${line.color ? ` · ${SK.esc(line.color)}` : ''}</p></div>
+              <span class="order-line-price">${SK.price(line.total)}</span>
+            </div>`).join('')}</div>
+            <div class="totals-list">
+              <div class="totals-row"><span>${SK.esc(content.subtotal || 'Subtotal')}</span><strong>${SK.price(totals.subtotal)}</strong></div>
+              ${totals.discount ? `<div class="totals-row is-discount"><span>Discount</span><strong>−${SK.price(totals.discount)}</strong></div>` : ''}
+              <div class="totals-row"><span>Shipping</span><strong>${SK.esc(SK.shippingText(totals))}</strong></div>
+              ${totals.gstEnabled ? `<div class="totals-row"><span>${totals.gstIncluded ? 'GST (included)' : 'GST'}</span><strong>${SK.price(totals.gst)}</strong></div>` : ''}
+              <div class="totals-row is-total"><span>Total</span><strong>${SK.price(totals.total)}</strong></div>
+            </div>
+            <p class="summary-note">${SK.esc(SK.config.commerce?.shippingLabel || 'Shipping: confirmed with your quote.')}</p>
+          </aside>
+        </div>`;
 
-      orderCoupon.addEventListener('submit', event => {
-        if (!event.target.matches('#orderCouponForm')) return;
+      document.getElementById('checkoutForm').addEventListener('submit', event => {
         event.preventDefault();
-        const input = document.getElementById('orderCouponInput');
-        const result = SK.applyCoupon(input ? input.value : '');
-        couponMessage = { text: result.message, cls: result.ok ? 'is-success' : 'is-error' };
-        renderTotals();
+        const notesField = document.getElementById('ckNotes');
+        try { localStorage.setItem('sk_order_notes', notesField.value); } catch (e) {}
+        SK.sendOrderRequest('./index.html', document.getElementById('placeOrder'));
       });
-
-      orderCoupon.addEventListener('click', event => {
-        if (event.target.closest('[data-coupon-remove]')) {
-          SK.clearCoupon();
-          couponMessage = { text: 'Promo removed.', cls: '' };
-          renderTotals();
-        }
-      });
-
-      document.addEventListener('sk:coupon', () => { couponMessage = null; renderTotals(); });
-      renderTotals();
-
-      SK.renderPlaceOrderArea('skPlaceOrder', './index.html');
       SK.reveal();
     })();
   </script>

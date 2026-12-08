@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wishlist — Bulk Electronics</title>
-  <meta name="description" content="Your saved Bulk Electronics products, ready when you are.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#F1EEE7">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/store.css">
+  <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='dark'||((!t||t==='auto')&&d)?'dark':'light');}catch(e){}})();</script>
   <style>html.sk-loading body { opacity: 0; }</style>
   <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
 </head>
@@ -19,68 +19,40 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div id="utilityBar"></div>
   <header id="siteHeader"></header>
-
   <main id="main">
-    <section class="page-hero">
-      <div class="shell">
-        <p class="eyebrow">Wishlist</p>
-        <h1 class="page-title">Saved for later.</h1>
-        <p class="page-intro">Keep an eye on the things you love. Prices and stock update automatically.</p>
-      </div>
-    </section>
-
-    <div class="shell">
-      <div class="wishlist-toolbar">
-        <p id="wishCount">0 saved products</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="pill pill-outline-dark" type="button" id="wishClear" hidden>Clear all</button>
-          <a class="pill pill-dark" href="shop.html">Shop all</a>
-        </div>
-      </div>
-      <div class="product-grid" id="wishGrid"></div>
-      <div id="wishEmpty"></div>
-    </div>
+    <section class="page-hero"><div class="shell"><p class="eyebrow" id="wishEyebrow">Wishlist</p><h1 class="page-title" id="wishTitle">Saved for later.</h1><p class="page-intro" id="wishIntro"></p></div></section>
+    <section class="shell section" id="wishMount"></section>
   </main>
-
   <footer id="siteFooter"></footer>
-
   <script src="js/app.js"></script>
   <script>
     (async function () {
       await SK.init();
       await SK.loadProducts();
       SK.renderShell('wishlist');
-
-      const grid = document.getElementById('wishGrid');
-      const empty = document.getElementById('wishEmpty');
-      const count = document.getElementById('wishCount');
-      const clear = document.getElementById('wishClear');
-
-      function render() {
-        const products = SK.getWishlist().map(SK.getProductById).filter(Boolean);
-        grid.innerHTML = products.map(p => SK.renderProductCard(p)).join('');
-        empty.innerHTML = products.length ? '' : SK.emptyState(
-          'Nothing saved yet',
-          'Tap the heart on any product to keep it here for later.',
-          'Browse products',
-          'shop.html'
-        );
-        count.textContent = products.length + (products.length === 1 ? ' saved product' : ' saved products');
-        clear.hidden = products.length === 0;
-        SK.updateWishlistBadge();
+      const content = SK.config.content?.wishlist || {};
+      document.getElementById('wishEyebrow').textContent = content.eyebrow || 'Wishlist';
+      document.getElementById('wishTitle').textContent = content.title || 'Saved for later.';
+      document.getElementById('wishIntro').textContent = content.intro || '';
+      const mount = document.getElementById('wishMount');
+      const render = () => {
+        const ids = SK.getWishlist();
+        const products = ids.map(id => SK.getProductById(id)).filter(Boolean);
+        if (!products.length) {
+          mount.innerHTML = `<div class="empty-page"><h2>${SK.esc(content.emptyTitle || 'Nothing saved yet')}</h2><p>${SK.esc(content.emptyText || 'Tap the heart on any product to keep it here for later.')}</p><a class="pill pill-dark" href="shop.html">Browse products</a></div>`;
+          return;
+        }
+        mount.innerHTML = `<div class="wishlist-toolbar"><p>${products.length} saved ${products.length === 1 ? 'product' : 'products'}</p><button class="pill" type="button" id="clearWish">Clear wishlist</button></div><div class="product-grid">${products.map(product => SK.renderProductCard(product)).join('')}</div>`;
+        document.getElementById('clearWish').addEventListener('click', () => {
+          try { localStorage.removeItem(SK.WISH_KEY); } catch (e) {}
+          SK.updateWishlistBadge();
+          render();
+        });
         SK.observeReveal();
-        SK.reveal();
-      }
-
-      clear.addEventListener('click', () => {
-        try { localStorage.removeItem(SK.WISH_KEY); } catch (e) {}
-        SK.updateWishlistBadge();
-        document.dispatchEvent(new CustomEvent('sk:wishlist'));
-        render();
-      });
-
+      };
       document.addEventListener('sk:wishlist', render);
       render();
+      SK.reveal();
     })();
   </script>
 </body>

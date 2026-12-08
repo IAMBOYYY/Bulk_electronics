@@ -6,803 +6,806 @@
   <title>Setup — Bulk Electronics</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/store.css">
+  <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='dark'||((!t||t==='auto')&&d)?'dark':'light');}catch(e){}})();</script>
   <style>
-    :root { --ink:#17181A; --paper:#FFFFFF; --surface:#F1EEE7; --line:#E3DFD6; --muted:#5F636A; --accent:#E4572E; --display:'Bebas Neue',Impact,sans-serif; --sans:'Inter',sans-serif; }
-    *,*::before,*::after { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.5; }
-    a { color:inherit; }
-    .top { border-bottom:1px solid var(--line); background:rgba(255,255,255,.94); backdrop-filter:blur(12px); position:sticky; top:0; z-index:10; }
-    .top-inner { width:min(880px,calc(100% - 32px)); margin:0 auto; display:flex; align-items:center; justify-content:space-between; min-height:64px; gap:16px; }
-    .top img { height:28px; width:auto; }
-    .top a.small { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid currentColor; padding-bottom:2px; text-decoration:none; }
-    .page { width:min(880px,calc(100% - 32px)); margin:0 auto; padding:36px 0 70px; }
-    .intro { margin-bottom:26px; }
-    .eyebrow { margin:0 0 8px; color:var(--muted); font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; }
-    h1 { font-family:var(--display); font-size:clamp(42px,7vw,72px); font-weight:400; line-height:.9; margin:0 0 10px; text-transform:uppercase; }
-    .intro p { color:var(--muted); font-size:13px; max-width:62ch; margin:0; }
-    .progress { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:24px; }
-    .pdot { width:30px; height:30px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--paper); color:var(--muted); font-size:11px; font-weight:700; }
-    .pdot.active { background:var(--ink); border-color:var(--ink); color:var(--paper); }
-    .pdot.done { background:var(--surface); border-color:var(--ink); color:var(--ink); }
-    .step { display:none; border:1px solid var(--line); background:var(--surface); padding:clamp(20px,4vw,32px); }
-    .step.active { display:block; }
-    .step-title { font-family:var(--display); font-size:34px; font-weight:400; line-height:1; text-transform:uppercase; margin:0 0 6px; }
-    .step-desc { color:var(--muted); font-size:12.5px; line-height:1.7; margin:0 0 20px; }
-    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
-    .frow { margin-bottom:12px; }
-    .frow label { display:block; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
-    .frow small { display:block; color:var(--muted); font-size:10.5px; margin-top:4px; letter-spacing:0; text-transform:none; font-weight:400; }
-    .fi,.fsel,.fta { width:100%; border:1px solid var(--line); border-radius:4px; background:var(--paper); color:var(--ink); padding:10px 12px; font:inherit; font-size:13px; outline:none; }
-    .fi:focus,.fsel:focus,.fta:focus { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink); }
-    .fta { resize:vertical; min-height:74px; line-height:1.5; }
-    .fta.mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
-    .color-row { display:flex; gap:8px; }
-    .color-row .fi { flex:1; }
-    .cpick { width:42px; height:42px; padding:2px; border:1px solid var(--line); border-radius:4px; background:var(--paper); cursor:pointer; flex:none; }
-    .toggles { border-top:1px solid var(--line); margin-top:4px; }
-    .toggle-row { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--line); }
-    .toggle-row strong { display:block; font-size:13px; font-weight:600; }
-    .toggle-row span.sub { display:block; font-size:11px; color:var(--muted); }
-    .switch { position:relative; width:42px; height:24px; flex:none; }
-    .switch input { opacity:0; width:0; height:0; position:absolute; }
-    .switch i { position:absolute; inset:0; border-radius:99px; background:#d8d4ca; cursor:pointer; transition:background .2s; }
-    .switch i::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--paper); transition:transform .2s; }
-    .switch input:checked + i { background:var(--ink); }
-    .switch input:checked + i::after { transform:translateX(18px); }
-    .hint { padding:12px 14px; border:1px solid var(--line); background:var(--paper); color:var(--muted); font-size:11.5px; line-height:1.65; margin-bottom:14px; }
-    .hint strong { color:var(--ink); }
-    .step-nav { display:flex; justify-content:space-between; gap:12px; margin-top:24px; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 24px; border-radius:999px; border:1px solid transparent; font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; }
-    .btn.back { background:transparent; border-color:var(--line); color:var(--muted); }
-    .btn.next { background:var(--ink); color:var(--paper); }
-    .btn.next:hover { background:var(--accent); color:var(--ink); }
-    .btn.ghost { background:var(--paper); border-color:var(--line); color:var(--ink); }
-    .btn[disabled] { opacity:.4; cursor:not-allowed; }
-    .result { display:none; border:1px solid var(--line); background:var(--surface); padding:clamp(22px,4vw,34px); }
-    .result.active { display:block; }
-    .result h2 { font-family:var(--display); font-size:40px; font-weight:400; line-height:1; text-transform:uppercase; margin:0 0 8px; }
-    .result p { color:var(--muted); font-size:12.5px; line-height:1.7; margin:0 0 16px; }
-    .json-out { width:100%; min-height:320px; background:#141414; color:#f2efe7; border:1px solid #2a2b2e; border-radius:4px; padding:16px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; line-height:1.6; resize:vertical; }
-    .result-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-    .steps-list { margin:22px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
-    .steps-list li { display:flex; gap:10px; align-items:flex-start; font-size:12px; line-height:1.6; color:var(--muted); }
-    .steps-list b { flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:10px; }
-    .status { min-height:18px; margin-top:8px; font-size:11.5px; color:var(--muted); }
-    .status.error { color:#B3261E; }
-    @media(max-width:640px) { .grid2,.grid3 { grid-template-columns:1fr; } .top-inner { flex-wrap:wrap; padding:10px 0; } }
+    body { background: var(--paper); }
+    .setup-top { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .setup-top-inner { width: min(1320px, calc(100% - 32px)); margin: 0 auto; min-height: 68px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .setup-logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 21px; letter-spacing: -.03em; }
+    .setup-logo img { height: 28px; width: auto; }
+    .setup-spacer { flex: 1; }
+    .setup-wrap { width: min(1320px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 70px; }
+    .setup-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
+    .setup-head h1 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 5vw, 62px); line-height: 1; text-transform: uppercase; letter-spacing: -.03em; }
+    .setup-head p { color: var(--muted); font-size: 12.5px; line-height: 1.7; margin-top: 6px; max-width: 72ch; }
+    .setup-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); margin-bottom: 16px; font-size: 12px; color: var(--muted); }
+    .setup-banner strong { color: var(--ink); }
+    .setup-layout { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 22px; align-items: start; }
+    .setup-section { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); margin-bottom: 12px; overflow: hidden; }
+    .setup-section > summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; cursor: pointer; list-style: none; }
+    .setup-section > summary::-webkit-details-marker { display: none; }
+    .setup-section > summary h2 { font-family: var(--display); font-size: 24px; font-weight: 400; line-height: 1; text-transform: uppercase; }
+    .setup-section > summary span { color: var(--muted); font-size: 11px; }
+    .setup-section > summary::after { content: "+"; font-size: 22px; color: var(--muted); }
+    .setup-section[open] > summary::after { content: "−"; }
+    .setup-section-body { padding: 0 18px 18px; border-top: 1px solid var(--line); }
+    .setup-section-body > p { color: var(--muted); font-size: 11.5px; line-height: 1.65; margin: 12px 0; }
+    .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .setup-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .setup-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .setup-field.full { grid-column: 1 / -1; }
+    .setup-field > label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .setup-field input[type="text"], .setup-field input[type="number"], .setup-field input[type="password"], .setup-field input[type="url"], .setup-field select, .setup-field textarea {
+      width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; outline: none;
+    }
+    .setup-field textarea { min-height: 82px; resize: vertical; line-height: 1.55; }
+    .setup-field input:focus, .setup-field select:focus, .setup-field textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+    .setup-field textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+    .setup-field .help { color: var(--muted); font-size: 10.5px; line-height: 1.5; }
+    .setup-field .invalid { border-color: #B3261E !important; }
+    .setup-toggle { flex-direction: row; align-items: center; min-height: 40px; gap: 9px; }
+    .setup-toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .color-wrap { display: grid; grid-template-columns: 1fr 44px; gap: 8px; }
+    .color-wrap input[type="color"] { width: 44px; min-height: 44px; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); }
+    .repeater { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .repeater-item { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); padding: 12px; }
+    .repeater-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .repeater-head strong { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .repeater-actions { display: flex; gap: 5px; }
+    .repeater-actions button, .setup-mini { min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 10.5px; font-weight: 600; }
+    .repeater-actions button:hover, .setup-mini:hover { border-color: var(--ink); }
+    .setup-preview { position: sticky; top: 88px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow: hidden; }
+    .setup-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .setup-preview-head strong { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .setup-preview-frame { width: 100%; height: 620px; background: var(--paper); border: 0; display: block; }
+    .setup-preview.mobile .setup-preview-frame { width: 390px; max-width: 100%; margin: 0 auto; }
+    .setup-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .setup-actions .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .setup-raw { width: 100%; min-height: 300px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #17181A; color: #F1EEE7; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.6; resize: vertical; }
+    .setup-status { position: fixed; left: 50%; bottom: 24px; z-index: 100; transform: translate(-50%, 20px); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; text-align: center; }
+    .setup-status.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    .setup-status.error { background: #B3261E; color: #fff; }
+    @media (max-width: 1100px) { .setup-layout { grid-template-columns: 1fr; } .setup-preview { position: static; } .setup-preview-frame { height: 520px; } }
+    @media (max-width: 640px) { .setup-grid, .setup-grid.three { grid-template-columns: 1fr; } .setup-top-inner { padding: 10px 0; } .setup-preview-frame { height: 440px; } }
   </style>
 </head>
-<body>
-  <header class="top">
-    <div class="top-inner">
-      <a href="index.html"><img src="assets/brand/logo/logo-primary.svg" alt="Bulk Electronics"></a>
-      <a class="small" href="index.html">View store</a>
+<body class="store-stride">
+  <header class="setup-top">
+    <div class="setup-top-inner">
+      <a class="setup-logo" href="index.html"><img src="assets/brand/logo/logo-primary.svg" alt="">Setup</a>
+      <span class="setup-spacer"></span>
+      <button class="pill" type="button" onclick="toggleTheme()">Theme</button>
+      <button class="pill" type="button" onclick="refreshPreview()">Refresh preview</button>
+      <a class="pill" href="index.html" target="_blank" rel="noopener">View store</a>
+      <a class="pill" href="admin.html">Admin</a>
     </div>
   </header>
 
-  <main class="page">
-    <div class="intro">
-      <p class="eyebrow">Store setup</p>
-      <h1>Run the store.</h1>
-      <p>Edit the content your storefront uses, then download the updated <strong>config.json</strong> and upload it to the repository root. Existing settings are loaded into this form first, so blank fields keep their current value.</p>
+  <main class="setup-wrap">
+    <div class="setup-head">
+      <div>
+        <p class="eyebrow">Store setup</p>
+        <h1>Run the store.</h1>
+        <p>Edit the content your storefront reads. Existing settings load first, drafts save automatically on this device, and publishing writes the same <strong>config.json</strong> to GitHub without removing settings the form does not show.</p>
+      </div>
+      <div class="row">
+        <button class="pill" type="button" onclick="downloadConfig()">Download config.json</button>
+        <button class="pill" type="button" onclick="copyConfig()">Copy JSON</button>
+        <button class="pill pill-dark" type="button" onclick="publishConfig()">Publish to GitHub</button>
+      </div>
     </div>
 
-    <div class="progress" id="progress"></div>
+    <div class="setup-banner" id="draftBanner" hidden>
+      <span>A saved draft from <strong id="draftTime"></strong> is on this device.</span>
+      <span class="row"><button class="setup-mini" type="button" onclick="restoreDraft()">Restore draft</button><button class="setup-mini" type="button" onclick="discardDraft()">Discard</button></span>
+    </div>
+    <div class="setup-banner" id="validationBanner" hidden></div>
 
-    <section class="step active" data-step="1">
-      <p class="eyebrow">Step 1 of 7</p>
-      <h2 class="step-title">Store &amp; brand</h2>
-      <p class="step-desc">Name, tagline and the brand files used across the site.</p>
-      <div class="grid2">
-        <div class="frow"><label for="sName">Store name</label><input class="fi" id="sName" placeholder="Bulk Electronics"></div>
-        <div class="frow"><label for="sTag">Tagline</label><input class="fi" id="sTag" placeholder="Wholesale electronics from Indian makers."></div>
-      </div>
-      <div class="frow"><label for="sLogo">Logo path</label><input class="fi" id="sLogo" placeholder="assets/brand/logo/logo-primary.svg"></div>
-      <div class="frow"><label for="sLogoRev">Reversed logo path</label><input class="fi" id="sLogoRev" placeholder="assets/brand/logo/logo-reversed.svg"></div>
-      <div class="frow"><label for="sFav">Favicon path</label><input class="fi" id="sFav" placeholder="assets/brand/favicons/favicon.svg"></div>
-      <div class="grid3">
-        <div class="frow"><label for="sCurrency">Currency code</label><input class="fi" id="sCurrency" placeholder="INR"></div>
-        <div class="frow"><label for="sSymbol">Currency symbol</label><input class="fi" id="sSymbol" placeholder="₹"></div>
-        <div class="frow"><label for="sLocale">Locale</label><input class="fi" id="sLocale" placeholder="en-IN"></div>
-      </div>
-      <div class="frow"><label for="sDecimals">Price decimals</label><input class="fi" id="sDecimals" type="number" min="0" max="2" placeholder="0"></div>
-      <div class="step-nav"><span></span><button class="btn next" type="button" onclick="go(2)">Next</button></div>
-    </section>
+    <div class="setup-layout">
+      <div>
+        <div id="setupSections"></div>
 
-    <section class="step" data-step="2">
-      <p class="eyebrow">Step 2 of 7</p>
-      <h2 class="step-title">Design tokens</h2>
-      <p class="step-desc">Colours and type are written to CSS variables at runtime. The storefront is designed for the light theme.</p>
-      <div class="grid2">
-        <div class="frow"><label for="dTheme">Theme</label><select class="fsel" id="dTheme"><option value="light">Light</option><option value="dark">Dark (advanced)</option></select></div>
-        <div class="frow"><label for="dButton">Button style</label><select class="fsel" id="dButton"><option value="pill">Pill</option><option value="rounded">Rounded</option><option value="sharp">Sharp</option></select></div>
-      </div>
-      <div class="grid2">
-        <div class="frow"><label for="dPrimary">Ink / primary</label><div class="color-row"><input class="fi" id="dPrimary" oninput="syncColor('dPrimary','dPrimaryP')"><input class="cpick" type="color" id="dPrimaryP" oninput="syncColor('dPrimaryP','dPrimary')"></div></div>
-        <div class="frow"><label for="dAccent">Accent</label><div class="color-row"><input class="fi" id="dAccent" oninput="syncColor('dAccent','dAccentP')"><input class="cpick" type="color" id="dAccentP" oninput="syncColor('dAccentP','dAccent')"></div></div>
-        <div class="frow"><label for="dOnAccent">Text on accent</label><div class="color-row"><input class="fi" id="dOnAccent" oninput="syncColor('dOnAccent','dOnAccentP')"><input class="cpick" type="color" id="dOnAccentP" oninput="syncColor('dOnAccentP','dOnAccent')"></div></div>
-        <div class="frow"><label for="dText">Body text</label><div class="color-row"><input class="fi" id="dText" oninput="syncColor('dText','dTextP')"><input class="cpick" type="color" id="dTextP" oninput="syncColor('dTextP','dText')"></div></div>
-        <div class="frow"><label for="dMuted">Muted text</label><div class="color-row"><input class="fi" id="dMuted" oninput="syncColor('dMuted','dMutedP')"><input class="cpick" type="color" id="dMutedP" oninput="syncColor('dMutedP','dMuted')"></div></div>
-        <div class="frow"><label for="dBg">Page background</label><div class="color-row"><input class="fi" id="dBg" oninput="syncColor('dBg','dBgP')"><input class="cpick" type="color" id="dBgP" oninput="syncColor('dBgP','dBg')"></div></div>
-        <div class="frow"><label for="dSurface">Surface</label><div class="color-row"><input class="fi" id="dSurface" oninput="syncColor('dSurface','dSurfaceP')"><input class="cpick" type="color" id="dSurfaceP" oninput="syncColor('dSurfaceP','dSurface')"></div></div>
-        <div class="frow"><label for="dLine">Lines</label><div class="color-row"><input class="fi" id="dLine" oninput="syncColor('dLine','dLineP')"><input class="cpick" type="color" id="dLineP" oninput="syncColor('dLineP','dLine')"></div></div>
-        <div class="frow"><label for="dSuccess">Success</label><input class="fi" id="dSuccess" placeholder="#17181A"></div>
-        <div class="frow"><label for="dDanger">Danger</label><input class="fi" id="dDanger" placeholder="#B3261E"></div>
-      </div>
-      <div class="grid3">
-        <div class="frow"><label for="dDisplay">Display font</label><input class="fi" id="dDisplay" placeholder="Bebas Neue"></div>
-        <div class="frow"><label for="dBody">Body font</label><input class="fi" id="dBody" placeholder="Inter"></div>
-        <div class="frow"><label for="dRadius">Corner radius</label><input class="fi" id="dRadius" placeholder="0"></div>
-      </div>
-      <div class="step-nav"><button class="btn back" type="button" onclick="go(1)">Back</button><button class="btn next" type="button" onclick="go(3)">Next</button></div>
-    </section>
+        <details class="setup-section" id="rawSection">
+          <summary><h2>Raw config.json</h2><span>Advanced</span></summary>
+          <div class="setup-section-body">
+            <p>Edit the full JSON directly. Unknown keys stay intact when you use the form. Apply raw JSON to replace the working config and reload all fields.</p>
+            <textarea class="setup-raw" id="rawConfig" spellcheck="false" aria-label="Raw config JSON"></textarea>
+            <div class="setup-actions">
+              <button class="pill pill-dark" type="button" onclick="applyRaw()">Apply raw JSON</button>
+              <button class="pill" type="button" onclick="syncRawFromWorking()">Reload from form</button>
+              <button class="pill" type="button" onclick="validateConfig()">Validate JSON</button>
+            </div>
+          </div>
+        </details>
 
-    <section class="step" data-step="3">
-      <p class="eyebrow">Step 3 of 7</p>
-      <h2 class="step-title">Homepage</h2>
-      <p class="step-desc">Hero slides, section copy and the price-list block. Use a new line in the headline to control the two-line display; the last line is shown in the accent colour.</p>
-
-      <div class="grid2">
-        <div class="frow"><label for="h1Eyebrow">Slide 1 eyebrow</label><input class="fi" id="h1Eyebrow"></div>
-        <div class="frow"><label for="h1Image">Slide 1 image path</label><input class="fi" id="h1Image" placeholder="assets/hero/hero-1.jpg"></div>
-      </div>
-      <div class="frow"><label for="h1Headline">Slide 1 headline</label><textarea class="fta" id="h1Headline" rows="2"></textarea></div>
-      <div class="frow"><label for="h1Copy">Slide 1 copy</label><textarea class="fta" id="h1Copy" rows="2"></textarea></div>
-      <div class="grid2">
-        <div class="frow"><label for="h1Cta1">Slide 1 button 1 text</label><input class="fi" id="h1Cta1"></div>
-        <div class="frow"><label for="h1Cta1Url">Slide 1 button 1 URL</label><input class="fi" id="h1Cta1Url"></div>
-        <div class="frow"><label for="h1Cta2">Slide 1 button 2 text</label><input class="fi" id="h1Cta2"></div>
-        <div class="frow"><label for="h1Cta2Url">Slide 1 button 2 URL</label><input class="fi" id="h1Cta2Url"></div>
+        <div class="setup-actions" style="margin-top:20px">
+          <button class="pill pill-dark" type="button" onclick="publishConfig()">Publish to GitHub</button>
+          <button class="pill" type="button" onclick="downloadConfig()">Download config.json</button>
+          <button class="pill" type="button" onclick="copyConfig()">Copy JSON</button>
+          <button class="pill" type="button" onclick="reloadConfig()">Reload config.json</button>
+        </div>
       </div>
 
-      <div class="grid2" style="margin-top:14px">
-        <div class="frow"><label for="h2Eyebrow">Slide 2 eyebrow</label><input class="fi" id="h2Eyebrow"></div>
-        <div class="frow"><label for="h2Image">Slide 2 image path</label><input class="fi" id="h2Image" placeholder="assets/hero/hero-2.jpg"></div>
-      </div>
-      <div class="frow"><label for="h2Headline">Slide 2 headline</label><textarea class="fta" id="h2Headline" rows="2"></textarea></div>
-      <div class="frow"><label for="h2Copy">Slide 2 copy</label><textarea class="fta" id="h2Copy" rows="2"></textarea></div>
-      <div class="grid2">
-        <div class="frow"><label for="h2Cta1">Slide 2 button 1 text</label><input class="fi" id="h2Cta1"></div>
-        <div class="frow"><label for="h2Cta1Url">Slide 2 button 1 URL</label><input class="fi" id="h2Cta1Url"></div>
-        <div class="frow"><label for="h2Cta2">Slide 2 button 2 text</label><input class="fi" id="h2Cta2"></div>
-        <div class="frow"><label for="h2Cta2Url">Slide 2 button 2 URL</label><input class="fi" id="h2Cta2Url"></div>
-      </div>
-      <div class="grid3" style="margin-top:6px">
-        <div class="frow"><label for="hAutoplay">Autoplay</label><select class="fsel" id="hAutoplay"><option value="true">Yes</option><option value="false">No</option></select></div>
-        <div class="frow"><label for="hInterval">Interval (ms)</label><input class="fi" id="hInterval" type="number" min="2500" step="500"></div>
-        <div class="frow"><label for="hMeta">Hero meta labels</label><input class="fi" id="hMeta" placeholder="Bulk pricing, Direct from Indian makers"></div>
-      </div>
-
-      <div class="toggles">
-        <div class="toggle-row"><div><strong>Featured products</strong><span class="sub">Product grid near the top</span></div><label class="switch"><input type="checkbox" id="hsFeatured"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Editorial band</strong><span class="sub">Dark image-and-copy band</span></div><label class="switch"><input type="checkbox" id="hsEditorial"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Categories</strong><span class="sub">Category cards from products</span></div><label class="switch"><input type="checkbox" id="hsCategories"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Delivery strip</strong></div><label class="switch"><input type="checkbox" id="hsDelivery"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Price-list block</strong></div><label class="switch"><input type="checkbox" id="hsPriceList"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Reviews</strong><span class="sub">Only appears when reviews are added</span></div><label class="switch"><input type="checkbox" id="hsReviews"><i></i></label></div>
-      </div>
-
-      <div class="grid2" style="margin-top:14px">
-        <div class="frow"><label for="hFeaturedCount">Featured product count</label><input class="fi" id="hFeaturedCount" type="number" min="1"></div>
-        <div class="frow"><label for="hUmessage">Utility bar message</label><input class="fi" id="hUmessage"></div>
-      </div>
-      <div class="frow"><label for="hTicker">Ticker items (one per line)</label><textarea class="fta" id="hTicker" rows="3"></textarea></div>
-
-      <div class="grid2">
-        <div class="frow"><label for="cFeatEyebrow">Featured eyebrow</label><input class="fi" id="cFeatEyebrow"></div>
-        <div class="frow"><label for="cFeatTitle">Featured title</label><input class="fi" id="cFeatTitle"></div>
-      </div>
-      <div class="frow"><label for="cFeatIntro">Featured intro</label><input class="fi" id="cFeatIntro"></div>
-      <div class="grid2">
-        <div class="frow"><label for="cFeatLink">Featured link text</label><input class="fi" id="cFeatLink"></div>
-        <div class="frow"><label for="cCatEyebrow">Categories eyebrow</label><input class="fi" id="cCatEyebrow"></div>
-      </div>
-      <div class="grid2">
-        <div class="frow"><label for="cCatTitle">Categories title</label><input class="fi" id="cCatTitle"></div>
-        <div class="frow"><label for="cCatLink">Categories link text</label><input class="fi" id="cCatLink"></div>
-      </div>
-      <div class="grid2">
-        <div class="frow"><label for="cEdEyebrow">Editorial eyebrow</label><input class="fi" id="cEdEyebrow"></div>
-        <div class="frow"><label for="cEdTitle">Editorial title</label><input class="fi" id="cEdTitle"></div>
-      </div>
-      <div class="frow"><label for="cEdLede">Editorial copy</label><textarea class="fta" id="cEdLede" rows="2"></textarea></div>
-      <div class="grid2">
-        <div class="frow"><label for="cEdBtn">Editorial button text</label><input class="fi" id="cEdBtn"></div>
-        <div class="frow"><label for="cEdUrl">Editorial button URL</label><input class="fi" id="cEdUrl"></div>
-      </div>
-      <div class="grid2">
-        <div class="frow"><label for="cDelEyebrow">Delivery eyebrow</label><input class="fi" id="cDelEyebrow"></div>
-        <div class="frow"><label for="cDelTitle">Delivery title</label><input class="fi" id="cDelTitle"></div>
-      </div>
-      <div class="frow"><label for="cDelCopy">Delivery copy</label><input class="fi" id="cDelCopy"></div>
-      <div class="grid2">
-        <div class="frow"><label for="cPriceEyebrow">Price-list eyebrow</label><input class="fi" id="cPriceEyebrow"></div>
-        <div class="frow"><label for="cPriceTitle">Price-list title</label><input class="fi" id="cPriceTitle"></div>
-      </div>
-      <div class="frow"><label for="cPriceCopy">Price-list copy</label><input class="fi" id="cPriceCopy"></div>
-      <div class="grid3">
-        <div class="frow"><label for="cPricePlaceholder">Email placeholder</label><input class="fi" id="cPricePlaceholder"></div>
-        <div class="frow"><label for="cPriceBtn">Button text</label><input class="fi" id="cPriceBtn"></div>
-        <div class="frow"><label for="cPriceBtnUrl">Button URL</label><input class="fi" id="cPriceBtnUrl"></div>
-      </div>
-      <div class="frow"><label for="cReviews">Reviews (JSON array)</label><textarea class="fta mono" id="cReviews" rows="3" placeholder='[{"rating":5,"quote":"...","author":"..."}]'></textarea></div>
-      <div class="step-nav"><button class="btn back" type="button" onclick="go(2)">Back</button><button class="btn next" type="button" onclick="go(4)">Next</button></div>
-    </section>
-
-    <section class="step" data-step="4">
-      <p class="eyebrow">Step 4 of 7</p>
-      <h2 class="step-title">Contact &amp; checkout</h2>
-      <p class="step-desc">Channels power the floating button, product enquiries, the contact page and the chat order option. Clear a channel to disable it.</p>
-      <div class="grid2">
-        <div class="frow"><label for="cWhatsapp">WhatsApp</label><input class="fi" id="cWhatsapp" placeholder="+91..."></div>
-        <div class="frow"><label for="cTelegram">Telegram</label><input class="fi" id="cTelegram" placeholder="@username"></div>
-        <div class="frow"><label for="cInstagram">Instagram</label><input class="fi" id="cInstagram" placeholder="@username"></div>
-        <div class="frow"><label for="cFacebook">Facebook</label><input class="fi" id="cFacebook" placeholder="facebook.com/page"></div>
-        <div class="frow"><label for="cEmail">Email</label><input class="fi" id="cEmail" type="email"></div>
-        <div class="frow"><label for="cPhone">Phone</label><input class="fi" id="cPhone"></div>
-        <div class="frow"><label for="cTwitter">Twitter / X</label><input class="fi" id="cTwitter" placeholder="@username"></div>
-        <div class="frow"><label for="cPrimary">Primary channel</label><select class="fsel" id="cPrimary"><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="email">Email</option><option value="phone">Phone</option><option value="twitter">Twitter / X</option></select></div>
-      </div>
-      <div class="frow"><label for="cOrderMsg">Order message</label><textarea class="fta" id="cOrderMsg" rows="2"></textarea></div>
-      <div class="grid2">
-        <div class="frow"><label for="cFloating">Floating contact button</label><select class="fsel" id="cFloating"><option value="true">Shown</option><option value="false">Hidden</option></select></div>
-        <div class="frow"><label for="cFloatingChannel">Floating channel</label><select class="fsel" id="cFloatingChannel"><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="email">Email</option><option value="phone">Phone</option><option value="twitter">Twitter / X</option></select></div>
-      </div>
-      <div class="frow"><label for="ckDelivery">Checkout delivery note</label><textarea class="fta" id="ckDelivery" rows="2"></textarea></div>
-      <div class="frow"><label for="ckThank">Thank-you message</label><textarea class="fta" id="ckThank" rows="2"></textarea></div>
-      <div class="grid3">
-        <div class="frow"><label for="ckPhoneReq">Require phone</label><select class="fsel" id="ckPhoneReq"><option value="true">Yes</option><option value="false">No</option></select></div>
-        <div class="frow"><label for="ckEmailReq">Require email</label><select class="fsel" id="ckEmailReq"><option value="false">No</option><option value="true">Yes</option></select></div>
-        <div class="frow"><label for="ckShowId">Show order ID</label><select class="fsel" id="ckShowId"><option value="true">Yes</option><option value="false">No</option></select></div>
-      </div>
-      <div class="frow"><label for="ckCountry">Default country</label><input class="fi" id="ckCountry" placeholder="India"></div>
-      <div class="step-nav"><button class="btn back" type="button" onclick="go(3)">Back</button><button class="btn next" type="button" onclick="go(5)">Next</button></div>
-    </section>
-
-    <section class="step" data-step="5">
-      <p class="eyebrow">Step 5 of 7</p>
-      <h2 class="step-title">Catalogue &amp; bulk rules</h2>
-      <p class="step-desc">Product cards, shop copy and the default order step. Product-specific MOQ, step and price tiers are edited per product in the admin dashboard.</p>
-      <div class="grid2">
-        <div class="frow"><label for="bStep">Default order step</label><input class="fi" id="bStep" type="number" min="1"></div>
-        <div class="frow"><label for="bFrom">Show “from” price</label><select class="fsel" id="bFrom"><option value="true">Yes</option><option value="false">No</option></select></div>
-        <div class="frow"><label for="bTier">Show tier table</label><select class="fsel" id="bTier"><option value="true">Yes</option><option value="false">No</option></select></div>
-        <div class="frow"><label for="bMoq">Show MOQ tag</label><select class="fsel" id="bMoq"><option value="true">Yes</option><option value="false">No</option></select></div>
-      </div>
-      <div class="grid2">
-        <div class="frow"><label for="shopTitle">Shop title</label><input class="fi" id="shopTitle"></div>
-        <div class="frow"><label for="shopIntro">Shop intro</label><input class="fi" id="shopIntro"></div>
-      </div>
-      <div class="grid2">
-        <div class="frow"><label for="shopEmpty">Empty catalogue text</label><input class="fi" id="shopEmpty"></div>
-        <div class="frow"><label for="shopNoMatch">No-match text</label><input class="fi" id="shopNoMatch"></div>
-      </div>
-      <div class="grid3">
-        <div class="frow"><label for="pAdd">Add-to-cart label</label><input class="fi" id="pAdd"></div>
-        <div class="frow"><label for="pBuy">Buy-now label</label><input class="fi" id="pBuy"></div>
-        <div class="frow"><label for="pWa">Enquiry label</label><input class="fi" id="pWa"></div>
-      </div>
-      <div class="grid2">
-        <div class="frow"><label for="cartTitleC">Cart title</label><input class="fi" id="cartTitleC"></div>
-        <div class="frow"><label for="cartEmptyC">Empty cart text</label><input class="fi" id="cartEmptyC"></div>
-      </div>
-      <div class="frow"><label for="cartNoteC">Cart note</label><input class="fi" id="cartNoteC"></div>
-      <div class="grid2">
-        <div class="frow"><label for="aboutTitleC">About title</label><input class="fi" id="aboutTitleC"></div>
-        <div class="frow"><label for="contactTitleC">Contact title</label><input class="fi" id="contactTitleC"></div>
-      </div>
-      <div class="frow"><label for="aboutStoryC">About story</label><textarea class="fta" id="aboutStoryC" rows="2"></textarea></div>
-      <div class="frow"><label for="aboutMissionC">About mission</label><textarea class="fta" id="aboutMissionC" rows="2"></textarea></div>
-      <div class="frow"><label for="contactIntroC">Contact intro</label><textarea class="fta" id="contactIntroC" rows="2"></textarea></div>
-      <div class="step-nav"><button class="btn back" type="button" onclick="go(4)">Back</button><button class="btn next" type="button" onclick="go(6)">Next</button></div>
-    </section>
-
-    <section class="step" data-step="6">
-      <p class="eyebrow">Step 6 of 7</p>
-      <h2 class="step-title">Business, payments &amp; access</h2>
-      <p class="step-desc">Business details feed the legal pages. Payment toggles control the checkout. API fields and admin password are only changed when you type a new value.</p>
-      <div class="grid2">
-        <div class="frow"><label for="busLegal">Legal name</label><input class="fi" id="busLegal"></div>
-        <div class="frow"><label for="busAddress">Address</label><input class="fi" id="busAddress"></div>
-        <div class="frow"><label for="busEmail">Support email</label><input class="fi" id="busEmail" type="email"></div>
-        <div class="frow"><label for="busPhone">Support phone</label><input class="fi" id="busPhone"></div>
-        <div class="frow"><label for="busReturns">Returns window (days)</label><input class="fi" id="busReturns" type="number" min="0"></div>
-        <div class="frow"><label for="busShipping">Shipping note</label><input class="fi" id="busShipping"></div>
-      </div>
-      <div class="frow"><label for="legalPrivacy">Extra privacy notes</label><textarea class="fta" id="legalPrivacy" rows="2"></textarea></div>
-      <div class="frow"><label for="legalTerms">Extra terms notes</label><textarea class="fta" id="legalTerms" rows="2"></textarea></div>
-      <div class="frow"><label for="legalReturns">Returns policy notes</label><textarea class="fta" id="legalReturns" rows="2"></textarea></div>
-
-      <div class="toggles" style="margin-top:16px">
-        <div class="toggle-row"><div><strong>Cash on Delivery</strong><span class="sub">Free, no setup</span></div><label class="switch"><input type="checkbox" id="pmCod"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Order via chat</strong><span class="sub">Uses the contact channels above</span></div><label class="switch"><input type="checkbox" id="pmSocial"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Card (Stripe)</strong><span class="sub">Requires Vercel hosting</span></div><label class="switch"><input type="checkbox" id="pmStripe"><i></i></label></div>
-        <div class="toggle-row"><div><strong>PayPal</strong></div><label class="switch"><input type="checkbox" id="pmPaypal"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Razorpay</strong><span class="sub">UPI, cards and bank</span></div><label class="switch"><input type="checkbox" id="pmRazorpay"><i></i></label></div>
-      </div>
-      <div class="grid2" style="margin-top:12px">
-        <div class="frow"><label for="pmStripeKey">Stripe publishable key</label><input class="fi" id="pmStripeKey" placeholder="pk_live_…"></div>
-        <div class="frow"><label for="pmPaypalId">PayPal client ID</label><input class="fi" id="pmPaypalId"></div>
-        <div class="frow"><label for="pmPaypalCur">PayPal currency</label><input class="fi" id="pmPaypalCur" placeholder="INR"></div>
-        <div class="frow"><label for="pmRazorKey">Razorpay key ID</label><input class="fi" id="pmRazorKey"></div>
-      </div>
-
-      <div class="hint" style="margin-top:14px"><strong>API &amp; admin:</strong> leave these blank to keep the values already in config.json. Entering an admin password replaces the stored admin hash.</div>
-      <div class="grid2">
-        <div class="frow"><label for="apiRepo">GitHub repo</label><input class="fi" id="apiRepo" placeholder="username/repo"></div>
-        <div class="frow"><label for="apiBranch">GitHub branch</label><input class="fi" id="apiBranch" placeholder="main"></div>
-        <div class="frow"><label for="apiToken">GitHub token</label><input class="fi" id="apiToken" type="password" placeholder="Leave blank to keep"></div>
-        <div class="frow"><label for="apiImgbb">ImgBB key</label><input class="fi" id="apiImgbb" type="password" placeholder="Leave blank to keep"></div>
-        <div class="frow"><label for="adminPw">New admin password</label><input class="fi" id="adminPw" type="password" placeholder="Leave blank to keep"></div>
-      </div>
-
-      <div class="toggles" style="margin-top:16px">
-        <div class="toggle-row"><div><strong>Search bar</strong></div><label class="switch"><input type="checkbox" id="fSearch"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Category filters</strong></div><label class="switch"><input type="checkbox" id="fCats"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Cart and checkout</strong></div><label class="switch"><input type="checkbox" id="fCart"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Related products</strong></div><label class="switch"><input type="checkbox" id="fRelated"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Product specs</strong></div><label class="switch"><input type="checkbox" id="fSpecs"><i></i></label></div>
-        <div class="toggle-row"><div><strong>Recently viewed</strong></div><label class="switch"><input type="checkbox" id="fRecent"><i></i></label></div>
-      </div>
-      <p class="status" id="buildStatus" role="status" aria-live="polite"></p>
-      <div class="step-nav"><button class="btn back" type="button" onclick="go(5)">Back</button><button class="btn next" type="button" onclick="buildAndReview()">Review config</button></div>
-    </section>
-
-    <section class="step" data-step="7">
-      <p class="eyebrow">Step 7 of 7</p>
-      <h2 class="step-title">Review &amp; download</h2>
-      <p class="step-desc">This is the full config.json. It is editable here — if you change something by hand, keep the JSON valid. Download or copy it, then replace the file at the repository root.</p>
-      <textarea class="json-out" id="jsonOut" spellcheck="false" aria-label="Generated config JSON"></textarea>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-      <div class="result-actions">
-        <button class="btn next" type="button" onclick="downloadConfig()">Download config.json</button>
-        <button class="btn ghost" type="button" onclick="copyConfig()">Copy JSON</button>
-        <button class="btn back" type="button" onclick="go(6)">Back</button>
-      </div>
-      <ul class="steps-list">
-        <li><b>1</b><span>Replace <strong>config.json</strong> in the repository root with this file.</span></li>
-        <li><b>2</b><span>Add products in <strong>/admin.html</strong>. Use MOQ, step and price tiers per product.</span></li>
-        <li><b>3</b><span>Drop photos into <code>assets/hero</code>, <code>assets/editorial</code> and <code>assets/categories</code> using the names documented in <code>docs/PHOTOS-NEEDED.md</code>.</span></li>
-        <li><b>4</b><span>Upload contact channels, then test a product, cart, chat order and COD checkout.</span></li>
-      </ul>
-    </section>
+      <aside class="setup-preview" id="previewPanel">
+        <div class="setup-preview-head">
+          <strong>Live preview</strong>
+          <span class="row">
+            <button class="setup-mini" type="button" onclick="setPreviewWidth('desktop')">Desktop</button>
+            <button class="setup-mini" type="button" onclick="setPreviewWidth('mobile')">Mobile</button>
+            <button class="setup-mini" type="button" onclick="openPreview()">Open</button>
+          </span>
+        </div>
+        <iframe class="setup-preview-frame" id="previewFrame" src="index.html?preview=1" title="Storefront preview"></iframe>
+      </aside>
+    </div>
   </main>
 
+  <div class="setup-status" id="setupStatus" role="status" aria-live="polite"></div>
+
   <script>
-    let BASE = {};
-    const totalSteps = 7;
+    let CONFIG = {};
+    let WORKING = {};
+    let previewTimer = null;
     const $ = id => document.getElementById(id);
-    const v = id => ($(id) ? $(id).value.trim() : '');
-    const num = (id, fallback) => { const n = Number(v(id)); return Number.isFinite(n) ? n : fallback; };
-    const bool = id => $(id) && $(id).checked;
-    const selBool = id => v(id) === 'true';
+    const esc = value => String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const clone = value => JSON.parse(JSON.stringify(value));
+    const draftKey = 'sk_setup_draft';
+    const previewKey = 'sk_setup_preview';
+    let statusTimer;
 
-    function get(path, fallback) {
-      const val = String(path).split('.').reduce((obj, key) => (obj == null ? undefined : obj[key]), BASE);
-      return val === undefined || val === null ? fallback : val;
-    }
-    function arr(path, fallback) { const val = get(path, fallback); return Array.isArray(val) ? val : fallback; }
-
-    function syncColor(from, to) {
-      const value = $(from).value;
-      if (/^#[0-9a-f]{6}$/i.test(value)) $(to).value = value;
+    function notify(message, type) {
+      const el = $('setupStatus');
+      el.textContent = message;
+      el.className = 'setup-status is-visible' + (type === 'error' ? ' error' : '');
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => el.classList.remove('is-visible'), 3400);
     }
 
-    function set(id, value) { if ($(id)) $(id).value = value == null ? '' : value; }
-    function setBool(id, value) { if ($(id)) $(id).checked = !!value; }
-    function setSelect(id, value) { if ($(id)) $(id).value = String(value); }
-
-    function renderProgress(current) {
-      $('progress').innerHTML = Array.from({ length: totalSteps }, (_, i) => {
-        const n = i + 1;
-        const cls = n < current ? 'pdot done' : n === current ? 'pdot active' : 'pdot';
-        return '<span class="' + cls + '">' + n + '</span>';
-      }).join('');
+    function getPath(path) {
+      return String(path).split('.').reduce((value, key) => value == null ? undefined : value[key], WORKING);
+    }
+    function setPath(path, value) {
+      const keys = String(path).split('.');
+      let target = WORKING;
+      keys.slice(0, -1).forEach(key => {
+        if (target[key] == null || typeof target[key] !== 'object') target[key] = {};
+        target = target[key];
+      });
+      target[keys[keys.length - 1]] = value;
     }
 
-    function go(n) {
-      document.querySelectorAll('.step').forEach(step => step.classList.toggle('active', Number(step.dataset.step) === n));
-      $('result') && $('result').classList.remove('active');
-      renderProgress(n);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function prefill() {
-      const store = BASE.store || {};
-      set('sName', store.name || 'Bulk Electronics');
-      set('sTag', store.tagline || '');
-      set('sLogo', store.logo || 'assets/brand/logo/logo-primary.svg');
-      set('sLogoRev', store.logoReversed || 'assets/brand/logo/logo-reversed.svg');
-      set('sFav', store.favicon || 'assets/brand/favicons/favicon.svg');
-      set('sCurrency', store.currency || 'INR');
-      set('sSymbol', store.currencySymbol || '₹');
-      set('sLocale', store.locale || 'en-IN');
-      set('sDecimals', store.priceDecimals == null ? 0 : store.priceDecimals);
-
-      const d = BASE.design || {};
-      setSelect('dTheme', d.theme || 'light');
-      set('dPrimary', d.primaryColor || '#17181A'); set('dPrimaryP', d.primaryColor || '#17181A');
-      set('dAccent', d.accentColor || '#E4572E'); set('dAccentP', d.accentColor || '#E4572E');
-      set('dOnAccent', d.onAccentColor || '#17181A'); set('dOnAccentP', d.onAccentColor || '#17181A');
-      set('dText', d.textColor || '#17181A'); set('dTextP', d.textColor || '#17181A');
-      set('dMuted', d.mutedColor || '#5F636A'); set('dMutedP', d.mutedColor || '#5F636A');
-      set('dBg', d.bgColor || '#FFFFFF'); set('dBgP', d.bgColor || '#FFFFFF');
-      set('dSurface', d.surfaceColor || '#F1EEE7'); set('dSurfaceP', d.surfaceColor || '#F1EEE7');
-      set('dLine', d.lineColor || '#E3DFD6'); set('dLineP', d.lineColor || '#E3DFD6');
-      set('dSuccess', d.successColor || '#17181A');
-      set('dDanger', d.dangerColor || '#B3261E');
-      set('dDisplay', d.displayFont || d.headingFont || 'Bebas Neue');
-      set('dBody', d.bodyFont || 'Inter');
-      setSelect('dButton', d.buttonStyle || 'pill');
-      set('dRadius', d.borderRadius == null ? 0 : d.borderRadius);
-
-      const hero = BASE.hero || {};
-      const slides = Array.isArray(hero.slides) ? hero.slides : [];
-      const s1 = slides[0] || {};
-      const s2 = slides[1] || {};
-      set('h1Eyebrow', s1.eyebrow || '');
-      set('h1Headline', s1.headline || hero.headline || '');
-      set('h1Copy', s1.copy || hero.subheadline || '');
-      set('h1Cta1', s1.cta1Text || hero.ctaText || '');
-      set('h1Cta1Url', s1.cta1Url || hero.ctaUrl || 'shop.html');
-      set('h1Cta2', s1.cta2Text || '');
-      set('h1Cta2Url', s1.cta2Url || '');
-      set('h1Image', s1.image || '');
-      set('h2Eyebrow', s2.eyebrow || '');
-      set('h2Headline', s2.headline || '');
-      set('h2Copy', s2.copy || '');
-      set('h2Cta1', s2.cta1Text || '');
-      set('h2Cta1Url', s2.cta1Url || '');
-      set('h2Cta2', s2.cta2Text || '');
-      set('h2Cta2Url', s2.cta2Url || '');
-      set('h2Image', s2.image || '');
-      setSelect('hAutoplay', hero.autoplay === false ? 'false' : 'true');
-      set('hInterval', hero.intervalMs || 5500);
-      set('hMeta', Array.isArray(hero.meta) ? hero.meta.join(', ') : '');
-      set('hFeaturedCount', (BASE.home && BASE.home.featuredCount) || 8);
-      set('hUmessage', (BASE.utilityBar && BASE.utilityBar.message) || '');
-      set('hTicker', (BASE.ticker && Array.isArray(BASE.ticker.items)) ? BASE.ticker.items.join('\n') : '');
-
-      const sections = (BASE.home && BASE.home.sections) || {};
-      setBool('hsFeatured', sections.featured !== false);
-      setBool('hsEditorial', sections.editorial !== false);
-      setBool('hsCategories', sections.categories !== false);
-      setBool('hsDelivery', sections.delivery !== false);
-      setBool('hsPriceList', sections.priceList !== false);
-      setBool('hsReviews', sections.reviews !== false);
-
-      const hc = (BASE.content && BASE.content.home) || {};
-      const feat = hc.featured || {};
-      set('cFeatEyebrow', feat.eyebrow || ''); set('cFeatTitle', feat.title || ''); set('cFeatIntro', feat.intro || ''); set('cFeatLink', feat.linkText || '');
-      const cat = hc.categories || {};
-      set('cCatEyebrow', cat.eyebrow || ''); set('cCatTitle', cat.title || ''); set('cCatLink', cat.linkText || '');
-      const ed = hc.editorial || {};
-      set('cEdEyebrow', ed.eyebrow || ''); set('cEdTitle', ed.title || ''); set('cEdLede', ed.lede || ''); set('cEdBtn', ed.buttonText || ''); set('cEdUrl', ed.buttonUrl || '');
-      const del = hc.delivery || {};
-      set('cDelEyebrow', del.eyebrow || ''); set('cDelTitle', del.title || ''); set('cDelCopy', del.copy || '');
-      const price = hc.priceList || {};
-      set('cPriceEyebrow', price.eyebrow || ''); set('cPriceTitle', price.title || ''); set('cPriceCopy', price.copy || ''); set('cPricePlaceholder', price.placeholder || ''); set('cPriceBtn', price.buttonText || ''); set('cPriceBtnUrl', price.buttonUrl || '');
-      set('cReviews', Array.isArray(hc.reviews) && hc.reviews.length ? JSON.stringify(hc.reviews, null, 2) : '');
-
-      const contact = BASE.contact || {};
-      const channels = contact.channels || {};
-      ['whatsapp','telegram','instagram','facebook','email','phone','twitter'].forEach(key => set('c' + key.charAt(0).toUpperCase() + key.slice(1), channels[key] || ''));
-      setSelect('cPrimary', contact.primaryChannel || 'whatsapp');
-      set('cOrderMsg', contact.orderMessage || '');
-      setSelect('cFloating', contact.floatingButton === false ? 'false' : 'true');
-      setSelect('cFloatingChannel', contact.floatingChannel || 'whatsapp');
-
-      const checkout = BASE.checkout || {};
-      set('ckDelivery', checkout.deliveryNote || '');
-      set('ckThank', checkout.thankYouMessage || '');
-      setSelect('ckPhoneReq', checkout.requirePhone === false ? 'false' : 'true');
-      setSelect('ckEmailReq', checkout.requireEmail === true ? 'true' : 'false');
-      setSelect('ckShowId', checkout.showOrderId === false ? 'false' : 'true');
-      set('ckCountry', checkout.defaultCountry || '');
-
-      const bulk = BASE.bulk || {};
-      set('bStep', bulk.defaultStep || 10);
-      setSelect('bFrom', bulk.showFromPrice === false ? 'false' : 'true');
-      setSelect('bTier', bulk.showTierTable === false ? 'false' : 'true');
-      setSelect('bMoq', bulk.showMoqTag === false ? 'false' : 'true');
-
-      const shop = (BASE.content && BASE.content.shop) || {};
-      set('shopTitle', shop.title || ''); set('shopIntro', shop.intro || ''); set('shopEmpty', shop.empty || ''); set('shopNoMatch', shop.noMatch || '');
-      const prod = (BASE.content && BASE.content.product) || {};
-      set('pAdd', prod.addToCart || ''); set('pBuy', prod.buyNow || ''); set('pWa', prod.whatsapp || '');
-      const cart = (BASE.content && BASE.content.cart) || {};
-      set('cartTitleC', cart.title || ''); set('cartEmptyC', cart.empty || ''); set('cartNoteC', cart.note || '');
-      const about = (BASE.content && BASE.content.about) || {};
-      set('aboutTitleC', about.title || ''); set('aboutStoryC', about.story || ''); set('aboutMissionC', about.mission || '');
-      const ct = (BASE.content && BASE.content.contact) || {};
-      set('contactTitleC', ct.title || ''); set('contactIntroC', ct.intro || '');
-
-      const business = BASE.business || {};
-      set('busLegal', business.legalName || ''); set('busAddress', business.address || ''); set('busEmail', business.supportEmail || ''); set('busPhone', business.supportPhone || '');
-      set('busReturns', business.returnsWindowDays || ''); set('busShipping', business.shippingNote || '');
-      const legal = BASE.legal || {};
-      set('legalPrivacy', legal.privacyNotes || ''); set('legalTerms', legal.termsNotes || ''); set('legalReturns', legal.returnsNotes || '');
-
-      const payments = BASE.payments || {};
-      const methods = payments.methods || {};
-      setBool('pmCod', methods.cod !== false);
-      setBool('pmSocial', methods.social !== false);
-      setBool('pmStripe', methods.stripe === true);
-      setBool('pmPaypal', methods.paypal === true);
-      setBool('pmRazorpay', methods.razorpay === true);
-      set('pmStripeKey', (payments.stripe && payments.stripe.publishableKey) || '');
-      set('pmPaypalId', (payments.paypal && payments.paypal.clientId) || '');
-      set('pmPaypalCur', (payments.paypal && payments.paypal.currency) || 'INR');
-      set('pmRazorKey', (payments.razorpay && payments.razorpay.keyId) || '');
-
-      const api = BASE.api || {};
-      set('apiRepo', ''); set('apiBranch', ''); set('apiToken', ''); set('apiImgbb', '');
-      $('apiRepo').placeholder = api.githubRepo || 'username/repo';
-      $('apiBranch').placeholder = api.githubBranch || 'main';
-      $('apiToken').placeholder = api.githubToken && !/^YOUR_/.test(api.githubToken) ? 'Set — leave blank to keep' : 'Leave blank to keep';
-      $('apiImgbb').placeholder = api.imgbbKey && !/^YOUR_/.test(api.imgbbKey) ? 'Set — leave blank to keep' : 'Leave blank to keep';
-
-      const features = BASE.features || {};
-      setBool('fSearch', features.search !== false);
-      setBool('fCats', features.categories !== false);
-      setBool('fCart', features.cart !== false);
-      setBool('fRelated', features.relatedProducts !== false);
-      setBool('fSpecs', features.productSpecs !== false);
-      setBool('fRecent', features.recentlyViewed !== false);
-    }
-
-    function encodePassword(pw) {
-      const reversed = pw.split('').reverse().join('');
-      const xored = reversed.split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ (i + 13))).join('');
-      const hex = xored.split('').map(c => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
-      return btoa(hex);
-    }
-
-    function clone(value) { return JSON.parse(JSON.stringify(value)); }
-
-    function buildConfig() {
-      const cfg = clone(BASE);
-      cfg.store = cfg.store || {};
-      Object.assign(cfg.store, {
-        name: v('sName') || 'Bulk Electronics', tagline: v('sTag'), logo: v('sLogo'), logoReversed: v('sLogoRev'),
-        favicon: v('sFav'), currency: v('sCurrency') || 'INR', currencySymbol: v('sSymbol') || '₹',
-        locale: v('sLocale') || 'en-IN', priceDecimals: num('sDecimals', 0)
-      });
-
-      cfg.design = cfg.design || {};
-      Object.assign(cfg.design, {
-        theme: v('dTheme') || 'light', primaryColor: v('dPrimary') || '#17181A', accentColor: v('dAccent') || '#E4572E',
-        onAccentColor: v('dOnAccent') || '#17181A', textColor: v('dText') || '#17181A', mutedColor: v('dMuted') || '#5F636A',
-        bgColor: v('dBg') || '#FFFFFF', surfaceColor: v('dSurface') || '#F1EEE7', lineColor: v('dLine') || '#E3DFD6',
-        successColor: v('dSuccess') || '#17181A', dangerColor: v('dDanger') || '#B3261E',
-        displayFont: v('dDisplay') || 'Bebas Neue', bodyFont: v('dBody') || 'Inter', headingFont: v('dDisplay') || 'Bebas Neue',
-        buttonStyle: v('dButton') || 'pill', borderRadius: v('dRadius') || '0'
-      });
-
-      cfg.utilityBar = cfg.utilityBar || {};
-      cfg.utilityBar.enabled = v('hUmessage') !== '';
-      cfg.utilityBar.message = v('hUmessage');
-      cfg.ticker = cfg.ticker || {};
-      cfg.ticker.enabled = v('hTicker') !== '';
-      cfg.ticker.items = v('hTicker').split('\n').map(s => s.trim()).filter(Boolean);
-
-      cfg.hero = cfg.hero || {};
-      const slides = Array.isArray(cfg.hero.slides) ? cfg.hero.slides : [];
-      slides[0] = Object.assign({}, slides[0] || {}, {
-        image: v('h1Image'), eyebrow: v('h1Eyebrow'), headline: v('h1Headline'), copy: v('h1Copy'),
-        cta1Text: v('h1Cta1'), cta1Url: v('h1Cta1Url'), cta2Text: v('h1Cta2'), cta2Url: v('h1Cta2Url')
-      });
-      slides[1] = Object.assign({}, slides[1] || {}, {
-        image: v('h2Image'), eyebrow: v('h2Eyebrow'), headline: v('h2Headline'), copy: v('h2Copy'),
-        cta1Text: v('h2Cta1'), cta1Url: v('h2Cta1Url'), cta2Text: v('h2Cta2'), cta2Url: v('h2Cta2Url')
-      });
-      cfg.hero.slides = slides;
-      cfg.hero.headline = v('h1Headline').replace(/\\n|\n/g, ' ');
-      cfg.hero.subheadline = v('h1Copy');
-      cfg.hero.ctaText = v('h1Cta1');
-      cfg.hero.ctaUrl = v('h1Cta1Url');
-      cfg.hero.intervalMs = num('hInterval', 5500);
-      cfg.hero.autoplay = selBool('hAutoplay');
-      cfg.hero.meta = v('hMeta').split(',').map(s => s.trim()).filter(Boolean);
-
-      cfg.home = cfg.home || {};
-      cfg.home.featuredCount = num('hFeaturedCount', 8);
-      cfg.home.sections = {
-        featured: bool('hsFeatured'), editorial: bool('hsEditorial'), categories: bool('hsCategories'),
-        delivery: bool('hsDelivery'), priceList: bool('hsPriceList'), reviews: bool('hsReviews')
-      };
-
-      cfg.bulk = cfg.bulk || {};
-      Object.assign(cfg.bulk, {
-        defaultStep: num('bStep', 10), showFromPrice: selBool('bFrom'),
-        showTierTable: selBool('bTier'), showMoqTag: selBool('bMoq')
-      });
-
-      cfg.content = cfg.content || {};
-      cfg.content.home = cfg.content.home || {};
-      cfg.content.home.featured = Object.assign({}, cfg.content.home.featured, {
-        eyebrow: v('cFeatEyebrow'), title: v('cFeatTitle'), intro: v('cFeatIntro'), linkText: v('cFeatLink')
-      });
-      cfg.content.home.categories = Object.assign({}, cfg.content.home.categories, {
-        eyebrow: v('cCatEyebrow'), title: v('cCatTitle'), linkText: v('cCatLink')
-      });
-      cfg.content.home.editorial = Object.assign({}, cfg.content.home.editorial, {
-        eyebrow: v('cEdEyebrow'), title: v('cEdTitle'), lede: v('cEdLede'), buttonText: v('cEdBtn'), buttonUrl: v('cEdUrl')
-      });
-      cfg.content.home.delivery = Object.assign({}, cfg.content.home.delivery, {
-        eyebrow: v('cDelEyebrow'), title: v('cDelTitle'), copy: v('cDelCopy')
-      });
-      cfg.content.home.priceList = Object.assign({}, cfg.content.home.priceList, {
-        eyebrow: v('cPriceEyebrow'), title: v('cPriceTitle'), copy: v('cPriceCopy'),
-        placeholder: v('cPricePlaceholder'), buttonText: v('cPriceBtn'), buttonUrl: v('cPriceBtnUrl')
-      });
-      const reviewsRaw = v('cReviews');
-      if (reviewsRaw) {
-        const parsed = JSON.parse(reviewsRaw);
-        if (!Array.isArray(parsed)) throw new Error('Reviews must be a JSON array.');
-        cfg.content.home.reviews = parsed;
-      } else {
-        cfg.content.home.reviews = [];
+    const FIELD_SECTIONS = [
+      {
+        id: 'store', title: 'Store & brand', desc: 'Identity, logo files and the currency used across the catalogue.',
+        fields: [
+          { path: 'store.name', label: 'Store name', placeholder: 'Bulk Electronics' },
+          { path: 'store.tagline', label: 'Tagline', placeholder: 'Wholesale electronics from Indian makers.' },
+          { path: 'store.logo', label: 'Logo path', placeholder: 'assets/brand/logo/logo-primary.svg' },
+          { path: 'store.logoReversed', label: 'Reversed logo path', placeholder: 'assets/brand/logo/logo-reversed.svg' },
+          { path: 'store.favicon', label: 'Favicon path', placeholder: 'assets/brand/favicons/favicon.svg' },
+          { path: 'store.currency', label: 'Currency code', placeholder: 'INR' },
+          { path: 'store.currencySymbol', label: 'Currency symbol', placeholder: '₹' },
+          { path: 'store.locale', label: 'Locale', placeholder: 'en-IN' },
+          { path: 'store.priceDecimals', label: 'Price decimals', type: 'number' },
+          { path: 'store.gstin', label: 'GSTIN', placeholder: 'Shown in the footer when set' },
+          { path: 'business.legalName', label: 'Legal business name' },
+          { path: 'business.address', label: 'Business address', type: 'textarea', full: true },
+          { path: 'business.supportEmail', label: 'Support email', type: 'email' },
+          { path: 'business.supportPhone', label: 'Support phone', type: 'tel' },
+          { path: 'business.returnsWindowDays', label: 'Returns window (days)' },
+          { path: 'business.shippingNote', label: 'Shipping note', type: 'textarea', full: true }
+        ]
+      },
+      {
+        id: 'theme', title: 'Theme & design', desc: 'Default theme, toggle visibility and brand type/colour tokens.',
+        fields: [
+          { path: 'theme.default', label: 'Default theme', type: 'select', options: [['auto', 'Follow device'], ['light', 'Light'], ['dark', 'Dark']] },
+          { path: 'theme.showToggle', label: 'Show theme toggle', type: 'toggle' },
+          { path: 'design.accentColor', label: 'Accent colour', type: 'color' },
+          { path: 'design.onAccentColor', label: 'Text on accent', type: 'color' },
+          { path: 'design.displayFont', label: 'Display font', placeholder: 'Archivo Black' },
+          { path: 'design.bodyFont', label: 'Body font', placeholder: 'Inter' }
+        ]
+      },
+      {
+        id: 'header', title: 'Header, utility bar & ticker', desc: 'Announcement strip, utility links and optional ticker.',
+        fields: [
+          { path: 'announcement.enabled', label: 'Show announcement', type: 'toggle' },
+          { path: 'announcement.text', label: 'Announcement text', full: true },
+          { path: 'announcement.bgColor', label: 'Announcement background', type: 'color' },
+          { path: 'announcement.textColor', label: 'Announcement text', type: 'color' },
+          { path: 'utilityBar.enabled', label: 'Show utility bar', type: 'toggle' },
+          { path: 'utilityBar.message', label: 'Utility message', full: true },
+          { path: 'utilityBar.links', label: 'Utility links', type: 'json', full: true, help: 'JSON array: [{"label":"Track order","url":"track.html"}]' },
+          { path: 'ticker.enabled', label: 'Show ticker', type: 'toggle' },
+          { path: 'ticker.items', label: 'Ticker items', type: 'json', full: true, help: 'JSON array of strings.' }
+        ]
+      },
+      {
+        id: 'hero', title: 'Hero slides', desc: 'Add, remove and reorder slides. With no image, the slide shows the logo mark on charcoal.',
+        fields: [
+          { path: 'hero.enabled', label: 'Show hero', type: 'toggle' },
+          { path: 'hero.autoplay', label: 'Autoplay', type: 'toggle' },
+          { path: 'hero.intervalMs', label: 'Interval (ms)', type: 'number' },
+          { path: 'hero.pauseOnHover', label: 'Pause on hover', type: 'toggle' },
+          { path: 'hero.showArrows', label: 'Show arrows', type: 'toggle' },
+          { path: 'hero.showDots', label: 'Show dots', type: 'toggle' },
+          { path: 'hero.zoom', label: 'Slow zoom', type: 'toggle' },
+          { path: 'hero.meta', label: 'Hero meta labels', type: 'csv', full: true, help: 'Comma-separated labels shown in the hero corner.' }
+        ],
+        extra: 'heroSlides'
+      },
+      {
+        id: 'home', title: 'Homepage & promo', desc: 'Section order, section switches and the bulk-quote panel.',
+        fields: [
+          { path: 'home.featuredCount', label: 'Featured products', type: 'number' },
+          { path: 'home.order', label: 'Section order', type: 'csv', full: true, help: 'Comma-separated: featured, promo, categories, deals, bestsellers, brands, reviews, quoteStrip' },
+          { path: 'home.sections', label: 'Section visibility', type: 'json', full: true, help: 'JSON object, e.g. {"featured":true,"promo":true}' },
+          { path: 'home.promo.show', label: 'Show promo panel', type: 'toggle' },
+          { path: 'home.promo.image', label: 'Promo image URL' },
+          { path: 'home.promo.imageSide', label: 'Promo image side', type: 'select', options: [['right', 'Right'], ['left', 'Left']] },
+          { path: 'home.promo.alt', label: 'Promo image alt text' },
+          { path: 'home.promo.eyebrow', label: 'Promo eyebrow' },
+          { path: 'home.promo.title', label: 'Promo title' },
+          { path: 'home.promo.text', label: 'Promo text', type: 'textarea', full: true },
+          { path: 'home.promo.buttonLabel', label: 'Promo button label' },
+          { path: 'home.promo.buttonUrl', label: 'Promo button URL', placeholder: 'contact.html' },
+          { path: 'home.quoteStrip.enabled', label: 'Show quote strip', type: 'toggle' },
+          { path: 'home.quoteStrip.eyebrow', label: 'Quote strip eyebrow' },
+          { path: 'home.quoteStrip.title', label: 'Quote strip title' },
+          { path: 'home.quoteStrip.text', label: 'Quote strip text', type: 'textarea', full: true },
+          { path: 'home.quoteStrip.buttonLabel', label: 'Quote strip button label' },
+          { path: 'home.quoteStrip.buttonUrl', label: 'Quote strip button URL', placeholder: 'contact.html' }
+        ]
+      },
+      {
+        id: 'nav', title: 'Navigation', desc: 'Header and footer links. Category links hide automatically when no categories exist.',
+        fields: [],
+        extra: 'navItems'
+      },
+      {
+        id: 'categories', title: 'Categories', desc: 'Categories are also managed in Admin. Products can introduce a category without being listed here.',
+        fields: [],
+        extra: 'categoryItems'
+      },
+      {
+        id: 'bulk', title: 'Catalogue & bulk pricing', desc: 'Defaults for MOQ, quantity steps and tier display.',
+        fields: [
+          { path: 'bulk.defaultStep', label: 'Default order step', type: 'number' },
+          { path: 'bulk.minOrderValue', label: 'Minimum order value', type: 'number' },
+          { path: 'bulk.showFromPrice', label: 'Show “from” price', type: 'toggle' },
+          { path: 'bulk.showTierTable', label: 'Show tier table', type: 'toggle' },
+          { path: 'bulk.showMoqTag', label: 'Show MOQ tag', type: 'toggle' },
+          { path: 'bulk.quoteButton', label: 'Show quote button', type: 'toggle' }
+        ]
+      },
+      {
+        id: 'commerce', title: 'Shipping & GST', desc: 'Shipping is quoted by default. GST is shown in the cart and checkout.',
+        fields: [
+          { path: 'commerce.shippingMode', label: 'Shipping mode', type: 'select', options: [['quoted', 'Confirmed with quote'], ['flat', 'Flat fee'], ['none', 'Included']] },
+          { path: 'commerce.shippingLabel', label: 'Shipping label', full: true },
+          { path: 'commerce.flatShippingFee', label: 'Flat shipping fee', type: 'number' },
+          { path: 'commerce.gstEnabled', label: 'Enable GST', type: 'toggle' },
+          { path: 'commerce.gstPercent', label: 'GST %', type: 'number' },
+          { path: 'commerce.gstIncluded', label: 'Prices include GST', type: 'toggle' }
+        ]
+      },
+      {
+        id: 'contact', title: 'Contact channels', desc: 'Order requests open in the selected app with the basket and customer details filled in.',
+        fields: [
+          { path: 'contact.channels.whatsapp', label: 'WhatsApp number', placeholder: '9198XXXXXXXX' },
+          { path: 'contact.channels.telegram', label: 'Telegram', placeholder: '@store' },
+          { path: 'contact.channels.instagram', label: 'Instagram', placeholder: '@store' },
+          { path: 'contact.channels.facebook', label: 'Facebook', placeholder: 'storepage' },
+          { path: 'contact.channels.email', label: 'Email', type: 'email' },
+          { path: 'contact.channels.phone', label: 'Phone', type: 'tel' },
+          { path: 'contact.channels.twitter', label: 'Twitter / X', placeholder: '@store' },
+          { path: 'contact.primaryChannel', label: 'Primary channel', type: 'select', options: [['whatsapp', 'WhatsApp'], ['telegram', 'Telegram'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['email', 'Email'], ['phone', 'Phone'], ['twitter', 'Twitter / X']] },
+          { path: 'contact.floatingChannel', label: 'Floating button channel', type: 'select', options: [['whatsapp', 'WhatsApp'], ['telegram', 'Telegram'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['email', 'Email'], ['phone', 'Phone'], ['twitter', 'Twitter / X']] },
+          { path: 'contact.floatingButton', label: 'Show floating contact', type: 'toggle' },
+          { path: 'contact.orderMessage', label: 'Order message opening line', type: 'textarea', full: true }
+        ]
+      },
+      {
+        id: 'checkout', title: 'Checkout', desc: 'Required fields, labels and the message customers see after sending a request.',
+        fields: [
+          { path: 'checkout.orderChannel', label: 'Send requests via', type: 'select', options: [['whatsapp', 'WhatsApp'], ['telegram', 'Telegram'], ['email', 'Email'], ['phone', 'Phone']] },
+          { path: 'checkout.buttonLabel', label: 'Checkout button label' },
+          { path: 'checkout.defaultCountry', label: 'Default country' },
+          { path: 'checkout.deliveryNote', label: 'Delivery note', type: 'textarea', full: true },
+          { path: 'checkout.thankYouMessage', label: 'Thank-you message', type: 'textarea', full: true },
+          { path: 'checkout.requirePhone', label: 'Require phone', type: 'toggle' },
+          { path: 'checkout.requireEmail', label: 'Require email', type: 'toggle' },
+          { path: 'checkout.requireCompany', label: 'Require company', type: 'toggle' },
+          { path: 'checkout.requireGstin', label: 'Require GSTIN', type: 'toggle' },
+          { path: 'checkout.fields.name', label: 'Show name field', type: 'toggle' },
+          { path: 'checkout.fields.company', label: 'Show company field', type: 'toggle' },
+          { path: 'checkout.fields.gstin', label: 'Show GSTIN field', type: 'toggle' },
+          { path: 'checkout.fields.phone', label: 'Show phone field', type: 'toggle' },
+          { path: 'checkout.fields.email', label: 'Show email field', type: 'toggle' },
+          { path: 'checkout.fields.address', label: 'Show address field', type: 'toggle' },
+          { path: 'checkout.fields.city', label: 'Show city field', type: 'toggle' },
+          { path: 'checkout.fields.state', label: 'Show state field', type: 'toggle' },
+          { path: 'checkout.fields.pin', label: 'Show PIN field', type: 'toggle' }
+        ]
+      },
+      {
+        id: 'content', title: 'Pages & content', desc: 'About, FAQ, policy sections, footer and confirmation copy.',
+        fields: [
+          { path: 'about.story', label: 'About story', type: 'textarea', full: true },
+          { path: 'about.mission', label: 'About mission', type: 'textarea', full: true },
+          { path: 'content.about.eyebrow', label: 'About eyebrow' },
+          { path: 'content.about.title', label: 'About title' },
+          { path: 'content.about.intro', label: 'About intro', type: 'textarea', full: true },
+          { path: 'content.faq.eyebrow', label: 'FAQ eyebrow' },
+          { path: 'content.faq.title', label: 'FAQ title' },
+          { path: 'content.faq.intro', label: 'FAQ intro', type: 'textarea', full: true },
+          { path: 'content.shipping.title', label: 'Shipping page title' },
+          { path: 'content.shipping.intro', label: 'Shipping intro', type: 'textarea', full: true },
+          { path: 'content.shipping.sections', label: 'Shipping sections', type: 'json', full: true, help: 'JSON array: [{"title":"…","text":"…"}]' },
+          { path: 'content.terms.title', label: 'Terms page title' },
+          { path: 'content.terms.intro', label: 'Terms intro', type: 'textarea', full: true },
+          { path: 'content.terms.sections', label: 'Terms sections', type: 'json', full: true, help: 'JSON array of {title,text}.' },
+          { path: 'content.privacy.title', label: 'Privacy page title' },
+          { path: 'content.privacy.intro', label: 'Privacy intro', type: 'textarea', full: true },
+          { path: 'content.privacy.sections', label: 'Privacy sections', type: 'json', full: true, help: 'JSON array of {title,text}.' },
+          { path: 'content.contact.title', label: 'Contact page title' },
+          { path: 'content.contact.intro', label: 'Contact intro', type: 'textarea', full: true },
+          { path: 'content.contact.hours', label: 'Contact hours' },
+          { path: 'footer.tagline', label: 'Footer tagline', type: 'textarea', full: true },
+          { path: 'footer.note', label: 'Footer note', type: 'textarea', full: true },
+          { path: 'footer.columns', label: 'Footer columns', type: 'json', full: true, help: 'JSON array of {title, links:[{label,url}]}.' },
+          { path: 'congrats.heading', label: 'Confirmation heading' },
+          { path: 'congrats.message', label: 'Confirmation message', type: 'textarea', full: true },
+          { path: 'congrats.imageUrl', label: 'Confirmation image URL' },
+          { path: 'congrats.videoUrl', label: 'Confirmation video URL' },
+          { path: 'congrats.audioUrl', label: 'Confirmation audio URL' }
+        ],
+        extra: 'faqItems'
+      },
+      {
+        id: 'features', title: 'Features', desc: 'Turn storefront features on or off.',
+        fields: [
+          { path: 'features.search', label: 'Search', type: 'toggle' },
+          { path: 'features.categories', label: 'Categories', type: 'toggle' },
+          { path: 'features.cart', label: 'Cart', type: 'toggle' },
+          { path: 'features.wishlist', label: 'Wishlist', type: 'toggle' },
+          { path: 'features.relatedProducts', label: 'Related products', type: 'toggle' },
+          { path: 'features.productSpecs', label: 'Product specs', type: 'toggle' },
+          { path: 'features.stockBadge', label: 'Stock badges', type: 'toggle' },
+          { path: 'features.floatingContact', label: 'Floating contact', type: 'toggle' },
+          { path: 'features.recentlyViewed', label: 'Recently viewed', type: 'toggle' },
+          { path: 'features.coupons', label: 'Coupons', type: 'toggle' }
+        ]
+      },
+      {
+        id: 'api', title: 'GitHub, images & admin', desc: 'Publishing uses these values. The token is stored in config.json just as before — keep the repository private.',
+        fields: [
+          { path: 'api.githubRepo', label: 'GitHub repository', placeholder: 'owner/repo' },
+          { path: 'api.githubBranch', label: 'Branch', placeholder: 'main' },
+          { path: 'api.githubToken', label: 'GitHub token', type: 'password', full: true },
+          { path: 'api.imgbbKey', label: 'ImgBB key', type: 'password', full: true },
+          { path: 'admin.password', label: 'Admin password', type: 'password', help: 'Leave blank to keep the current password. Stored exactly as entered (legacy mode).' },
+          { path: 'admin.adminHash', label: 'Admin hash', type: 'password', help: 'When set, this takes priority over the plain password.' }
+        ]
       }
+    ];
 
-      const channelKeys = ['whatsapp','telegram','instagram','facebook','email','phone','twitter'];
-      const channels = {};
-      channelKeys.forEach(key => {
-        const value = v('c' + key.charAt(0).toUpperCase() + key.slice(1));
-        if (value) channels[key] = value;
-      });
-      cfg.contact = cfg.contact || {};
-      cfg.contact.channels = channels;
-      cfg.contact.primaryChannel = v('cPrimary') || 'whatsapp';
-      cfg.contact.checkoutChannels = channelKeys.filter(key => {
-        if (!cfg.contact.channels[key]) return false;
-        return ['whatsapp','telegram','instagram','facebook','email'].includes(key);
-      }).slice(0, 4);
-      cfg.contact.orderMessage = v('cOrderMsg');
-      cfg.contact.floatingButton = selBool('cFloating');
-      cfg.contact.floatingChannel = v('cFloatingChannel') || cfg.contact.primaryChannel;
-
-      cfg.checkout = cfg.checkout || {};
-      Object.assign(cfg.checkout, {
-        deliveryNote: v('ckDelivery'), thankYouMessage: v('ckThank'),
-        requirePhone: selBool('ckPhoneReq'), requireEmail: selBool('ckEmailReq'),
-        showOrderId: selBool('ckShowId'), defaultCountry: v('ckCountry')
-      });
-
-      cfg.content.shop = Object.assign({}, cfg.content.shop, {
-        title: v('shopTitle'), intro: v('shopIntro'), empty: v('shopEmpty'), noMatch: v('shopNoMatch')
-      });
-      cfg.content.product = Object.assign({}, cfg.content.product, {
-        addToCart: v('pAdd'), buyNow: v('pBuy'), whatsapp: v('pWa')
-      });
-      cfg.content.cart = Object.assign({}, cfg.content.cart, {
-        title: v('cartTitleC'), empty: v('cartEmptyC'), note: v('cartNoteC')
-      });
-      cfg.content.about = Object.assign({}, cfg.content.about, {
-        title: v('aboutTitleC'), story: v('aboutStoryC'), mission: v('aboutMissionC')
-      });
-      cfg.about = cfg.about || {};
-      cfg.about.story = v('aboutStoryC');
-      cfg.about.mission = v('aboutMissionC');
-      cfg.content.contact = Object.assign({}, cfg.content.contact, {
-        title: v('contactTitleC'), intro: v('contactIntroC')
-      });
-
-      cfg.business = cfg.business || {};
-      Object.assign(cfg.business, {
-        legalName: v('busLegal'), address: v('busAddress'), supportEmail: v('busEmail'),
-        supportPhone: v('busPhone'), returnsWindowDays: v('busReturns'), shippingNote: v('busShipping')
-      });
-      cfg.legal = cfg.legal || {};
-      Object.assign(cfg.legal, {
-        privacyNotes: v('legalPrivacy'), termsNotes: v('legalTerms'), returnsNotes: v('legalReturns')
-      });
-
-      cfg.payments = cfg.payments || {};
-      cfg.payments.methods = Object.assign({}, cfg.payments.methods, {
-        cod: bool('pmCod'), social: bool('pmSocial'), stripe: bool('pmStripe'), paypal: bool('pmPaypal'), razorpay: bool('pmRazorpay')
-      });
-      cfg.payments.stripe = Object.assign({}, cfg.payments.stripe, { publishableKey: v('pmStripeKey') });
-      cfg.payments.paypal = Object.assign({}, cfg.payments.paypal, { clientId: v('pmPaypalId'), currency: v('pmPaypalCur') || 'INR' });
-      cfg.payments.razorpay = Object.assign({}, cfg.payments.razorpay, { keyId: v('pmRazorKey') });
-
-      cfg.features = Object.assign({}, cfg.features, {
-        search: bool('fSearch'), categories: bool('fCats'), cart: bool('fCart'),
-        relatedProducts: bool('fRelated'), productSpecs: bool('fSpecs'), recentlyViewed: bool('fRecent')
-      });
-
-      cfg.api = cfg.api || {};
-      if (v('apiRepo')) cfg.api.githubRepo = v('apiRepo');
-      if (v('apiBranch')) cfg.api.githubBranch = v('apiBranch');
-      if (v('apiToken')) cfg.api.githubToken = v('apiToken');
-      if (v('apiImgbb')) cfg.api.imgbbKey = v('apiImgbb');
-      if (v('adminPw')) cfg.admin = { adminHash: encodePassword(v('adminPw')) };
-
-      return cfg;
-    }
-
-    function setBuildStatus(message, isError) {
-      const el = $('buildStatus');
-      if (!el) return;
-      el.textContent = message || '';
-      el.className = 'status' + (isError ? ' error' : '');
-    }
-
-    function buildAndReview() {
-      try {
-        const cfg = buildConfig();
-        $('jsonOut').value = JSON.stringify(cfg, null, 2);
-        $('status').textContent = '';
-        $('status').className = 'status';
-        setBuildStatus('');
-        go(7);
-      } catch (e) {
-        const message = e.message || 'Check the fields and try again.';
-        setBuildStatus(message, true);
-        $('status').textContent = message;
-        $('status').className = 'status error';
+    function fieldHTML(field) {
+      const id = 'f_' + field.path.replace(/[^a-z0-9]+/gi, '_');
+      const label = esc(field.label || field.path);
+      const help = field.help ? `<span class="help">${esc(field.help)}</span>` : '';
+      const cls = 'setup-field' + (field.full ? ' full' : '') + (field.type === 'toggle' ? ' setup-toggle' : '');
+      if (field.type === 'toggle') {
+        return `<div class="${cls}"><input type="checkbox" id="${id}" data-path="${esc(field.path)}" data-type="toggle"><label for="${id}" style="text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink)">${label}</label>${help}</div>`;
       }
-    }
-
-    function readJson() {
-      try {
-        const parsed = JSON.parse($('jsonOut').value);
-        $('status').textContent = 'JSON is valid.';
-        $('status').className = 'status';
-        return parsed;
-      } catch (e) {
-        $('status').textContent = 'Invalid JSON: ' + e.message;
-        $('status').className = 'status error';
-        return null;
+      if (field.type === 'select') {
+        return `<div class="${cls}"><label for="${id}">${label}</label><select id="${id}" data-path="${esc(field.path)}" data-type="select">${(field.options || []).map(option => `<option value="${esc(option[0])}">${esc(option[1])}</option>`).join('')}</select>${help}</div>`;
       }
+      if (field.type === 'textarea' || field.type === 'json') {
+        return `<div class="${cls}"><label for="${id}">${label}</label><textarea id="${id}" data-path="${esc(field.path)}" data-type="${field.type === 'json' ? 'json' : 'text'}" class="${field.type === 'json' ? 'mono' : ''}"></textarea>${help}</div>`;
+      }
+      if (field.type === 'color') {
+        return `<div class="${cls}"><label for="${id}">${label}</label><div class="color-wrap"><input type="text" id="${id}" data-path="${esc(field.path)}" data-type="text" placeholder="${esc(field.placeholder || '#000000')}"><input type="color" data-path="${esc(field.path)}" data-type="text" value="${esc(field.placeholder || '#E4572E')}" aria-label="${label} picker"></div>${help}</div>`;
+      }
+      const type = field.type || 'text';
+      return `<div class="${cls}"><label for="${id}">${label}</label><input type="${type}" id="${id}" data-path="${esc(field.path)}" data-type="${type === 'number' ? 'number' : type === 'csv' ? 'csv' : 'text'}" placeholder="${esc(field.placeholder || '')}" autocomplete="off">${help}</div>`;
     }
 
-    function downloadConfig() {
-      const parsed = readJson();
-      if (!parsed) return;
-      const blob = new Blob([JSON.stringify(parsed, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'config.json';
-      a.click();
-      URL.revokeObjectURL(a.href);
+    function renderSections() {
+      $('setupSections').innerHTML = FIELD_SECTIONS.map((section, index) => `
+        <details class="setup-section"${index === 0 ? ' open' : ''}>
+          <summary><h2>${esc(section.title)}</h2><span>${esc(section.desc)}</span></summary>
+          <div class="setup-section-body">
+            <div class="setup-grid">${section.fields.map(fieldHTML).join('')}</div>
+            ${section.extra ? `<div id="${section.extra}"></div>` : ''}
+          </div>
+        </details>`).join('');
+      renderHeroSlides();
+      renderNavItems();
+      renderCategoryItems();
+      renderFaqItems();
     }
 
-    function copyConfig() {
-      const parsed = readJson();
-      if (!parsed) return;
-      navigator.clipboard.writeText(JSON.stringify(parsed, null, 2)).then(() => {
-        $('status').textContent = 'Copied config.json to the clipboard.';
-      }).catch(() => {
-        $('status').textContent = 'Copy failed. Select the JSON and copy it manually.';
+    function fillFields() {
+      document.querySelectorAll('[data-path]').forEach(input => {
+        const path = input.dataset.path;
+        const type = input.dataset.type || 'text';
+        const value = getPath(path);
+        if (type === 'toggle') input.checked = !!value;
+        else if (type === 'csv') input.value = Array.isArray(value) ? value.join(', ') : (value || '');
+        else if (type === 'json') input.value = value == null ? '' : JSON.stringify(value, null, 2);
+        else input.value = value == null ? '' : value;
       });
+      if (!document.activeElement || !document.activeElement.matches('#rawConfig')) syncRawFromWorking();
     }
 
-    (async function init() {
-      renderProgress(1);
+    function handleField(input) {
+      const type = input.dataset.type || 'text';
+      let value;
+      if (type === 'toggle') value = input.checked;
+      else if (type === 'number') value = input.value === '' ? '' : Number(input.value);
+      else if (type === 'csv') value = input.value.split(',').map(item => item.trim()).filter(Boolean);
+      else if (type === 'json') {
+        try { value = input.value.trim() ? JSON.parse(input.value) : undefined; input.classList.remove('invalid'); }
+        catch (error) { input.classList.add('invalid'); return; }
+      } else value = input.value;
+      if ((input.dataset.path === 'admin.password' || input.dataset.path === 'admin.adminHash') && value === '') return;
+      setPath(input.dataset.path, value);
+      document.querySelectorAll(`[data-path="${CSS.escape(input.dataset.path)}"]`).forEach(other => {
+        if (other !== input && other.type !== 'checkbox' && other.type !== 'color') other.value = input.value;
+        if (other !== input && other.type === 'color' && /^#[0-9a-f]{6}$/i.test(input.value)) other.value = input.value;
+      });
+      changed();
+    }
+
+    function changed() {
+      saveDraft();
+      syncRawFromWorking();
+      schedulePreview();
+    }
+
+    // ── Repeaters ──────────────────────────────────────────────────
+    function slideCard(slide, index) {
+      const value = key => esc(slide[key] == null ? '' : slide[key]);
+      return `<div class="repeater-item" data-slide-index="${index}">
+        <div class="repeater-head"><strong>Slide ${index + 1}</strong><div class="repeater-actions"><button type="button" onclick="moveSlide(${index},-1)">↑</button><button type="button" onclick="moveSlide(${index},1)">↓</button><button type="button" onclick="removeSlide(${index})">Remove</button></div></div>
+        <div class="setup-grid">
+          <div class="setup-field"><label>Image URL</label><input data-slide-key="image" value="${value('image')}" placeholder="https://…"></div>
+          <div class="setup-field"><label>Mobile image URL</label><input data-slide-key="mobileImage" value="${value('mobileImage')}" placeholder="Optional"></div>
+          <div class="setup-field"><label>Eyebrow</label><input data-slide-key="eyebrow" value="${value('eyebrow')}"></div>
+          <div class="setup-field"><label>Focal point</label><select data-slide-key="focalPoint"><option value="center"${slide.focalPoint === 'center' ? ' selected' : ''}>Centre</option><option value="top"${slide.focalPoint === 'top' ? ' selected' : ''}>Top</option><option value="bottom"${slide.focalPoint === 'bottom' ? ' selected' : ''}>Bottom</option><option value="left"${slide.focalPoint === 'left' ? ' selected' : ''}>Left</option><option value="right"${slide.focalPoint === 'right' ? ' selected' : ''}>Right</option></select></div>
+          <div class="setup-field"><label>Overlay %</label><input type="number" data-slide-key="overlay" value="${value('overlay')}"></div>
+          <div class="setup-field"><label>Text align</label><select data-slide-key="textAlign"><option value="left"${slide.textAlign === 'left' ? ' selected' : ''}>Left</option><option value="center"${slide.textAlign === 'center' ? ' selected' : ''}>Centre</option><option value="right"${slide.textAlign === 'right' ? ' selected' : ''}>Right</option></select></div>
+          <div class="setup-field full"><label>Headline</label><textarea data-slide-key="headline">${value('headline')}</textarea></div>
+          <div class="setup-field full"><label>Copy</label><textarea data-slide-key="copy">${value('copy')}</textarea></div>
+          <div class="setup-field"><label>Button 1 label</label><input data-slide-key="cta1Text" value="${value('cta1Text')}"></div>
+          <div class="setup-field"><label>Button 1 URL</label><input data-slide-key="cta1Url" value="${value('cta1Url')}"></div>
+          <div class="setup-field"><label>Button 2 label</label><input data-slide-key="cta2Text" value="${value('cta2Text')}"></div>
+          <div class="setup-field"><label>Button 2 URL</label><input data-slide-key="cta2Url" value="${value('cta2Url')}"></div>
+          <div class="setup-field setup-toggle"><input type="checkbox" data-slide-key="show"${slide.show !== false ? ' checked' : ''}><label>Show this slide</label></div>
+        </div>
+      </div>`;
+    }
+
+    function renderHeroSlides() {
+      const slides = Array.isArray(WORKING.hero?.slides) ? WORKING.hero.slides : [];
+      const mount = $('heroSlides');
+      if (!mount) return;
+      mount.innerHTML = `<div class="repeater">${slides.map(slideCard).join('') || '<p class="admin-note">No slides yet.</p>'}</div><button class="setup-mini" type="button" style="margin-top:10px" onclick="addSlide()">Add slide</button>`;
+    }
+
+    function addSlide() {
+      ensureObject('hero');
+      if (!Array.isArray(WORKING.hero.slides)) WORKING.hero.slides = [];
+      WORKING.hero.slides.push({ image: '', mobileImage: '', focalPoint: 'center', overlay: 55, textAlign: 'left', eyebrow: '', headline: '', copy: '', cta1Text: '', cta1Url: '', cta2Text: '', cta2Url: '', show: true });
+      renderHeroSlides(); changed();
+    }
+    function removeSlide(index) {
+      if (!Array.isArray(WORKING.hero?.slides)) return;
+      WORKING.hero.slides.splice(index, 1); renderHeroSlides(); changed();
+    }
+    function moveSlide(index, direction) {
+      const slides = WORKING.hero?.slides;
+      if (!Array.isArray(slides)) return;
+      const next = index + direction;
+      if (next < 0 || next >= slides.length) return;
+      [slides[index], slides[next]] = [slides[next], slides[index]];
+      renderHeroSlides(); changed();
+    }
+
+    function renderNavItems() {
+      const items = Array.isArray(WORKING.nav?.items) ? WORKING.nav.items : [];
+      const mount = $('navItems');
+      if (!mount) return;
+      mount.innerHTML = `<div class="repeater">${items.map((item, index) => `
+        <div class="repeater-item" data-nav-index="${index}">
+          <div class="repeater-head"><strong>Link ${index + 1}</strong><div class="repeater-actions"><button type="button" onclick="moveNav(${index},-1)">↑</button><button type="button" onclick="moveNav(${index},1)">↓</button><button type="button" onclick="removeNav(${index})">Remove</button></div></div>
+          <div class="setup-grid">
+            <div class="setup-field"><label>Label</label><input data-nav-key="label" value="${esc(item.label || '')}"></div>
+            <div class="setup-field"><label>Type</label><select data-nav-key="type"><option value="page"${item.type === 'page' ? ' selected' : ''}>Page</option><option value="category"${item.type === 'category' ? ' selected' : ''}>Categories</option><option value="link"${item.type === 'link' ? ' selected' : ''}>Link</option></select></div>
+            <div class="setup-field"><label>Target</label><input data-nav-key="target" value="${esc(item.target || '')}" placeholder="shop.html"></div>
+            <div class="setup-field"><label>Children (one per line: Label | target)</label><textarea data-nav-key="children" class="mono">${esc((Array.isArray(item.children) ? item.children : []).map(child => `${child.label}|${child.target || child.url || ''}`).join('\n'))}</textarea></div>
+            <div class="setup-field setup-toggle"><input type="checkbox" data-nav-key="showInHeader"${item.showInHeader !== false ? ' checked' : ''}><label>Show in header</label></div>
+            <div class="setup-field setup-toggle"><input type="checkbox" data-nav-key="showInFooter"${item.showInFooter ? ' checked' : ''}><label>Show in footer</label></div>
+            <div class="setup-field setup-toggle"><input type="checkbox" data-nav-key="openInNewTab"${item.openInNewTab ? ' checked' : ''}><label>Open in new tab</label></div>
+          </div>
+        </div>`).join('') || '<p class="admin-note">No navigation items.</p>'}</div><button class="setup-mini" type="button" style="margin-top:10px" onclick="addNav()">Add link</button>`;
+    }
+    function addNav() {
+      ensureObject('nav');
+      if (!Array.isArray(WORKING.nav.items)) WORKING.nav.items = [];
+      WORKING.nav.items.push({ label: 'New link', type: 'page', target: 'shop.html', openInNewTab: false, showInHeader: true, showInFooter: false, children: [] });
+      renderNavItems(); changed();
+    }
+    function removeNav(index) { if (Array.isArray(WORKING.nav?.items)) { WORKING.nav.items.splice(index, 1); renderNavItems(); changed(); } }
+    function moveNav(index, direction) {
+      const items = WORKING.nav?.items;
+      if (!Array.isArray(items)) return;
+      const next = index + direction;
+      if (next < 0 || next >= items.length) return;
+      [items[index], items[next]] = [items[next], items[index]];
+      renderNavItems(); changed();
+    }
+
+    function renderCategoryItems() {
+      const items = Array.isArray(WORKING.categories?.items) ? WORKING.categories.items : [];
+      const mount = $('categoryItems');
+      if (!mount) return;
+      mount.innerHTML = `<div class="repeater">${items.map((item, index) => `
+        <div class="repeater-item" data-category-index="${index}">
+          <div class="repeater-head"><strong>Category ${index + 1}</strong><div class="repeater-actions"><button type="button" onclick="removeCategoryItem(${index})">Remove</button></div></div>
+          <div class="setup-grid">
+            <div class="setup-field"><label>Name</label><input data-category-key="name" value="${esc(item.name || '')}"></div>
+            <div class="setup-field"><label>Slug</label><input data-category-key="slug" value="${esc(item.slug || '')}"></div>
+            <div class="setup-field"><label>Image URL</label><input data-category-key="image" value="${esc(item.image || '')}"></div>
+            <div class="setup-field"><label>Description</label><input data-category-key="description" value="${esc(item.description || '')}"></div>
+          </div>
+        </div>`).join('') || '<p class="admin-note">No categories listed in config.</p>'}</div><button class="setup-mini" type="button" style="margin-top:10px" onclick="addCategoryItem()">Add category</button>`;
+    }
+    function addCategoryItem() {
+      ensureObject('categories');
+      if (!Array.isArray(WORKING.categories.items)) WORKING.categories.items = [];
+      WORKING.categories.items.push({ name: 'New category', slug: 'new-category', image: '', description: '' });
+      renderCategoryItems(); changed();
+    }
+    function removeCategoryItem(index) { if (Array.isArray(WORKING.categories?.items)) { WORKING.categories.items.splice(index, 1); renderCategoryItems(); changed(); } }
+
+    function renderFaqItems() {
+      const items = Array.isArray(WORKING.content?.faq?.items) ? WORKING.content.faq.items : [];
+      const mount = $('faqItems');
+      if (!mount) return;
+      mount.innerHTML = `<h3 style="font-family:var(--display);font-size:22px;font-weight:400;text-transform:uppercase;margin:22px 0 4px">FAQ items</h3><div class="repeater">${items.map((item, index) => `
+        <div class="repeater-item" data-faq-index="${index}">
+          <div class="repeater-head"><strong>Question ${index + 1}</strong><div class="repeater-actions"><button type="button" onclick="removeFaqItem(${index})">Remove</button></div></div>
+          <div class="setup-grid">
+            <div class="setup-field full"><label>Question</label><input data-faq-key="q" value="${esc(item.q || '')}"></div>
+            <div class="setup-field full"><label>Answer</label><textarea data-faq-key="a">${esc(item.a || '')}</textarea></div>
+          </div>
+        </div>`).join('') || '<p class="admin-note">No FAQ items yet.</p>'}</div><button class="setup-mini" type="button" style="margin-top:10px" onclick="addFaqItem()">Add FAQ item</button>`;
+    }
+    function addFaqItem() {
+      ensureObject('content'); ensureObject('content.faq');
+      if (!Array.isArray(WORKING.content.faq.items)) WORKING.content.faq.items = [];
+      WORKING.content.faq.items.push({ q: 'New question', a: '' });
+      renderFaqItems(); changed();
+    }
+    function removeFaqItem(index) { if (Array.isArray(WORKING.content?.faq?.items)) { WORKING.content.faq.items.splice(index, 1); renderFaqItems(); changed(); } }
+
+    function ensureObject(path) {
+      const keys = String(path).split('.');
+      let target = WORKING;
+      keys.forEach(key => {
+        if (target[key] == null || typeof target[key] !== 'object') target[key] = {};
+        target = target[key];
+      });
+      return target;
+    }
+
+    // ── Binding events ─────────────────────────────────────────────
+    document.addEventListener('input', event => {
+      const input = event.target;
+      if (input.matches('[data-path]')) handleField(input);
+      const slideItem = input.closest('[data-slide-index]');
+      if (slideItem && input.matches('[data-slide-key]')) {
+        const index = Number(slideItem.dataset.slideIndex);
+        const key = input.dataset.slideKey;
+        if (!WORKING.hero?.slides?.[index]) return;
+        if (input.type === 'checkbox') WORKING.hero.slides[index][key] = input.checked;
+        else if (key === 'overlay') WORKING.hero.slides[index][key] = Number(input.value) || 0;
+        else WORKING.hero.slides[index][key] = input.value;
+        changed();
+      }
+      const navItem = input.closest('[data-nav-index]');
+      if (navItem && input.matches('[data-nav-key]')) {
+        const index = Number(navItem.dataset.navIndex);
+        const key = input.dataset.navKey;
+        const item = WORKING.nav?.items?.[index];
+        if (!item) return;
+        if (key === 'children') {
+          item.children = input.value.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+            const [label, target] = line.split('|').map(part => part.trim());
+            return { label, target: target || '', openInNewTab: false };
+          });
+        } else if (input.type === 'checkbox') item[key] = input.checked;
+        else item[key] = input.value;
+        changed();
+      }
+      const categoryItem = input.closest('[data-category-index]');
+      if (categoryItem && input.matches('[data-category-key]')) {
+        const item = WORKING.categories?.items?.[Number(categoryItem.dataset.categoryIndex)];
+        if (item) { item[input.dataset.categoryKey] = input.value; changed(); }
+      }
+      const faqItem = input.closest('[data-faq-index]');
+      if (faqItem && input.matches('[data-faq-key]')) {
+        const item = WORKING.content?.faq?.items?.[Number(faqItem.dataset.faqIndex)];
+        if (item) { item[input.dataset.faqKey] = input.value; changed(); }
+      }
+    });
+
+    // ── Draft + raw + preview ──────────────────────────────────────
+    function saveDraft() {
+      try { localStorage.setItem(draftKey, JSON.stringify({ savedAt: new Date().toISOString(), config: WORKING })); } catch (e) {}
+      try { localStorage.setItem(previewKey, JSON.stringify(WORKING)); } catch (e) {}
+    }
+    function loadDraft() {
       try {
-        const res = await fetch('./config.json?' + Date.now(), { cache: 'no-store' });
-        if (res.ok) BASE = await res.json();
-      } catch (e) { BASE = {}; }
-      if (!BASE || typeof BASE !== 'object') BASE = {};
-      BASE.store = BASE.store || {};
-      BASE.design = BASE.design || {};
-      BASE.content = BASE.content || {};
-      BASE.content.home = BASE.content.home || {};
-      BASE.contact = BASE.contact || {};
-      BASE.checkout = BASE.checkout || {};
-      BASE.payments = BASE.payments || {};
-      BASE.api = BASE.api || {};
-      BASE.features = BASE.features || {};
-      BASE.business = BASE.business || {};
-      BASE.legal = BASE.legal || {};
-      prefill();
-      renderProgress(1);
-    })();
+        const draft = JSON.parse(localStorage.getItem(draftKey) || 'null');
+        if (!draft || !draft.config) return null;
+        return draft;
+      } catch (e) { return null; }
+    }
+    function restoreDraft() {
+      const draft = loadDraft();
+      if (!draft) return;
+      WORKING = clone(draft.config);
+      $('draftBanner').hidden = true;
+      renderEverything();
+      notify('Draft restored');
+    }
+    function discardDraft() {
+      localStorage.removeItem(draftKey);
+      $('draftBanner').hidden = true;
+    }
+
+    function syncRawFromWorking() {
+      const editor = $('rawConfig');
+      if (editor) editor.value = JSON.stringify(WORKING, null, 2);
+    }
+    function applyRaw() {
+      try {
+        const parsed = JSON.parse($('rawConfig').value);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Config must be a JSON object');
+        WORKING = parsed;
+        renderEverything();
+        notify('Raw JSON applied');
+      } catch (error) { notify(error.message || 'Invalid JSON', 'error'); }
+    }
+    function validateConfig() {
+      try {
+        JSON.parse(JSON.stringify(WORKING));
+        JSON.parse($('rawConfig').value || '{}');
+        notify('JSON is valid');
+        return true;
+      } catch (error) { notify('Invalid JSON: ' + error.message, 'error'); return false; }
+    }
+
+    function schedulePreview() {
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(refreshPreview, 650);
+    }
+    function refreshPreview() {
+      try { localStorage.setItem(previewKey, JSON.stringify(WORKING)); } catch (e) {}
+      $('previewFrame').src = 'index.html?preview=1&t=' + Date.now();
+    }
+    function openPreview() {
+      try { localStorage.setItem(previewKey, JSON.stringify(WORKING)); } catch (e) {}
+      window.open('index.html?preview=1', '_blank', 'noopener');
+    }
+    function setPreviewWidth(mode) {
+      $('previewPanel').classList.toggle('mobile', mode === 'mobile');
+    }
+
+    // ── Publish / download ─────────────────────────────────────────
+    function download(filename, content) {
+      const blob = new Blob([content], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
+    function downloadConfig() { download('config.json', JSON.stringify(WORKING, null, 2)); }
+    async function copyConfig() {
+      try { await navigator.clipboard.writeText(JSON.stringify(WORKING, null, 2)); notify('config.json copied'); }
+      catch (error) { notify('Could not copy — use download instead', 'error'); }
+    }
+    async function publishConfig() {
+      const api = WORKING.api || {};
+      if (!api.githubToken || api.githubToken === 'YOUR_GITHUB_TOKEN_HERE' || !api.githubRepo || api.githubRepo === 'username/my-store') {
+        notify('Add a GitHub token and repository first', 'error'); return;
+      }
+      const [owner, repo] = api.githubRepo.split('/');
+      if (!owner || !repo) { notify('Repository must be owner/repo', 'error'); return; }
+      const headers = { Authorization: 'token ' + api.githubToken, Accept: 'application/vnd.github.v3+json' };
+      try {
+        const branch = api.githubBranch || 'main';
+        const current = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/config.json?ref=${encodeURIComponent(branch)}`, { headers });
+        const currentData = current.ok ? await current.json() : null;
+        const body = {
+          message: 'Update config.json via setup',
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(WORKING, null, 2)))),
+          branch
+        };
+        if (currentData && currentData.sha) body.sha = currentData.sha;
+        const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/config.json`, {
+          method: 'PUT',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (!response.ok) {
+          let message = 'GitHub publish failed';
+          try { const error = await response.json(); message = error.message || message; } catch (e) {}
+          throw new Error(message);
+        }
+        notify('config.json published');
+        try { localStorage.removeItem(draftKey); } catch (e) {}
+        $('draftBanner').hidden = true;
+      } catch (error) { notify(error.message || 'Publish failed', 'error'); }
+    }
+
+    function renderEverything(persist) {
+      renderSections();
+      fillFields();
+      syncRawFromWorking();
+      if (persist !== false) saveDraft();
+      refreshPreview();
+    }
+
+    async function reloadConfig() {
+      try {
+        const response = await fetch('./config.json?' + Date.now(), { cache: 'no-store' });
+        if (!response.ok) throw new Error('Could not load config.json');
+        CONFIG = await response.json();
+        WORKING = clone(CONFIG);
+        renderEverything();
+        notify('config.json reloaded');
+      } catch (error) { notify(error.message, 'error'); }
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    }
+
+    async function boot() {
+      try {
+        const response = await fetch('./config.json?' + Date.now(), { cache: 'no-store' });
+        if (!response.ok) throw new Error('Could not load config.json');
+        CONFIG = await response.json();
+      } catch (error) {
+        CONFIG = {};
+        notify(error.message || 'Could not load config.json', 'error');
+      }
+      WORKING = clone(CONFIG);
+      const draft = loadDraft();
+      try { localStorage.setItem(previewKey, JSON.stringify(WORKING)); } catch (e) {}
+      if (draft) {
+        $('draftBanner').hidden = false;
+        $('draftTime').textContent = new Date(draft.savedAt).toLocaleString('en-IN');
+      }
+      renderEverything(false);
+    }
+    boot();
   </script>
 </body>
 </html>

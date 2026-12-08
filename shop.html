@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shop — Bulk Electronics</title>
-  <meta name="description" content="Browse audio, power, smart home, wearables, computing and accessories. Filter by category, price, stock and deals.">
-  <meta name="theme-color" content="#FFFFFF">
+  <title>Shop wholesale electronics — Bulk Electronics</title>
+  <meta name="description" content="Browse the wholesale catalogue by category, price and stock. Quantity tiers and minimums shown on every product.">
+  <meta name="theme-color" content="#F1EEE7">
   <link rel="icon" href="assets/brand/favicons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="assets/brand/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/store.css">
+  <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',t==='dark'||((!t||t==='auto')&&d)?'dark':'light');}catch(e){}})();</script>
   <style>html.sk-loading body { opacity: 0; }</style>
   <noscript><style>html.sk-loading body { opacity: 1; }</style></noscript>
 </head>
@@ -24,60 +25,56 @@
     <section class="page-hero">
       <div class="shell">
         <p class="eyebrow" id="shopEyebrow">Catalogue</p>
-        <h1 id="shopTitle">All gear</h1>
+        <h1 id="shopTitle">All products</h1>
         <p id="shopIntro"></p>
       </div>
     </section>
 
-    <div class="shell">
-      <div class="mobile-filterbar">
-        <button class="filters-toggle" type="button" id="filtersToggle" aria-expanded="false" aria-controls="filtersPanel">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16M7 12h10M10 19h4"/></svg>
-          <span id="filtersLabel">Filters</span>
-        </button>
-      </div>
+    <section class="shell shop-layout">
+      <aside class="shop-sidebar" aria-label="Product filters">
+        <div class="filter-group">
+          <span class="filter-title" id="categoryFilterTitle">Category</span>
+          <div class="filter-cats" id="categoryFilter"></div>
+        </div>
+        <div class="filter-group">
+          <label class="filter-title" for="maxPrice">Max price</label>
+          <input class="filter-range" id="maxPrice" type="range" min="0" max="0" step="100" value="0">
+          <p class="filter-range-val" id="maxPriceValue"></p>
+        </div>
+        <div class="filter-group">
+          <label class="check-row"><input type="checkbox" id="stockOnly"> In stock only</label>
+          <label class="check-row"><input type="checkbox" id="saleOnly"> On sale only</label>
+        </div>
+      </aside>
 
-      <div class="shop-layout">
-        <aside class="shop-sidebar filters-panel" id="filtersPanel">
-          <div class="filter-group">
-            <span class="filter-title" id="categoryLabel">Category</span>
-            <div class="filter-cats" id="categoryFilter"></div>
-          </div>
-          <div class="filter-group">
-            <label class="filter-title" for="priceRange" id="priceLabel">Max price</label>
-            <input class="filter-range" id="priceRange" type="range" min="1" max="100" value="100">
-            <p class="filter-range-val" id="priceValue"></p>
-          </div>
-          <div class="filter-group">
-            <label class="check-row"><input type="checkbox" id="inStockFilter"> <span id="inStockLabel">In stock only</span></label>
-            <label class="check-row"><input type="checkbox" id="onSaleFilter"> <span id="onSaleLabel">On sale only</span></label>
-          </div>
-          <div class="filter-group">
-            <button class="underline-link" type="button" id="clearFilters"><span id="clearLabel">Clear filters</span></button>
-          </div>
-        </aside>
-
-        <div>
-          <div class="shop-toolbar">
-            <p class="shop-count" id="shopCount"></p>
-            <div class="shop-tools">
-              <label class="shop-search">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-                <span class="visually-hidden">Search products</span>
-                <input type="search" id="shopSearch" placeholder="Search the range" autocomplete="off">
-              </label>
-              <label class="visually-hidden" for="sortSelect">Sort products</label>
-              <select class="sort-select" id="sortSelect"></select>
-            </div>
-          </div>
-
-          <div class="shop-grid" id="shopGrid"></div>
-          <div class="load-more-wrap" id="loadMoreWrap" hidden>
-            <button class="pill pill-outline-dark" type="button" id="loadMore">Load more</button>
+      <div>
+        <div class="mobile-filterbar">
+          <button class="filters-toggle" type="button" data-filters-toggle>Filters</button>
+          <span class="shop-count" id="shopCount"></span>
+        </div>
+        <div class="filters-panel" id="filtersPanel"></div>
+        <div class="shop-toolbar">
+          <span class="shop-count" id="shopCountDesktop"></span>
+          <div class="shop-tools">
+            <form class="shop-search" role="search" id="shopSearchForm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <label class="visually-hidden" for="shopSearch">Search products</label>
+              <input id="shopSearch" type="search" placeholder="Search products" autocomplete="off">
+            </form>
+            <label class="visually-hidden" for="sortSelect">Sort</label>
+            <select class="sort-select" id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="new">Newest</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name A–Z</option>
+            </select>
           </div>
         </div>
+        <div class="product-grid" id="shopGrid" aria-live="polite"></div>
+        <div class="load-more-wrap"><button class="pill pill-dark" id="loadMore" type="button" hidden>Show more</button></div>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer id="siteFooter"></footer>
@@ -89,164 +86,179 @@
       await SK.loadProducts();
       SK.renderShell('shop');
 
-      const content = (SK.config.content && SK.config.content.shop) || {};
-      const setText = (id, value) => { const el = document.getElementById(id); if (el && value) el.textContent = value; };
-      setText('shopEyebrow', content.eyebrow);
-      setText('shopTitle', content.title);
-      setText('shopIntro', content.intro);
-      setText('filtersLabel', content.filters);
-      setText('categoryLabel', content.category);
-      setText('priceLabel', content.maxPrice);
-      setText('inStockLabel', content.inStock);
-      setText('onSaleLabel', content.onSale);
-      setText('clearLabel', content.clear);
-
-      const cats = SK.categories();
-      const prices = SK.products.map(p => SK.minPrice(p)).filter(n => Number.isFinite(n));
-      const maxPrice = Math.max(1, ...prices);
-      const initialCategory = SK.param('category');
-      const allowedSorts = ['featured', 'new', 'price-asc', 'price-desc', 'name'];
-      const initialSort = allowedSorts.includes(SK.param('sort')) ? SK.param('sort') : 'featured';
-      const state = {
-        category: cats.some(c => c.slug === initialCategory) ? initialCategory : 'all',
-        q: SK.param('q'),
-        max: maxPrice,
-        inStock: false,
-        onSale: SK.param('deals') === '1',
-        sort: initialSort,
-        shown: 12
-      };
-
-      const sortSelect = document.getElementById('sortSelect');
-      sortSelect.innerHTML = [
-        ['featured', content.sortFeatured || 'Featured'],
-        ['new', content.sortNew || 'Newest'],
-        ['price-asc', content.sortPriceAsc || 'Price: low to high'],
-        ['price-desc', content.sortPriceDesc || 'Price: high to low'],
-        ['name', content.sortName || 'Name A–Z']
-      ].map(([value, label]) => `<option value="${value}">${SK.esc(label)}</option>`).join('');
-      sortSelect.value = state.sort;
-
-      const search = document.getElementById('shopSearch');
-      if (state.q) search.value = state.q;
-
-      const range = document.getElementById('priceRange');
-      range.min = 1;
-      range.max = maxPrice;
-      range.value = maxPrice;
-      range.step = 1;
-
-      const categoryFilter = document.getElementById('categoryFilter');
-      categoryFilter.innerHTML = [
-        `<button class="filter-cat${state.category === 'all' ? ' is-active' : ''}" type="button" data-cat="all"><span>${SK.esc(content.all || 'All products')}</span><span class="count">${SK.products.length}</span></button>`,
-        ...cats.map(c => `<button class="filter-cat${state.category === c.slug ? ' is-active' : ''}" type="button" data-cat="${SK.attr(c.slug)}"><span>${SK.esc(c.name)}</span><span class="count">${c.count}</span></button>`)
-      ].join('');
-
+      const meta = SK.config.content?.shop || {};
+      const empty = SK.config.content?.empty || {};
       const grid = document.getElementById('shopGrid');
-      const count = document.getElementById('shopCount');
-      const loadWrap = document.getElementById('loadMoreWrap');
-      const priceValue = document.getElementById('priceValue');
-      const inStock = document.getElementById('inStockFilter');
-      const onSale = document.getElementById('onSaleFilter');
-      onSale.checked = state.onSale;
+      const categoryFilter = document.getElementById('categoryFilter');
+      const maxPrice = document.getElementById('maxPrice');
+      const maxPriceValue = document.getElementById('maxPriceValue');
+      const stockOnly = document.getElementById('stockOnly');
+      const saleOnly = document.getElementById('saleOnly');
+      const search = document.getElementById('shopSearch');
+      const sortSelect = document.getElementById('sortSelect');
+      const loadMore = document.getElementById('loadMore');
+      const params = new URLSearchParams(location.search);
+      const cats = SK.categories();
+      const prices = SK.products.map(product => SK.minPrice(product)).filter(Number.isFinite);
+      const highest = prices.length ? Math.ceil(Math.max(...prices) / 100) * 100 : 0;
+      let activeCategory = params.get('category') || 'all';
+      let visible = 12;
+      let query = params.get('q') || '';
 
-      function filtered() {
-        let list = SK.products.slice();
-        if (state.category !== 'all') list = list.filter(p => SK.slug(p.category) === state.category);
-        if (state.q) {
-          const q = state.q.toLowerCase();
-          list = list.filter(p => [p.name, p.category, p.description, p.sku].filter(Boolean).join(' ').toLowerCase().includes(q));
-        }
-        if (state.inStock) list = list.filter(p => (p.stock || 'in_stock') !== 'out_of_stock');
-        if (state.onSale) list = list.filter(p => Number(p.oldPrice) > Number(p.price));
-        if (state.max < maxPrice) list = list.filter(p => SK.minPrice(p) <= state.max);
-        if (state.sort === 'price-asc') list.sort((a, b) => SK.minPrice(a) - SK.minPrice(b));
-        else if (state.sort === 'price-desc') list.sort((a, b) => SK.minPrice(b) - SK.minPrice(a));
-        else if (state.sort === 'name') list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
-        else if (state.sort === 'new') list.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-        else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (Number(b.rating) || 0) - (Number(a.rating) || 0));
-        return list;
-      }
+      document.getElementById('shopEyebrow').textContent = meta.eyebrow || 'Catalogue';
+      document.getElementById('shopTitle').textContent = params.get('deals') ? 'Current deals' : (meta.title || 'All products');
+      document.getElementById('shopIntro').textContent = meta.intro || '';
+      document.title = (params.get('deals') ? 'Deals' : (meta.title || 'Shop')) + ' — ' + (SK.config.store?.name || 'Bulk Electronics');
+      search.value = query;
+      sortSelect.value = params.get('sort') || 'featured';
+      maxPrice.max = highest || 0;
+      maxPrice.value = highest || 0;
+      maxPrice.disabled = !highest;
+      const updateMaxLabel = () => {
+        const label = highest ? 'Up to ' + SK.price(maxPrice.value) : 'No products yet';
+        maxPriceValue.textContent = label;
+        const mobileLabel = document.querySelector('[data-mobile-max-label]');
+        if (mobileLabel) mobileLabel.textContent = label;
+      };
+      updateMaxLabel();
 
-      function syncUrl() {
-        const params = new URLSearchParams();
-        if (state.category !== 'all') params.set('category', state.category);
-        if (state.q) params.set('q', state.q);
-        if (state.sort !== 'featured') params.set('sort', state.sort);
-        if (state.onSale) params.set('deals', '1');
-        const next = params.toString();
-        history.replaceState(null, '', next ? 'shop.html?' + next : 'shop.html');
-      }
-
-      function render() {
-        const list = filtered();
-        count.innerHTML = `<strong>${list.length}</strong> ${SK.esc(content.result || 'products')}`;
-        priceValue.textContent = 'Up to ' + SK.price(state.max);
-        grid.innerHTML = list.length
-          ? list.slice(0, state.shown).map((p, i) => SK.renderProductCard(p, { delay: (i % 4) * 50 })).join('')
-          : `<div style="grid-column:1/-1">${SK.emptyState(
-              SK.products.length ? (content.noMatch || 'No products match these filters.') : (content.empty || 'No products have been added yet.'),
-              SK.products.length ? 'Try clearing a filter or searching for something else.' : '',
-              SK.products.length ? (content.clear || 'Clear filters') : 'Contact us',
-              SK.products.length ? '#' : 'contact.html'
-            )}</div>`;
-        loadWrap.hidden = list.length <= state.shown;
-        if (!loadWrap.hidden) document.getElementById('loadMore').textContent = content.loadMore || 'Load more';
-        categoryFilter.querySelectorAll('[data-cat]').forEach(btn => btn.classList.toggle('is-active', btn.dataset.cat === state.category));
-        syncUrl();
-        SK.observeReveal();
-      }
-
-      categoryFilter.addEventListener('click', event => {
-        const btn = event.target.closest('[data-cat]');
-        if (!btn) return;
-        state.category = btn.dataset.cat;
-        state.shown = 12;
-        render();
+      const state = () => ({
+        category: activeCategory,
+        q: query.trim().toLowerCase(),
+        max: Number(maxPrice.value) || highest,
+        stock: stockOnly.checked,
+        sale: saleOnly.checked,
+        deals: params.get('deals') === '1',
+        sort: sortSelect.value
       });
 
-      range.addEventListener('input', () => { state.max = Number(range.value) || maxPrice; render(); });
-      inStock.addEventListener('change', () => { state.inStock = inStock.checked; state.shown = 12; render(); });
-      onSale.addEventListener('change', () => { state.onSale = onSale.checked; state.shown = 12; render(); });
-      sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; state.shown = 12; render(); });
+      const countFor = slug => SK.products.filter(product =>
+        (slug === 'all' || SK.slug(product.category) === slug) &&
+        (!params.get('deals') || Number(product.mrp || product.oldPrice) > SK.minPrice(product))
+      ).length;
 
+      const renderFilters = () => {
+        const all = `<button class="filter-cat${activeCategory === 'all' ? ' is-active' : ''}" type="button" data-cat="all"><span>All products</span><span class="count">${countFor('all')}</span></button>`;
+        categoryFilter.innerHTML = all + cats.map(category =>
+          `<button class="filter-cat${activeCategory === category.slug ? ' is-active' : ''}" type="button" data-cat="${SK.attr(category.slug)}"><span>${SK.esc(category.name)}</span><span class="count">${category.count}</span></button>`
+        ).join('');
+        const mobile = document.getElementById('filtersPanel');
+        mobile.innerHTML = `<div class="filter-cats">${all}${cats.map(category => `<button class="filter-cat${activeCategory === category.slug ? ' is-active' : ''}" type="button" data-cat="${SK.attr(category.slug)}"><span>${SK.esc(category.name)}</span><span class="count">${category.count}</span></button>`).join('')}</div>
+          <div class="filter-group">
+            <label class="filter-title" for="mobileMaxPrice">Max price</label>
+            <input class="filter-range" id="mobileMaxPrice" data-mobile-max type="range" min="0" max="${highest}" step="100" value="${maxPrice.value}">
+            <p class="filter-range-val" data-mobile-max-label>${highest ? 'Up to ' + SK.price(maxPrice.value) : 'No products yet'}</p>
+          </div>
+          <div class="filter-group">
+            <label class="check-row"><input type="checkbox" data-mobile-stock${stockOnly.checked ? ' checked' : ''}> In stock only</label>
+            <label class="check-row"><input type="checkbox" data-mobile-sale${saleOnly.checked ? ' checked' : ''}> On sale only</label>
+          </div>`;
+      };
+
+      const apply = () => {
+        const filters = state();
+        let list = SK.products.filter(product => {
+          const categoryMatch = filters.category === 'all' || SK.slug(product.category) === filters.category;
+          const price = SK.minPrice(product);
+          const queryMatch = !filters.q || [product.name, product.brand, product.category, product.sku, product.shortDescription].filter(Boolean).join(' ').toLowerCase().includes(filters.q);
+          const stockMatch = !filters.stock || (product.stock || 'in_stock') !== 'out_of_stock';
+          const saleMatch = !filters.sale && !filters.deals ? true : Number(product.mrp || product.oldPrice) > price;
+          return categoryMatch && price <= filters.max && queryMatch && stockMatch && saleMatch;
+        });
+        if (filters.sort === 'price-asc') list.sort((a, b) => SK.minPrice(a) - SK.minPrice(b));
+        else if (filters.sort === 'price-desc') list.sort((a, b) => SK.minPrice(b) - SK.minPrice(a));
+        else if (filters.sort === 'name') list.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+        else if (filters.sort === 'new') list.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (Number(b.bestseller) || 0) - (Number(a.bestseller) || 0));
+
+        const count = list.length;
+        const countText = `${count} ${count === 1 ? 'product' : 'products'}`;
+        document.getElementById('shopCount').textContent = countText;
+        document.getElementById('shopCountDesktop').textContent = countText;
+        if (!SK.products.length) {
+          const url = SK.primaryContactUrl() || empty.buttonUrl || 'contact.html';
+          grid.innerHTML = `<div class="empty-state"><h2>${SK.esc(empty.shopTitle || empty.title || 'The catalogue is on its way.')}</h2><p>${SK.esc(empty.shopText || empty.text || 'Message us for the current stock list.')}</p><a class="pill pill-dark" href="${SK.attr(url)}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ''}>${SK.esc(empty.buttonLabel || 'Contact us')}</a></div>`;
+        } else if (!count) {
+          grid.innerHTML = `<div class="empty-state"><h2>Nothing matches.</h2><p>${SK.esc(meta.noMatch || 'No products match these filters.')}</p><button class="pill pill-dark" type="button" id="clearFilters">${SK.esc(meta.clear || 'Clear filters')}</button></div>`;
+        } else {
+          grid.innerHTML = list.slice(0, visible).map((product, index) => SK.renderProductCard(product, { delay: (index % 4) * 45 })).join('');
+        }
+        loadMore.hidden = count <= visible || !SK.products.length;
+        renderFilters();
+        SK.observeReveal();
+      };
+
+      grid.addEventListener('click', event => {
+        if (event.target.closest('#clearFilters')) {
+          activeCategory = 'all';
+          query = '';
+          search.value = '';
+          stockOnly.checked = false;
+          saleOnly.checked = false;
+          maxPrice.value = highest;
+          sortSelect.value = 'featured';
+          params.delete('deals');
+          params.delete('category');
+          params.delete('q');
+          history.replaceState(null, '', location.pathname);
+          visible = 12;
+          updateMaxLabel();
+          apply();
+        }
+      });
+      const onCategory = event => {
+        const button = event.target.closest('[data-cat]');
+        if (!button) return;
+        activeCategory = button.dataset.cat;
+        visible = 12;
+        const next = new URLSearchParams(location.search);
+        if (activeCategory === 'all') next.delete('category');
+        else next.set('category', activeCategory);
+        history.replaceState(null, '', location.pathname + (next.toString() ? '?' + next.toString() : ''));
+        apply();
+      };
+      const filtersPanel = document.getElementById('filtersPanel');
+      categoryFilter.addEventListener('click', onCategory);
+      filtersPanel.addEventListener('click', onCategory);
+      filtersPanel.addEventListener('input', event => {
+        if (!event.target.matches('[data-mobile-max]')) return;
+        maxPrice.value = event.target.value;
+        updateMaxLabel();
+        apply();
+      });
+      filtersPanel.addEventListener('change', event => {
+        if (event.target.matches('[data-mobile-stock]')) stockOnly.checked = event.target.checked;
+        if (event.target.matches('[data-mobile-sale]')) saleOnly.checked = event.target.checked;
+        apply();
+      });
+      maxPrice.addEventListener('input', () => { updateMaxLabel(); apply(); });
+      stockOnly.addEventListener('change', apply);
+      saleOnly.addEventListener('change', apply);
+      sortSelect.addEventListener('change', apply);
       let searchTimer;
       search.addEventListener('input', () => {
         clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => { state.q = search.value.trim(); state.shown = 12; render(); }, 160);
+        searchTimer = setTimeout(() => {
+          query = search.value;
+          visible = 12;
+          const next = new URLSearchParams(location.search);
+          if (query.trim()) next.set('q', query.trim());
+          else next.delete('q');
+          history.replaceState(null, '', location.pathname + (next.toString() ? '?' + next.toString() : ''));
+          apply();
+        }, 180);
       });
-
-      document.getElementById('loadMore').addEventListener('click', () => { state.shown += 12; render(); });
-
-      function clearFilters() {
-        state.category = 'all';
-        state.q = '';
-        state.max = maxPrice;
-        state.inStock = false;
-        state.onSale = false;
-        state.sort = 'featured';
-        state.shown = 12;
-        range.value = maxPrice;
-        inStock.checked = false;
-        onSale.checked = false;
-        search.value = '';
-        sortSelect.value = 'featured';
-        render();
-      }
-      document.getElementById('clearFilters').addEventListener('click', clearFilters);
-      grid.addEventListener('click', event => {
-        const link = event.target.closest('a[href="#"]');
-        if (link) { event.preventDefault(); clearFilters(); }
+      document.getElementById('shopSearchForm').addEventListener('submit', event => {
+        event.preventDefault();
+        query = search.value;
+        visible = 12;
+        apply();
       });
-
-      const toggle = document.getElementById('filtersToggle');
-      const panel = document.getElementById('filtersPanel');
-      toggle.addEventListener('click', () => {
-        const open = panel.classList.toggle('is-open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      loadMore.addEventListener('click', () => { visible += 12; apply(); });
+      document.querySelector('[data-filters-toggle]')?.addEventListener('click', () => {
+        document.getElementById('filtersPanel').classList.toggle('is-open');
       });
-
-      render();
+      apply();
       SK.reveal();
     })();
   </script>
